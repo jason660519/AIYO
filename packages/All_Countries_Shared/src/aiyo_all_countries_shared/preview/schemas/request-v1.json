@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Property RenderPreview request v1",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 128
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 128
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "units": {
+      "const": "m"
+    },
+    "origin": {
+      "const": [
+        0,
+        0,
+        0
+      ]
+    },
+    "axes": {
+      "const": "x-east,y-north,z-up"
+    },
+    "north": {
+      "const": [
+        0,
+        1,
+        0
+      ]
+    },
+    "camera_views": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "north-up",
+          "street-south",
+          "iso"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "png",
+          "glb"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "floors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "maxLength": 128
+          },
+          "outline_m": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3
+          },
+          "elevation_m": {
+            "type": "number"
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "outline_m",
+          "elevation_m",
+          "height_m"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "contract_version",
+    "job_id",
+    "scenario_id",
+    "input_hash",
+    "units",
+    "origin",
+    "axes",
+    "north",
+    "camera_views",
+    "formats",
+    "floors"
+  ],
+  "additionalProperties": false
+}

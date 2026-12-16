@@ -1,0 +1,12 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiyo-all-countries-shared"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4,<5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiyo_all_countries_shared"]

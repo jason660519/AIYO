@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "query"],
+  "properties": {
+    "version": {"const": "g0.v1"},
+    "query": {"type": "string", "pattern": "\\S"},
+    "purpose": {"type": "string"},
+    "included": {"$ref": "#/$defs/ids"},
+    "excluded": {"$ref": "#/$defs/ids"},
+    "confirm": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64}
+  },
+  "$defs": {
+    "ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "\\S"}}
+  }
+}

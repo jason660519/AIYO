@@ -1,0 +1,10 @@
+{
+  "name": "@aiyo/australia_new_south_wales_property_feasibility_report_service",
+  "private": true,
+  "scripts": {
+    "g0": "uv run --all-packages --locked --offline python -B -m aiyo_au_nsw_feasibility_report.intake",
+    "g1": "uv run --all-packages --locked --offline python -B -m aiyo_au_nsw_feasibility_report.screening",
+    "report": "uv run --all-packages --locked --offline python -B -m aiyo_au_nsw_feasibility_report.reports",
+    "test": "node ../../tools/repository/workspace.mjs && node ../../tools/repository/terminology.mjs && uv run --all-packages --locked --offline python -B -m unittest discover -s tests -v"
+  }
+}

@@ -1,0 +1,42 @@
+name: Check Case Study Names
+
+on:
+  pull_request:
+    paths:
+      - "case study/**"
+      - "scripts/ci/check_case_study_names.py"
+      - "scripts/ci/rules/**"
+      - ".github/workflows/check-case-studies.yml"
+  workflow_dispatch:
+    inputs:
+      check_all:
+        description: "Check all existing case study folders (instead of changed-only)"
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  check-case-study-names:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate case study folder names (PR changed folders)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/ci/check_case_study_names.py \
+            --changed-only \
+            --base "origin/${{ github.base_ref }}"
+
+      - name: Validate all case study folder names (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/ci/check_case_study_names.py

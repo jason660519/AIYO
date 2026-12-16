@@ -1,0 +1,5 @@
+{
+  "country": "AU",
+  "states": ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"],
+  "postcode_pattern": "^\\d{4}$"
+}

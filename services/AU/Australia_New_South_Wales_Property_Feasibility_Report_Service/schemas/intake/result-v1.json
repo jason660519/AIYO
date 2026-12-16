@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "synthetic", "status", "payment_eligible", "revision", "scope"],
+  "properties": {
+    "version": {"const": "g0.v1"},
+    "synthetic": {"const": true},
+    "status": {"enum": [
+      "address_required", "invalid_candidates", "invalid_selection", "selection_required",
+      "unsupported_jurisdiction", "purpose_required", "confirmation_required",
+      "stale_confirmation", "confirmed"
+    ]},
+    "payment_eligible": {"type": "boolean"},
+    "revision": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "scope": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/scope"}]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"enum": ["address_required", "invalid_candidates"]}}},
+      "then": {"properties": {"scope": {"type": "null"}, "revision": {"type": "null"}}},
+      "else": {"properties": {"scope": {"type": "object"}, "revision": {"type": "string"}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "confirmed"}}},
+      "then": {"properties": {
+        "payment_eligible": {"const": true},
+        "scope": {"properties": {"included": {"minItems": 1}, "purpose": {"pattern": "\\S"}}}
+      }},
+      "else": {"properties": {"payment_eligible": {"const": false}}}
+    }
+  ],
+  "$defs": {
+    "ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["address", "purpose", "included", "excluded"],
+      "properties": {
+        "purpose": {"type": "string"},
+        "included": {"$ref": "#/$defs/ids"},
+        "excluded": {"$ref": "#/$defs/ids"},
+        "address": {
+          "type": "object", "additionalProperties": false,
+          "required": ["canonical", "source", "parcels"],
+          "properties": {
+            "canonical": {"type": "string", "minLength": 1},
+            "source": {"type": "string", "minLength": 1},
+            "parcels": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/parcel"}}
+          }
+        }
+      }
+    },
+    "parcel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["parcel_id", "jurisdiction"],
+      "properties": {
+        "parcel_id": {"type": "string", "minLength": 1},
+        "jurisdiction": {
+          "type": "object", "additionalProperties": false,
+          "required": ["code", "supported", "reason"],
+          "properties": {
+            "code": {"type": "string", "minLength": 1},
+            "supported": {"type": "boolean"},
+            "reason": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  }
+}
