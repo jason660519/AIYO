@@ -9,7 +9,7 @@ Extends `aiyo_au_nsw_feasibility_report.screening.benchmark` with:
   (`commercial_release_ready = False`).
 
 Pure domain/application core: zero network, filesystem or wall-clock imports
-(ADR-001 compliant).
+(Ports & Adapters compliant).
 """
 from __future__ import annotations
 

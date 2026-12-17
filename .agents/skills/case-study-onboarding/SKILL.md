@@ -1,11 +1,11 @@
 ---
 name: case-study-onboarding
-description: Onboard or normalize a DA/planning case study folder to comply with CONTRIBUTING.md naming rules. Extracts metadata from folder files/PDFs, proposes compliant folder names for user confirmation, renames folders, records extra metadata in README.md, and validates with scripts/ci/check_case_study_names.py. Use when adding, importing, or renaming case studies under `case study/`.
+description: Onboard or normalize a DA/planning case study folder to comply with CONTRIBUTING.md naming rules. Extracts metadata from folder files/PDFs, proposes compliant folder names for user confirmation, renames folders, records extra metadata in README.md, and validates with scripts/ci/check_case_study_names.py. Use when adding, importing, or renaming case studies under `case_studies/`.
 ---
 
 # Case Study Onboarding
 
-Standardize newly contributed or legacy case study folders under `case study/` so they pass CI naming checks while preserving rich project metadata in each case's `README.md`.
+Standardize newly contributed or legacy case study folders under `case_studies/` so they pass CI naming checks while preserving rich project metadata in each case's `README.md`.
 
 ## Workflow
 
@@ -70,7 +70,7 @@ After user approval:
 3. If the parent collection directory has an `INDEX.md`, add or update the case's row (keeping the table sorted by folder name) so links and metadata stay in sync.
 
 ### 5. Final Verification
-Run the deterministic checker script across the target directory (or full `case study/` root):
+Run the deterministic checker script across the target directory (or full `case_studies/` root):
 ```bash
 python3 scripts/ci/check_case_study_names.py
 ```

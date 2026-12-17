@@ -1,7 +1,7 @@
 """DA document set domain core (`da-docset.v1`) and NSW pathway decision tree.
 
 Pure domain rules for Gate G1 pathway determination, document-set derivation,
-compliance rows, and gap analysis (ADR-001, ADR-002).
+compliance rows, and gap analysis (Ports & Adapters standard).
 """
 
 from .domain import (

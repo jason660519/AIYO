@@ -3,7 +3,7 @@
 A Baseline locks a dated set of planning instruments (LEP, DCP, SEPP, ADG,
 SEARs, Reg) and their requirements (mandatory, conditional, optional or waived)
 for one jurisdiction. Pure domain core: no filesystem, CLI, template or network
-dependencies (ADR-001, ADR-002).
+dependencies (Ports & Adapters standard).
 """
 
 from __future__ import annotations

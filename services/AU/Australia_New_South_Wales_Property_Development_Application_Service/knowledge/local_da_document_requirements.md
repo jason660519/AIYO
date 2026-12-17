@@ -8,7 +8,7 @@
 - **Primary case references**: Local DA templates under `CASES_LOCAL_ONLY/Australia_New_South_Wales/templates/` (14 Phillip St; 23 Lethbridge St; 96-98 Lethbridge & 42-46 Evan St; 41-43 Forbes St Liverpool; 180 GWH Kingswood; 172 / 184 Lord Sheffield Circuit Penrith; TOGA 634-638; UPG 614-632).
 - **Document nature**: A **requirements baseline** for AIYO when generating DA lodgement documents; bilingual English–Chinese.
 
-> ⚠️ **Important currency statement**: NSW planning legislation changed intensively during 2024–2026 (Planning System Reforms Act 2025; abolition of the regionally significant [Regionally significant development (RSD)](<../../../governance/property/docs/TECHNICAL_TERMS.md#rsd-zh>) pathway; reform of planning panels). This document is current as at **the provisions in force on 2026-12-15**, and notes recent changes in each section; before formal lodgement always verify against the latest official version.
+> ⚠️ **Important currency statement**: NSW planning legislation changed intensively during 2024–2026 (Planning System Reforms Act 2025; abolition of the regionally significant [Regionally significant development (RSD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rsd-zh) pathway; reform of planning panels). This document is current as at **the provisions in force on 2026-12-15**, and notes recent changes in each section; before formal lodgement always verify against the latest official version.
 
 ---
 
@@ -16,11 +16,11 @@
 
 ### 1.1 When a Local DA applies
 
-Any development that does **not fall within the [State significant development (SSD)](<../../../governance/property/docs/TECHNICAL_TERMS.md#ssd-zh>) (State Significant Development) or RSD (Regionally Significant Development)** thresholds/categories is a general Local DA, determined by the **Council**; some DAs are determined by the **LPP** under the Act.
+Any development that does **not fall within the [State significant development (SSD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ssd-zh) (State Significant Development) or RSD (Regionally Significant Development)** thresholds/categories is a general Local DA, determined by the **Council**; some DAs are determined by the **LPP** under the Act.
 
 | Determination | Condition (current 2026) | Determiner |
 |---|---|---|
-| **SSD** | Falls within a category in [State Environmental Planning Policy (SEPP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#sepp-zh>) (Planning Systems) 2021 Schedule 1/2 and meets that category's threshold (mostly residential CIV ≥ $30M/$75M; commercial/hotel ≥ $100M), or is designated by the Minister/HDA | Minister for Planning / [Independent Planning Commission (IPC)](<../../../governance/property/docs/TECHNICAL_TERMS.md#ipc-zh>) |
+| **SSD** | Falls within a category in [State Environmental Planning Policy (SEPP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh) (Planning Systems) 2021 Schedule 1/2 and meets that category's threshold (mostly residential CIV ≥ $30M/$75M; commercial/hotel ≥ $100M), or is designated by the Minister/HDA | Minister for Planning / [Independent Planning Commission (IPC)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ipc-zh) |
 | **RSD (regionally significant)** | Schedule 6: general development **CIV > $30M**; specified categories **> $5M**; **$10M–$30M** where the applicant refers after 120 days | Former Sydney Western City Planning Panel; **from 2026-01-16 mostly decided by the LPP** |
 | **Local DA** | General development below the above thresholds | Council (or LPP) |
 
@@ -31,7 +31,7 @@ Any development that does **not fall within the [State significant development (
 
 ### 1.2 Establishing CIV / EDC
 
-- Both the pathway and the fees depend on the **Capital Investment Value (CIV) / Estimated Development Cost ([Estimated development cost (EDC)](<../../../governance/property/docs/TECHNICAL_TERMS.md#edc-zh>))**, which must be supported by a **cost report issued by a QS (Quantity Surveyor)**.
+- Both the pathway and the fees depend on the **Capital Investment Value (CIV) / Estimated Development Cost ([Estimated development cost (EDC)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#edc-zh))**, which must be supported by a **cost report issued by a QS (Quantity Surveyor)**.
 - When calculating fees for a local/regional DA, the **EDC must in some cases include GST**; for SSD the EDC **excludes GST**.
 - EDC **> $3M** requires a **detailed cost report** (Planning Circular PS 21-022).
 
@@ -53,7 +53,7 @@ Any development that does **not fall within the [State significant development (
 
 ## 3. Required Document Set
 
-> The authoritative source is **Penrith [Development Control Plan (DCP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dcp-zh>) 2014 Part F3** (Table F3.1 lodgement matrix / F3.2 plans / F3.3 reports / F3.4 conditional reports), supplemented for apartment requirements by the DA documentation checklist in [Apartment Design Guide (ADG)](<../../../governance/property/docs/TECHNICAL_TERMS.md#adg-zh>) Appendix 3. Legend: **[R] required**, **[C] conditional (only required once a threshold is met)**, **[M] may be required depending on circumstances**.
+> The authoritative source is **Penrith [Development Control Plan (DCP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh) 2014 Part F3** (Table F3.1 lodgement matrix / F3.2 plans / F3.3 reports / F3.4 conditional reports), supplemented for apartment requirements by the DA documentation checklist in [Apartment Design Guide (ADG)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh) Appendix 3. Legend: **[R] required**, **[C] conditional (only required once a threshold is met)**, **[M] may be required depending on circumstances**.
 
 ### 3.1 Application Forms and Basic Documents
 
@@ -93,8 +93,8 @@ Any development that does **not fall within the [State significant development (
 | Report | Minor | Major | Notes |
 |---|---|---|---|
 | Site Analysis (file) | [R] | [R] | Depth depends on scale/complexity |
-| **Statement of Environmental Effects ([Statement of environmental effects (SEE)](<../../../governance/property/docs/TECHNICAL_TERMS.md#see-zh>))** | [R] | [R] | Required for all development |
-| **[Building Sustainability Index (BASIX)](<../../../governance/property/docs/TECHNICAL_TERMS.md#basix-zh>) Certificate** | [R] | [R] | New residential / alterations and additions |
+| **Statement of Environmental Effects ([Statement of environmental effects (SEE)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#see-zh))** | [R] | [R] | Required for all development |
+| **[Building Sustainability Index (BASIX)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#basix-zh) Certificate** | [R] | [R] | New residential / alterations and additions |
 | Building Sustainability (non-residential, including mixed use) | — | [R] | Cost **≥ $1M** requires Green Star ≥4★ or NABERS ≥4.5★ |
 | Landscape Site Analysis Plan | [R] | [R] | — |
 | Landscape Concept / Detail Plan, Implementation / Maintenance / 3-Year Report | [M]/[R] | [R]/[M] | See F4 §2.9 |
@@ -117,7 +117,7 @@ Any development that does **not fall within the [State significant development (
 | Bushfire Assessment | Located on bush fire prone land |
 | Flood Study | Affected by a **1 in 100 ARI** flood |
 | Salinity Analysis | Identified as being at risk of salinisation |
-| Visual Impact Assessment | Penrith [Local Environmental Plan (LEP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#lep-zh>) Scenic & Landscape Values Map, or **E1/E2** zones |
+| Visual Impact Assessment | Penrith [Local Environmental Plan (LEP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) Scenic & Landscape Values Map, or **E1/E2** zones |
 | Heritage Impact Statement / CMP / Archival Record / Archaeological Assessment | Involves a heritage item, conservation area, potential heritage site or archaeological site |
 | Aboriginal Cultural Heritage Archaeological Survey | Soil disturbance with potential archaeological sensitivity, or area **≥ 5 hectares** |
 | Contamination Investigation (Stage 1/2/3, Validation, Site Audit) | Contamination exists or may exist |
@@ -137,7 +137,7 @@ Any development that does **not fall within the [State significant development (
 
 | Document | Notes |
 |---|---|
-| **Design Verification Statement ([Design verification statement (DVS)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dvs-zh>))** | A declaration by the architect responsible for the design that the design complies with the relevant Design Criteria; the nine design quality principles now sit in **Housing SEPP Schedule 9** (the requirement is in EP&A Regulation 2021 **s29**; SEPP 65 was merged in on 2023-12-14) |
+| **Design Verification Statement ([Design verification statement (DVS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dvs-zh))** | A declaration by the architect responsible for the design that the design complies with the relevant Design Criteria; the nine design quality principles now sit in **Housing SEPP Schedule 9** (the requirement is in EP&A Regulation 2021 **s29**; SEPP 65 was merged in on 2023-12-14) |
 | Documents corresponding to the **ADG DA documentation checklist** | Site analysis, Landscape plan, Solar access study, Cross ventilation study, Material & finishes board, Illustrative views, Models, etc. |
 | Clause 4.6 Variation Request | Six-step justification where standards such as height/FSR are exceeded |
 | LEP / DCP compliance table | Lists each item and explains any variation |

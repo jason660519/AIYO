@@ -5,7 +5,7 @@ Created (Australia/Sydney) 2026-12-13T21:22+11:00 · Anthropic · Claude Opus 5.
 
 ## Part 1 — English
 
-Use this for every [FSP](<../../governance/project-terminology.md>) (Feasibility Study Project). It decides *whether* a study is worth designing. [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) covers *how* to model and draw it. Filing follows [FILE_NAMING_AND_FILING.md](<../../governance/naming-and-filing.md>); close-out follows [WORK_LOG_PROMPT.md](<../../governance/work-log-prompt.md>). This is screening work, not legal, planning, tax or financial advice. A town planner, quantity surveyor (QS), valuer and lender confirm before money is committed.
+Use this for every [FSP](../../../CONTRIBUTING.md#project-terminology--statuses) (Feasibility Study Project). It decides *whether* a study is worth designing. [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) covers *how* to model and draw it. Filing follows [FILE_NAMING_AND_FILING.md](../../../CONTRIBUTING.md#naming-conventions); close-out follows [WORK_LOG_PROMPT.md](project_work_log_prompt_dcf.md). This is screening work, not legal, planning, tax or financial advice. A town planner, quantity surveyor (QS), valuer and lender confirm before money is committed.
 
 ### 1. Gates
 
@@ -14,7 +14,7 @@ Pass the gates in order. A study may stop at any gate. Stopping early is a resul
 | Gate | Question | Deliverable in the study folder | Stop or park if |
 |---|---|---|---|
 | **G0 Intake** | Which decision does this study test? | INDEX.md status card: code, one-line question, owner, reviewer | No clear question or owner |
-| **G1 Planning gateway** | Is the use permitted, does the lot qualify, which pathway applies? | `01_Planning_Controls_Table.md` with knock-out items first | A knock-out item fails and there is no realistic variation path (e.g. [Local Environmental Plan (LEP)](<../../governance/property/docs/TECHNICAL_TERMS.md#lep-zh>) cl 4.6) |
+| **G1 Planning gateway** | Is the use permitted, does the lot qualify, which pathway applies? | `01_Planning_Controls_Table.md` with knock-out items first | A knock-out item fails and there is no realistic variation path (e.g. [Local Environmental Plan (LEP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) cl 4.6) |
 | **G2 Yield** | How much can be built inside the controls? | `CADs/Parameters/design_parameters.json`, Sculta preview (workflow step 02A), GFA and dwelling or room count | Yield cannot reach what G3 needs |
 | **G3 Financial** | Does the money work? | `Financial/financial_inputs.json`, model run, `02_Financial_Feasibility.md` | Below the owner's hurdle after sensitivity |
 | **G4 Decision** | Go, park or drop? | `03_Decision_Memo_R<nn>.md`: one page, recommendation, top risks, what would change it | Owner decides |
@@ -27,19 +27,35 @@ Run G1 before any design time. Run a quick G2/G3 together when G1 passes: a nega
 **G1 Planning (NSW hierarchy).** Check from the top down. Cite instrument, clause and check date; mark ✅ confirmed, 🟡 estimated or ❓ to check.
 
 1. Site: title (lot/DP), area, frontage, easements, Section 10.7 planning certificate, hazards (flood, bushfire, heritage, contamination).
-2. Permissibility: zone and land-use table (Penrith LEP 2010), and any State pathway that overrides it (Housing [State Environmental Planning Policy (SEPP)](<../../governance/property/docs/TECHNICAL_TERMS.md#sepp-zh>) chapters such as in-fill affordable housing, boarding houses, co-living, low and mid-rise housing; TOD).
+2. Permissibility: zone and land-use table (Penrith LEP 2010), and any State pathway that overrides it (Housing [State Environmental Planning Policy (SEPP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh) chapters such as in-fill affordable housing, boarding houses, co-living, low and mid-rise housing; TOD).
 3. Knock-out standards: minimum lot size or frontage, site-area minimums in the pathway, storey limits, prohibited uses. List these first.
-4. Built form: height, FSR (LEP map or SEPP non-discretionary standard, plus any bonus and its conditions), setbacks and separation (Penrith [Development Control Plan (DCP)](<../../governance/property/docs/TECHNICAL_TERMS.md#dcp-zh>) 2014, [Apartment Design Guide (ADG)](<../../governance/property/docs/TECHNICAL_TERMS.md#adg-zh>)), deep soil, landscaping.
+4. Built form: height, FSR (LEP map or SEPP non-discretionary standard, plus any bonus and its conditions), setbacks and separation (Penrith [Development Control Plan (DCP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh) 2014, [Apartment Design Guide (ADG)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh)), deep soil, landscaping.
 5. Parking and access: SEPP or DCP rates, vehicle access, waste.
 6. Use-specific standards (e.g. Child Care Planning Guideline, boarding room sizes).
 7. Approval pathway and authority (Council, Local Planning Panel, State).
-8. Building code ([National Construction Code (NCC)](<../../governance/property/docs/TECHNICAL_TERMS.md#ncc-zh>)/[Building Code of Australia (BCA)](<../../governance/property/docs/TECHNICAL_TERMS.md#bca-zh>) class, effective height, exits) is noted here but resolved in G5.
+8. Building code ([National Construction Code (NCC)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#ncc-zh)/[Building Code of Australia (BCA)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#bca-zh) class, effective height, exits) is noted here but resolved in G5.
 
 **G2 Yield.** Use the Sculta preview for the envelope. Convert to GFA with the study's own rules (walls, core, exclusions). Record dwellings or rooms per level. Never report the envelope FSR as GFA.
 
-**G3 Financial.** The model of record is a **Google Sheet per study**, tailored to that study. Copy the template Sheet R02 (legacy path unverified / 舊路徑待核對 — `https://docs.google.com/spreadsheets/d/1dX72xtyk3eTzkQk0o7jwwTQbxoSMbE2ZeW9xdq48g4s/edit`) (`_Feasibility_Project_Template/Financial/FSP_Feasibility_Template_R02`) into the study's `Financial/` folder as `<CODE>_Feasibility_R<nn>`, then add or rename revenue and cost lines for the product (sale, rent, operator lease, retail). Keep the nine tabs, their order and the Summary metric names so studies stay comparable: `Site` (land and planning controls, each with source and check date) → `Market` (sale prices by 1BR/2BR/3BR/4BR, parking, rents, vacancy, opex, cap rate, hurdles) → `Structure` (building type, level table with floor-to-floor heights, unit mix, parking) → `Costs` (land, land finance, basement and above-ground rates, fees, contributions, marketing, programme) → `SalesCashflow` (monthly, base plus five scenarios) → `LeaseCashflow` (monthly hold case, base plus five scenarios) → `LeaseAnnual` (year by year: occupancy, vacancy, NOI, NOI growth, net and cumulative cash flow, yield on cost, IRR) → `Sensitivity` → `Summary`. Record the Sheet link and revision in `02_Financial_Feasibility.md`. At every gate decision, export an `.xlsx` snapshot to `Financial/<CODE>_Feasibility_R<nn>.xlsx`, because Git cannot see inside a Google Sheet. Industry sources behind the layout are listed in [REFERENCES.md](<../../CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/Feasibility_Analysis_and_Study/_Feasibility_Project_Template/REFERENCES.md>).
+**The Excel-driven parameter loop (G2 to G3).** The parameter contract lives in a spreadsheet, so the owner tunes the scheme in Excel and the pipeline reads the result without anyone editing JSON or code.
 
-Optional independent check: feasibility_cashflow.py `DCF_Shared Database/Python/feasibility_cashflow.py` (local only / 僅限本機) recomputes the same standard model from `Financial/financial_inputs.json`; enter its result on the Sheet's Summary tab and confirm the difference is zero.
+1. Pick the shared template that matches the property type and exit strategy from `packages/All_Countries_Shared/templates/financial_models/`.
+2. The parameters live in one sheet with the columns `parameter_key | value | unit | description`. A template that carries no sheet ships the same rows in a `.inputs.csv` sidecar beside it; the shared workbooks are never rewritten, because a workbook round trip drops embedded drawings.
+3. Run the sync to turn the workbook into `design_parameters.json`:
+
+   ```bash
+   uv run --all-packages python scripts/dev/sync_financial_model_inputs.py \
+       <workbook>.xlsx --output local_workspace/<case>/output/01_parameters/design_parameters.json
+   ```
+
+4. The `design_parameters.json` carries the site metrics, the envelope, and the per-floor outlines. It feeds the Sculta preview for G2 and the yield that G3 consumes.
+5. Change a parameter, sync again, preview again. Each iteration is a new snapshot with its own `input_hash`, so a decision can be traced to the parameters that produced it.
+
+The shared template is the parameter contract, not the financial model. The financial model of record stays the per-study Google Sheet described below.
+
+**G3 Financial.** The model of record is a **Google Sheet per study**, tailored to that study. Copy the template Sheet R02 (legacy path unverified / 舊路徑待核對 — `https://docs.google.com/spreadsheets/d/1dX72xtyk3eTzkQk0o7jwwTQbxoSMbE2ZeW9xdq48g4s/edit`) (`_Feasibility_Project_Template/Financial/FSP_Feasibility_Template_R02`) into the study's `Financial/` folder as `<CODE>_Feasibility_R<nn>`, then add or rename revenue and cost lines for the product (sale, rent, operator lease, retail). Keep the nine tabs, their order and the Summary metric names so studies stay comparable: `Site` (land and planning controls, each with source and check date) → `Market` (sale prices by 1BR/2BR/3BR/4BR, parking, rents, vacancy, opex, cap rate, hurdles) → `Structure` (building type, level table with floor-to-floor heights, unit mix, parking) → `Costs` (land, land finance, basement and above-ground rates, fees, contributions, marketing, programme) → `SalesCashflow` (monthly, base plus five scenarios) → `LeaseCashflow` (monthly hold case, base plus five scenarios) → `LeaseAnnual` (year by year: occupancy, vacancy, NOI, NOI growth, net and cumulative cash flow, yield on cost, IRR) → `Sensitivity` → `Summary`. Record the Sheet link and revision in `02_Financial_Feasibility.md`. At every gate decision, export an `.xlsx` snapshot to `Financial/<CODE>_Feasibility_R<nn>.xlsx`, because Git cannot see inside a Google Sheet. Industry sources behind the layout are listed in REFERENCES.md.
+
+Optional independent check: feasibility_cashflow.py `dcf_shared_database/Python/feasibility_cashflow.py` (local only / 僅限本機) recomputes the same standard model from `Financial/financial_inputs.json`; enter its result on the Sheet's Summary tab and confirm the difference is zero.
 
 ```bash
 python3 -I Shared_Engineering/Python/feasibility_cashflow.py "<study>/Financial/financial_inputs.json" "<study>/Financial/<CODE>_Feasibility_R<nn>"
@@ -58,7 +74,7 @@ python3 -I Shared_Engineering/Python/feasibility_cashflow.py "<study>/Financial/
 
 1. Copy `Feasibility_Analysis_and_Study/_Feasibility_Project_Template` to a new folder named for the study (no ampersands, no leading or trailing spaces).
 2. Choose a study code (e.g. `APT_G5`, `BH`) and fill the status card in the copy's INDEX.md (G0).
-3. Copy shared site facts by link, not by value: [site information](<../../CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/Basic information_Land >). Re-check dated facts.
+3. Copy shared site facts by link, not by value: site information. Re-check dated facts.
 4. Work through G1 → G4. Log each gate in `Design_Logs/` (bilingual). Close out with a dated handoff.
 
 ### 4. Take over an existing FSP
@@ -87,7 +103,7 @@ If there is no status card, create one from what you verified. Do not infer appr
 
 ## Part 2 — 繁體中文對照（English terms retained）
 
-每個 [FSP](<../../governance/project-terminology.md>)（可行性研究子專案）都依本流程。本文件判斷「值不值得設計」；[AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) 負責「怎麼建模出圖」。歸檔依 [FILE_NAMING_AND_FILING.md](<../../governance/naming-and-filing.md>)，收工依 [WORK_LOG_PROMPT.md](<../../governance/work-log-prompt.md>)。本流程屬初步篩選，不構成法律、規劃、稅務或財務意見；投入資金前須由 town planner、工料測量師（QS）、估價師及貸方確認。
+每個 [FSP](../../../CONTRIBUTING.md#project-terminology--statuses)（可行性研究子專案）都依本流程。本文件判斷「值不值得設計」；[AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) 負責「怎麼建模出圖」。歸檔依 [FILE_NAMING_AND_FILING.md](../../../CONTRIBUTING.md#naming-conventions)，收工依 [WORK_LOG_PROMPT.md](project_work_log_prompt_dcf.md)。本流程屬初步篩選，不構成法律、規劃、稅務或財務意見；投入資金前須由 town planner、工料測量師（QS）、估價師及貸方確認。
 
 ### 1. 關卡（Gates）
 
@@ -118,7 +134,23 @@ If there is no status card, create one from what you verified. Do not infer appr
 
 **G2 產量**：以 Sculta 預覽外殼，再依本案規則（牆、核心、扣除項）換算 GFA，逐層記錄戶數或房數。envelope FSR 不可當作 GFA。
 
-**G3 財務**：正式模型是**每個研究各自量身打造的 Google Sheet**。把 範本 Sheet R02 (legacy path unverified / 舊路徑待核對 — `https://docs.google.com/spreadsheets/d/1dX72xtyk3eTzkQk0o7jwwTQbxoSMbE2ZeW9xdq48g4s/edit`) 複製到該案 `Financial/`，命名 `<CODE>_Feasibility_R<nn>`，再依產品增改收入與成本項目。九個分頁、順序與 Summary 指標名稱維持不變：`Site`（土地與法規，附來源與查核日）→ `Market`（1–4 房售價、車位、租金、空置、營運費用、cap rate、門檻）→ `Structure`（建築類型、各層樓高、戶數配置、車位）→ `Costs`（土地、土地融資、地下室與地上單價、費用、規費、行銷、時程）→ `SalesCashflow`（逐月，基準加五情境）→ `LeaseCashflow`（逐月持有，基準加五情境）→ `LeaseAnnual`（逐年：入住率、空置率、NOI、NOI 年增率、淨現金流與累計、yield on cost、IRR）→ `Sensitivity` → `Summary`。在 `02_Financial_Feasibility.md` 記錄 Sheet 連結與版次；每次關卡決策匯出 `.xlsx` 快照到 `Financial/`。版面依據見 [REFERENCES.md](<../../CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/Feasibility_Analysis_and_Study/_Feasibility_Project_Template/REFERENCES.md>)。`feasibility_cashflow.py` 為選用的獨立驗算工具，結果填入 Summary 並確認差額為零。
+**以 Excel 驅動的參數迴圈（G2 到 G3）**。參數契約放在試算表裡，業主直接在 Excel 調整方案，管線讀結果即可，不必手動改 JSON 或程式碼。
+
+1. 依產品類型與退出策略，從 `packages/All_Countries_Shared/templates/financial_models/` 選對範本。
+2. 參數集中在一張分頁，欄位為 `parameter_key | value | unit | description`。範本若沒有內嵌該分頁，同一份參數以 `.inputs.csv` 側車檔放在旁邊；共享試算表本身不被改寫，因為工作簿往返會遺失內嵌圖形。
+3. 執行同步，把試算表轉成 `design_parameters.json`：
+
+   ```bash
+   uv run --all-packages python scripts/dev/sync_financial_model_inputs.py \
+       <workbook>.xlsx --output local_workspace/<case>/output/01_parameters/design_parameters.json
+   ```
+
+4. `design_parameters.json` 帶有基地指標、外殼面積與逐層外框。它餵給 G2 的 Sculta 預覽，也餵給 G3 所需的產量。
+5. 改參數、同步、再預覽，反覆迭代。每一次迭代都是一份新快照，帶自己的 `input_hash`，決策可回溯到當時的參數。
+
+共享範本是參數契約，不是財務模型。財務正式模型仍是下述的每案 Google Sheet。
+
+**G3 財務**：正式模型是**每個研究各自量身打造的 Google Sheet**。把 範本 Sheet R02 (legacy path unverified / 舊路徑待核對 — `https://docs.google.com/spreadsheets/d/1dX72xtyk3eTzkQk0o7jwwTQbxoSMbE2ZeW9xdq48g4s/edit`) 複製到該案 `Financial/`，命名 `<CODE>_Feasibility_R<nn>`，再依產品增改收入與成本項目。九個分頁、順序與 Summary 指標名稱維持不變：`Site`（土地與法規，附來源與查核日）→ `Market`（1–4 房售價、車位、租金、空置、營運費用、cap rate、門檻）→ `Structure`（建築類型、各層樓高、戶數配置、車位）→ `Costs`（土地、土地融資、地下室與地上單價、費用、規費、行銷、時程）→ `SalesCashflow`（逐月，基準加五情境）→ `LeaseCashflow`（逐月持有，基準加五情境）→ `LeaseAnnual`（逐年：入住率、空置率、NOI、NOI 年增率、淨現金流與累計、yield on cost、IRR）→ `Sensitivity` → `Summary`。在 `02_Financial_Feasibility.md` 記錄 Sheet 連結與版次；每次關卡決策匯出 `.xlsx` 快照到 `Financial/`。版面依據見 REFERENCES.md。`feasibility_cashflow.py` 為選用的獨立驗算工具，結果填入 Summary 並確認差額為零。
 - 每項輸入都有數值、來源與狀態；未知值留 null，模型會停止並列出缺項。
 - 慣例：售價含 GST、成本不含 GST，銷售 GST 以 margin scheme 估算（僅供篩選）。土地於第 0 月以市價計入，即使已持有（機會成本）。其他成本以貸款支應，按月計息。
 - 產出：成本利潤率與收入利潤率、土地剩餘價值（損益平衡及示意利潤率）、未槓桿 IRR 與 NPV、敏感度（售價 ±10%、成本 ±10%、工期 +6 個月）。
@@ -132,7 +164,7 @@ If there is no status card, create one from what you verified. Do not infer appr
 
 1. 複製 `Feasibility_Analysis_and_Study/_Feasibility_Project_Template` 為新資料夾（禁用 &、首尾空白）。
 2. 決定方案代碼（如 `APT_G5`、`BH`），填寫副本 INDEX.md 狀態卡（G0）。
-3. 共用基地資料以連結引用，不複製數值：[基地資料](<../../CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/Basic information_Land >)，有日期的資料重新核對。
+3. 共用基地資料以連結引用，不複製數值：基地資料，有日期的資料重新核對。
 4. 依序完成 G1 → G4，每關在 `Design_Logs/` 雙語記錄，收工時建立日期版交接。
 
 ### 4. 接手既有 FSP

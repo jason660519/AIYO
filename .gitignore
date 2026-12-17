@@ -1,62 +1,14 @@
-# Allow reviewed documentation and workspace tooling. Keep local data private.
+# Deny by default. Only the paths listed below are versioned.
 *
+
 !*/
 !/.gitignore
 !/*.md
-!/governance/*.md
-!/governance/property/*.md
-!/governance/property/package.json
-!/governance/property/pyproject.toml
-!/governance/property/docs/**/*.md
-!/governance/property/docs/terms.*.json
-!/governance/property/dev-logs/**/*.md
-!/governance/property/database/*.md
-!/terminology/*.md
 !/.github/workflows/*.yml
-!/tools/repository/*.mjs
-!/package.json
-!/package-lock.json
-!/pyproject.toml
-!/uv.lock
-!/platform/AGENTS.md
-!/platform/README.md
-!/platform/PROJECT_STATUS.md
-!/platform/package.json
-!/platform/pyproject.toml
-!/platform/docs/**/*.md
-!/platform/dev-logs/**/*.md
-!/platform/database/*.md
-!/platform/database/migrations/*.sql
-!/platform/database/schemas/*.sql
-!/platform/services/*/AGENTS.md
-!/platform/services/*/README.md
-!/platform/services/*/docs/**/*.md
-!/platform/tests/**/*.mjs
-!/platform/scripts/*.mjs
-!/products/*/AGENTS.md
-!/products/*/README.md
-!/products/*/PROJECT_STATUS.md
-!/products/*/package.json
-!/products/*/pyproject.toml
-!/products/*/docs/**/*.md
-!/products/*/dev-logs/**/*.md
-!/products/*/database/*.md
-!/products/*/database/migrations/*.sql
-!/products/*/database/schemas/*.sql
-!/products/*/services/*/AGENTS.md
-!/products/*/services/*/README.md
-!/products/*/services/*/docs/**/*.md
-!/products/*/tests/**/*.mjs
-!/products/*/scripts/*.mjs
-!/products/Australia_New_South_Wales_Property_Feasibility_Report_Service/*.md
-!/products/Australia_New_South_Wales_Property_Feasibility_Report_Service/Appendix_001_Terminology/*.md
-!/products/Australia_New_South_Wales_Property_Feasibility_Report_Service/DCF_Shared Database/README.md
-!/products/Australia_New_South_Wales_Property_Feasibility_Report_Service/DCF_Shared Database/Construction Cost/*.md
-# Blank official forms register (Markdown only; downloaded form PDFs stay local-only).
-!/products/Australia_New_South_Wales_Property_Feasibility_Report_Service/templates/**/*.md
-!/products/Australia_New_South_Wales_Property_Feasibility_Report_Service/schemas/**/*.json
-!/products/*_Service/src/**/*.py
-!/products/*_Service/tests/*.py
+!/.agents/skills/**/*.md
+
+# Shared code packages
+!/packages/README.md
 !/packages/*_Shared/README.md
 !/packages/*_Shared/package.json
 !/packages/*_Shared/pyproject.toml
@@ -65,14 +17,16 @@
 !/packages/*_Shared/tests/*.py
 !/packages/*_Shared/templates/**/*.md
 !/packages/*_Shared/templates/**/*.xlsx
-!/packages/README.md
+!/packages/*_Shared/templates/**/*.csv
 !/packages/data_format_contracts/**/*.json
 
-# Current workspace structure (code, docs, knowledge, scripts, skills, CI)
-!/.agents/skills/**/*.md
+# Automation scripts
 !/scripts/README.md
 !/scripts/**/*.py
 !/scripts/**/*.json
+!/scripts/**/*.md
+
+# Jurisdiction services
 !/services/AU/*_Service/README.md
 !/services/AU/*_Service/AGENTS.md
 !/services/AU/*_Service/*.md
@@ -88,28 +42,25 @@
 !/services/AU/*_Service/schemas/**/*.json
 !/services/TW/*_Service/*.md
 !/services/US/*/*.md
+
+# Documentation, terminology, regulations, case evidence
+!/docs/**/*.md
 !/terminology/**/*.md
 !/regulations/README.md
-!/case study/**/INDEX.md
-!/case study/**/README.md
-!/case study/**/_DA_Audit/*.md
-!/case study/**/.gitkeep
-!/docs/**/*.md
-!/tools/EN to ENTW translation tools for md files/*.mjs
-!/tools/EN to ENTW translation tools for md files/*.md
-!/tools/EN to ENTW translation tools for md files/*.json
+!/case_studies/**/INDEX.md
+!/case_studies/**/README.md
+!/case_studies/**/_DA_Audit/*.md
+!/case_studies/**/.gitkeep
 
-/platform/output/*
-/products/*/output/*
-# Case files stay local. Allow only the reviewed Markdown of the case below.
-/CASES_LOCAL_ONLY/*
-!/CASES_LOCAL_ONLY/Australia_New_South_Wales/
-/CASES_LOCAL_ONLY/Australia_New_South_Wales/*
-!/CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/
-/CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/*
-!/CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/
-!/CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/.gitignore
-# Private local workspaces (buyer inputs, uploads, generated artifacts)
+# Developer tooling
+!/tools/en_to_entw_translation/*.mjs
+!/tools/en_to_entw_translation/*.md
+!/tools/en_to_entw_translation/*.json
+!/tools/repository/*.mjs
+!/tools/repository/translation/*.mjs
+!/tools/repository/showcase/*.mjs
+
+# Private local workspaces, caches, and build output
 /local_workspace/
 [Ss][Cc][Uu][Ll][Tt][Aa]/
 Sculta output/
@@ -119,11 +70,4 @@ node_modules/
 .venv/
 _build/
 .env*
-澳洲建築地基類型選型基礎.md
-
-# English source and curated localization data are versioned. Local derivatives stay private.
-!/tools/repository/translation/*.mjs
-!/tools/repository/showcase/*.mjs
-!/platform/docs/terms.*.json
-!/products/*/docs/terms.*.json
-/translations/
+translations/

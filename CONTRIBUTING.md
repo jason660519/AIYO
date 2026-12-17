@@ -4,6 +4,18 @@
 
 ### Running Locally
 
+AIYO is a Python monorepo. `uv` owns the workspace and dependencies; run everything from the repository root.
+
+```bash
+uv sync                                      # install workspace members
+uv run --all-packages python -m pytest \
+  packages/All_Countries_Shared/tests \
+  services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests \
+  services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
+```
+
+The root `pyproject.toml` declares the workspace members; `uv.lock` is committed so `uv sync --locked` stays reproducible. Node is only used by the translation tooling under `tools/`.
+
 ### Git Workflow
 
 > **NEVER commit directly to `main`.** Always use feature branches.
@@ -33,19 +45,25 @@
 
 ### Pull Request Requirements
 
-Current test status: **XX unit test files** covering:
+Current test status: **20 unit test files / 178 tests**, all passing offline. Three tests stay skipped until the `sculta` binary is installed locally.
 
-- Provider translators and format conversion
+| Suite | Covers |
+|---|---|
+| `packages/All_Countries_Shared` | Shared intake and evidence domain, 3D massing contracts and verification, Sculta CLI adapter, import boundaries |
+| `services/AU/Australia_New_South_Wales_Property_Development_Application_Service` | DA baseline, document set generation, gap analysis, archive review |
+| `services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service` | Intake, screening, benchmarking, blind tests, NSW adapters, reporting |
+
+New work must keep this suite green; the case-study naming check runs in CI.
 
 ---
 
 ## Code Style
 
-- **ESLint** — Run `npm run lint` before committing
-- **Prettier** — Auto-formatted via `lint-staged` on commit (2 spaces, semicolons, double quotes, 100 char width, es5 trailing commas)
-- **TypeScript** — All `src/` code uses `.ts`/`.tsx`; `open-sse/` uses `.ts`/`.js`; document with TSDoc (`@param`, `@returns`, `@throws`)
-- **No `eval()`** — ESLint enforces `no-eval`, `no-implied-eval`, `no-new-func`
-- **Zod validation** — Use Zod v4 schemas for all API input validation
+- **Python** — Target 3.11+. Keep domain modules free of third-party dependencies; see [Third-Party Integration Standard](#third-party-integration-standard-ports--adapters).
+- **Tests** — `unittest` style. Every suite must run offline, with no network access.
+- **Contracts** — Validate every external payload against a versioned JSON Schema before use.
+- **No hardcoded secrets** — Read credentials from the environment; never commit them.
+- **Docstrings** — Document public functions with a short summary and its parameters and return value.
 - **File & Folder Naming (Repo-wide)** — All new or renamed files and directories across the repository (including `docs/`, `services/`, `scripts/`, and `_DA_Audit/` reports) must use **English ASCII names only** (no non-ASCII characters or spaces; use `snake_case` or `kebab-case`). Do **not** embed last-updated dates in filenames — record dates such as `updated_at` / `as_of` inside YAML frontmatter instead.
 
 ## Project Structure
@@ -54,7 +72,7 @@ Use the right top-level directory for your contribution so data, documentation, 
 
 | Directory | Purpose | Typical Contributors |
 | --- | --- | --- |
-| `case study/` | Real-world DA / development application case studies (see `Adding a Case Study` below) | Planners, developers, community |
+| `case_studies/` | Real-world DA / development application case studies (see `Adding a Case Study` below) | Planners, developers, community |
 | `regulations/` | Country/jurisdiction building & planning regulation references (PDFs, Markdown guides, summaries; e.g., `regulations/AU/NSW/`, `regulations/TW/TPE/`) | Architects, planners, domain researchers |
 | `packages/` | Shared executable code libraries (`src/`, `tests/`, `pyproject.toml` / `package.json`) imported by multiple services — **do not drop raw PDFs or standalone docs here** (see [`packages/README.md`](packages/README.md)) | Engineers |
 | `services/` | Domain-specific services (each with its own `src/`, `docs/` for engineering SDDs, and `knowledge/` for proprietary domain baselines) | Engineers & domain leads |
@@ -93,7 +111,7 @@ Record status dimensions separately rather than overloading a single label (use 
 
 ## Language & Glossary Policy
 
-- **English Originals**: All new original files, documentation, code comments, generated reports, and examples must be written in **English**. Keep third-party materials, official identifiers, and prescribed forms intact. Reader translations (e.g., Traditional Chinese) are generated separately via [`tools/EN to ENTW translation tools for md files/`](tools/EN%20to%20ENTW%20translation%20tools%20for%20md%20files/).
+- **English Originals**: All new original files, documentation, code comments, generated reports, and examples must be written in **English**. Keep third-party materials, official identifiers, and prescribed forms intact. Reader translations (e.g., Traditional Chinese) are generated separately via [`tools/en_to_entw_translation/`](tools/en_to_entw_translation/).
 - **Abbreviations & Glossaries**: On first use in a document, write the full English term followed by its abbreviation and link to the matching entry under `terminology/` (e.g., `State Significant Development (SSD)`); use the abbreviation alone thereafter. Headings, table headers, code, and prescribed forms are exempt.
 
 ---
@@ -143,15 +161,115 @@ Use lowercase `kebab-case` with the `aiyo-` prefix:
 
 ---
 
+## Testing
+
+- **Layout** — Every package and service keeps its tests in a `tests/` directory beside `src/`, named `test_<module>.py` to mirror the module under test. A test file never sits outside `tests/`, because the ignore allowlist only permits that path.
+- **Style** — `unittest` (`unittest.TestCase`), so the suite runs on the standard library alone. `pytest` may act as the runner.
+- **Offline** — Every test runs without network access. External engines are exercised through a Port's test double; live-endpoint tests are opt-in through an environment variable and must show a skip message naming it.
+- **Fixtures** — Frozen JSON, GeoJSON, or synthetic case packs only. Never commit private case documents or client drawings as fixtures.
+- **Coverage** — A new external integration ships a Port, a schema, a double, and unit tests in the same change. See [QA-001](docs/04_quality/quality_assurance.md) and [TP-001](docs/04_quality/test_plan.md).
+- **Run** — From the repository root: `uv run --all-packages python -m pytest packages/All_Countries_Shared/tests services/AU/*_Service/tests`.
+
+---
+
+## Third-Party Integration Standard (Ports & Adapters)
+
+Every external platform, government geodata API, commercial SDK, and external CLI tool (Sculta, Blender, NSW Spatial Services, DEA STAC, Overture Maps, future finance and valuation APIs) must integrate through a versioned Port, so core business logic never binds to a vendor. This section is the single source of truth for that pattern; it replaces the former ADR-001 document.
+
+### Layering and Dependency Direction
+
+| Layer | Location | May depend on | Forbidden |
+|---|---|---|---|
+| **Global Core & Ports** | `packages/All_Countries_Shared/src/aiyo_all_countries_shared/<domain>/` | Python stdlib and lightweight shared tooling such as `jsonschema` | Any jurisdiction package, government SDK, or vendor-specific format |
+| **Jurisdiction Adapters** | `packages/<Country>_<State>_Shared/src/aiyo_<region>_shared/` | `All_Countries_Shared` plus the region-specific network and parsing libraries | Cross-region imports (NSW must never import TW) |
+| **Business Services** | `services/<Country>/<ServiceName>/` | `All_Countries_Shared` plus the matching jurisdiction shared package | Calling external APIs directly (a hardwired `requests.get()` inside a workflow) |
+| **External CLI Adapters** | e.g. `packages/All_Countries_Shared/src/aiyo_all_countries_shared/massing_3d/sculta_cli.py` | The Port only | Importing the external engine as a library dependency |
+
+Every new module must satisfy the boundary check in `packages/All_Countries_Shared/tests/test_import_boundaries.py`.
+
+### Port Contracts
+
+- Define or reuse a Port as a `Protocol` plus a JSON Schema under `schemas/`, versioned as `contract_version` (`MAJOR.MINOR.PATCH`).
+- Requests and results must round-trip their `contract_version`, `request_id` or `job_id`, and an `input_hash`, so any output can be traced back to the inputs that produced it.
+- A result must separate success from failure and carry a structured `error` object instead of leaking a vendor exception.
+
+### Anti-Corruption Layer
+
+- Vendor-specific fields (Esri `wkid` and `esriGeometryPoint`, Overture `source_tags`, TopoExport filename formats, vendor internal codes) must be consumed inside the Adapter and converted to the AIYO standard schema. They must never cross the Port.
+- Every external result must carry a `provenance` block:
+
+| Field | Meaning |
+|---|---|
+| `source_id` | Data source identifier (e.g. `au-nsw-spatial-dem-5m`, `au-dea-stac-dem-2m`, `user-survey-upload`) |
+| `retrieved_at` | ISO 8601 UTC retrieval time |
+| `datum` | Coordinate and vertical datum (e.g. `EPSG:28356`, `AHD`, `WGS84`) |
+| `vertical_accuracy_m` | Estimated vertical error in metres; use `null` when unknown, never `0` |
+| `license` | Source licence (e.g. `CC BY 4.0`, `ODbL`, `Proprietary`) |
+| `allowed_stages` | Design stages allowed to use the data (e.g. `["G0", "G1", "G2"]`) |
+
+### Error Taxonomy and Fallback
+
+- Adapters must catch low-level exceptions and map them to a standard category: `unavailable`, `rate_limited`, `auth_error`, `no_coverage`, `adapter_error`.
+- Every network call must set an explicit `timeout` and a bounded number of retries with exponential backoff.
+- Multi-source scenarios (for example elevation lookup) run the waterfall in the Use Case, not inside a single Adapter: user survey → government high-precision LiDAR → regional DEM → global DEM → explicitly missing.
+
+### Offline Testing
+
+- Core and Use Case tests run fully offline, using `doubles.py` or frozen JSON and GeoJSON fixtures.
+- Tests that hit a live endpoint are opt-in through an environment variable, so external downtime cannot fail CI.
+- Cache only publicly licensed data (for example CC BY 4.0 government geodata); never bulk-cache data whose terms forbid it.
+
+### Reference Implementation
+
+`packages/All_Countries_Shared/src/aiyo_all_countries_shared/massing_3d/` is the reference layout:
+
+- `domain.py` — pure domain calculation and validation with **zero third-party dependencies**; it must run on the Python stdlib alone.
+- `contract.py` and `schemas/` — the Port `Protocol` and strict versioned JSON Schemas.
+- `use_case.py` — workflow orchestration, depending on the Port interface only.
+- `doubles.py` — offline test doubles (`SuccessDouble`, `FailureDouble`).
+- `sculta_cli.py` — external engine Adapter, invoked as a separate OS process so licensing and coupling stay out of the core.
+
+### Adapter Checklist
+
+Before adding any external API or tool Adapter, complete all five steps:
+
+1. Define or reuse a Port in `packages/All_Countries_Shared` (`Protocol` plus JSON Schema).
+2. Implement the Adapter in the matching jurisdiction package, with anti-corruption conversion and `provenance` metadata.
+3. Register the endpoint, authentication method, licence, and accuracy tier in `docs/03_architecture/api_specification/`.
+4. Add offline `doubles.py` and unit tests, including exception isolation and a test that no vendor field crosses the Port.
+5. Run `packages/All_Countries_Shared/tests/test_import_boundaries.py` to confirm the dependency direction.
+
+---
+
 ## Adding a Service
 
-step 1
+A service is a jurisdiction-specific business outcome. It lives at `services/<Country>/<Service_Name>/` and must ship four things:
+
+```
+services/<Country>/<Service_Name>/
+  README.md          what the service delivers, and how to run it
+  AGENTS.md          the operating instructions an AI agent or engineer reads first
+  pyproject.toml     manifest with the workspace dependencies
+  src/<package_name>/the implementation, as an importable package
+  tests/             one test file per module, named test_<module>.py
+  docs/              engineering design documents for this service
+  knowledge/         proprietary domain baselines: regulations, matrices, references
+```
+
+Register the new service in the uv workspace by adding its path to `[tool.uv.workspace] members` in the root `pyproject.toml`, then run `uv sync`.
+
+## Rules for a new service
+
+- **Dependency direction**: a service may import the shared packages and its own jurisdiction package. It must never import another service, and a shared package must never import a service. The check in `packages/All_Countries_Shared/tests/test_import_boundaries.py` enforces this.
+- **External integrations**: a service that reads external data implements an Adapter for a Port defined in `packages/All_Countries_Shared`. See [Third-Party Integration Standard](#third-party-integration-standard-ports--adapters).
+- **Tests are mandatory**: a service ships tests in the same change as its code, and the suite must pass offline. See [Testing](#testing).
+- **Documents have one home**: a service's own design belongs in `docs/`, its domain baselines in `knowledge/`, and the product-level documents in the repository `docs/` folder. See [DOC-MAP-001](docs/00_management/documentation_map.md).
 
 
 
 ## Adding a Case Study
 
-Place contributed case studies under `case study/<Collection>/<Category>/` (grouped by property type category with no spaces, e.g., `Apartments/`, `BoardingHouse/`, `Childcare/`, `DataCenter/`, `Offices/`, `ShopTop/` under `case study/AU_NSW_DA Application Case Study/`).
+Place contributed case studies under `case_studies/<Collection>/<Category>/` (grouped by property type category with no spaces, e.g., `Apartments/`, `BoardingHouse/`, `Childcare/`, `DataCenter/`, `Offices/`, `ShopTop/` under `case_studies/au_nsw_da_application_case_study/`).
 
 ### Folder Naming Rule
 
@@ -229,32 +347,27 @@ Brief summary of the development proposal, key planning issues, and notes on inc
 
 ### Pull Request Checklist
 
-- [ ] Tests pass (`npm test`)
-- [ ] Linting passes (`npm run lint`)
-- [ ] Build succeeds (`npm run build`)
-- [ ] TypeScript types added for new public functions and interfaces
+- [ ] Tests pass (`uv run --all-packages python -m pytest`)
+- [ ] Case-study folder names pass the CI naming check
 - [ ] No hardcoded secrets or fallback values
-- [ ] Error responses route through
-- [ ] All inputs validated with Zod schemas
+- [ ] Error responses route through the documented error taxonomy
+- [ ] All inputs validated with a versioned JSON Schema
 - [ ] Documentation updated (if applicable)
-- [ ] No AI/bot `Co-authored-by` trailers in commit messages (Hard Rule #16) — human collaborators whose work is reused are credited with standard `Co-authored-by: Name <email>` trailers
+- [ ] No AI/bot `Co-authored-by` trailers in commit messages — human collaborators whose work is reused are credited with standard `Co-authored-by: Name <email>` trailers
 
 ---
 
 ## Releasing
 
-Releases are managed via the `/generate-release` workflow. When a new GitHub Release is created, the package is **automatically published to npm** via GitHub Actions.
-
-For VPS deploys, use `npm run build:release` (not `npm run build`) — it performs a clean
-rebuild, assembles the bundle into `dist/`, and writes the `dist/BUILD_SHA` sentinel.
-Then use the `/deploy-vps-*-cc` skills which rsync `dist/` to the remote `app/` directory.
+- AIYO ships through Git tags and GitHub Releases. There is no package registry publication.
+- Follow [Semantic Versioning](#versioning), and keep the Web and Mobile (iOS / Android) release versions independent so mobile store review cycles do not block web deployments.
+- Before tagging, confirm the full test suite passes and the case-study naming check is green.
 
 ---
 
 ## Getting Help
 
-- **Architecture**: See [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md)
-- **API Reference**: See [`docs/reference/API_REFERENCE.md`](docs/reference/API_REFERENCE.md)
-- **Security docs**: [`docs/security/CLI_TOKEN.md`](docs/security/CLI_TOKEN.md), [`docs/security/ROUTE_GUARD_TIERS.md`](docs/security/ROUTE_GUARD_TIERS.md), [`docs/security/ERROR_SANITIZATION.md`](docs/security/ERROR_SANITIZATION.md), [`docs/security/PUBLIC_CREDS.md`](docs/security/PUBLIC_CREDS.md)
-- **Ops docs**: [`docs/ops/SQLITE_RUNTIME.md`](docs/ops/SQLITE_RUNTIME.md)
-- **Issues**: [github.com/diegosouzapw/OmniRoute/issues](https://github.com/diegosouzapw/OmniRoute/issues)
+- **Third-party integration rules**: [Third-Party Integration Standard](#third-party-integration-standard-ports--adapters)
+- **System architecture**: [`docs/03_architecture/`](docs/03_architecture/)
+- **API specifications**: [`docs/03_architecture/api_specification/`](docs/03_architecture/api_specification/)
+- **Issues**: [github.com/jason660519/AIYO/issues](https://github.com/jason660519/AIYO/issues)

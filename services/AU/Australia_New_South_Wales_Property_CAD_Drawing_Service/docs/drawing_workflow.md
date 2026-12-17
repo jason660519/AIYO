@@ -39,7 +39,7 @@ flowchart TD
 - **Coordinate Convention**: Local metres (`x-east, y-north, z-up`), `G` starts at elevation `0.0 m`, upper storeys accumulate positively, basements subtract negatively.
 
 ### Stage 3 — 3D Massing Preview via Sculta (`G2 / 02A`)
-- **Owner**: `packages/All_Countries_Shared` (`preview/contract.py`, `preview/sculta_cli.py`, `preview/verify.py`).
+- **Owner**: `packages/All_Countries_Shared` (`massing_3d/contract.py`, `massing_3d/sculta_cli.py`, `massing_3d/verify.py`).
 - **Contract (`aiyo_preview v1.1`)**: Sculta is invoked as an external GPL OS process (never imported as a Python/Node dependency). It consumes only pure per-floor geometry (`floors[]`: `id`, `outline_m`, `elevation_m`, `height_m`) and outputs validated `PNG` views (`north-up`, `street-south`, `iso`) plus a shared `GLB` model.
 - **Boundary**: Sculta outputs are **envelope previews only** — never certified GFA, statutory compliance, or construction drawings.
 
@@ -65,6 +65,6 @@ flowchart TD
 
 ## Related Modules
 
-- Shared intake model: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py`](../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py)
-- Shared 3D preview contract & Sculta CLI adapter: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/preview/`](../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/preview/)
-- Shared PDF generator: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py`](../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py)
+- Shared intake model: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py)
+- Shared 3D massing contract & Sculta CLI adapter: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/massing_3d/`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/massing_3d/)
+- Shared PDF generator: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py)

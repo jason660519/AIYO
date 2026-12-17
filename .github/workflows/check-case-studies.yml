@@ -3,7 +3,7 @@ name: Check Case Study Names
 on:
   pull_request:
     paths:
-      - "case study/**"
+      - "case_studies/**"
       - "scripts/ci/check_case_study_names.py"
       - "scripts/ci/rules/**"
       - ".github/workflows/check-case-studies.yml"

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CASE_STUDY_ROOT = REPO_ROOT / "case study"
+DEFAULT_CASE_STUDY_ROOT = REPO_ROOT / "case_studies"
 RULES_DIR = Path(__file__).resolve().parent / "rules"
 
 ALLOWED_OUTCOMES = {
@@ -232,7 +232,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         "--root",
         type=Path,
         default=DEFAULT_CASE_STUDY_ROOT,
-        help="Path to the 'case study' root directory (default: repo 'case study/').",
+        help="Path to the 'case_studies' root directory (default: repo 'case_studies/').",
     )
     parser.add_argument(
         "--name",

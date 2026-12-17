@@ -30,7 +30,7 @@ Lightweight automation scripts organized by purpose (not by country). Country-sp
 # Check a single folder name before creating it
 uv run python scripts/ci/check_case_study_names.py --name AU_NSW_2750_Penrith_64_Union_Road_2022_10F_Apt_Approved
 
-# Check all case study folders under 'case study/'
+# Check all case study folders under 'case_studies/'
 uv run python scripts/ci/check_case_study_names.py
 
 # Check only folders added/renamed in the current branch (PR CI mode)

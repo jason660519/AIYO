@@ -3,7 +3,7 @@
 Derives a deterministic, pathway-consistent `DocSet`, `ComplianceRow` items,
 and `GapItem` register from `nsw-casepack.v2` and `da-baseline.v1`. Pure domain
 core: no filesystem, CLI, template, wall-clock, or third-party dependencies
-(ADR-001, ADR-002).
+(Ports & Adapters standard).
 """
 
 from __future__ import annotations

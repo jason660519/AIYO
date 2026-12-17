@@ -1,7 +1,7 @@
 """DA baseline domain model (`da-baseline.v1`) and output port (`BaselineSource`).
 
 Contains pure planning-requirement structures and deterministic selection rules
-with no filesystem, CLI, or template dependencies (ADR-001, ADR-002).
+with no filesystem, CLI, or template dependencies (Ports & Adapters standard).
 """
 
 from .domain import (

@@ -2,7 +2,7 @@
 
 Compares screening results against reference judgements (either historical
 backtest ground truth or independent planner blind-test judgements). Keeps all
-validation manual and dependency-free per ADR-001.
+validation manual and dependency-free per the Ports & Adapters standard.
 
 Historical backtest runs are strictly non-qualifying for commercial release:
 ``mode='backtest'`` always sets ``prd_s8_eligible = False`` with an explicit

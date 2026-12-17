@@ -30,6 +30,32 @@ Reusable `.xlsx` financial feasibility and cash flow templates shared across all
 | [`Childcare_BuildToOperate_Feasibility_CashFlow_Model.xlsx`](./Childcare_BuildToOperate_Feasibility_CashFlow_Model.xlsx) | Childcare | BuildToOperate | Executive Summary, Assumptions & Budget, Operations & Staffing, Dev Cash Flow (Quarterly), Hold Refi & Exit, Sensitivity & Returns |
 | [`ShopTop_SellAndHold_Feasibility_CashFlow_Model.xlsx`](./ShopTop_SellAndHold_Feasibility_CashFlow_Model.xlsx) | ShopTop | SellAndHold | Executive Summary, Assumptions & Budget, Sales & Retail Schedule, Dev Cash Flow (Quarterly), Retail Hold & Exit, Sensitivity & Returns |
 
-## Standard Parameter Sync (Planned)
+## Standard Parameter Sync
 
-To let downstream 3D preview (`Sculta`) and CAD pipelines read user-tuned parameters safely without fragile cell coordinates, new or upgraded templates should expose a standardized key-value input table (`parameter_key | value | unit`) covering land/design parameters (`site_area_sqm`, `fsr`, `site_coverage_pct`, `landscaping_pct`, `storeys`, `floor_height_m`, `total_height_m`, `basement_levels`, `parking_spaces`, `dwellings`) and financial assumptions (`design_fee_pct`, `agent_fee_pct`, `interest_rate_pct`, `discount_rate_pct`).
+The downstream 3D preview (`Sculta`) and the CAD pipeline read user-tuned parameters from one standardized key-value table, never from fragile cell coordinates. The table has four columns: `parameter_key | value | unit | description`.
+
+### Parameter keys
+
+| Group | Keys |
+| --- | --- |
+| Land and design | `site_area_sqm`, `fsr`, `site_coverage_pct`, `landscaping_pct`, `storeys`, `floor_height_m`, `basement_levels`, `parking_spaces`, `dwellings` |
+| Financial assumptions | `design_fee_pct`, `agent_fee_pct`, `interest_rate_pct`, `discount_rate_pct` |
+
+### Where the table lives
+
+| File | Role |
+| --- | --- |
+| `<Template>.xlsx` with an `Inputs` sheet | The live workbook the owner tunes. This sheet wins when it is present. |
+| `<Template>.inputs.csv` | The same rows as CSV, shipped beside every template. It carries the template defaults. |
+
+The shared workbooks are **not** rewritten by the tooling. A workbook round trip through `openpyxl` drops the embedded drawings, so the templates keep their original bytes and their default parameter set lives in the sidecar. A maintainer who adds an `Inputs` sheet to a workbook in Excel gets the live behaviour automatically.
+
+### Running the sync
+
+```bash
+uv run --all-packages python scripts/dev/sync_financial_model_inputs.py \
+    <workbook>.xlsx \
+    --output local_workspace/<case>/output/01_parameters/design_parameters.json
+```
+
+The output carries the site metrics, the envelope, and the per-floor outlines that the massing preview consumes, together with an `input_hash` of the parameters that produced it. Run `--list-keys` to print every key the script understands. The implementation lives in `packages/All_Countries_Shared/src/aiyo_all_countries_shared/financial/`.

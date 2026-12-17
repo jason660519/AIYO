@@ -3,7 +3,7 @@
 > **Important:** This directory contains **shared executable code packages** (Python / Node.js libraries with `src/`, `tests/`, `pyproject.toml`, or `package.json`) that are imported by multiple services under `services/`.
 >
 > **Do NOT place raw PDFs, DA case studies, or standalone building regulation documents here.**
-> - Contributing a DA / planning case study? Place it in [`case study/`](../case%20study/) and follow [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+> - Contributing a DA / planning case study? Place it in [`case_studies/`](../case_studies/) and follow [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 > - Contributing building/planning regulation references or Markdown guides? Place them in `regulations/<Country>/<State>/` (e.g., `regulations/AU/NSW/`, `regulations/TW/TPE/`).
 
 ## Current Packages
