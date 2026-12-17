@@ -51,16 +51,16 @@
 
 | **参数分类** | **英文名称** | **中文名称** | **计算说明** |
 | --- | --- | --- | --- |
-| [SLS](.#sls-zh)组合 | [SLS](.#sls-zh) Load Combination | 使用极限状态组合 | G + 0.4Q = 33,100 + 0.4×6,130 = 35,552 kN |
-| [ULS](.#uls-zh)重力主导 | [ULS](.#uls-zh) Gravity Load | 极限状态重力组合 | 1.2G + 1.5Q = 39,720 + 9,195 = 48,915 kN |
-| [ULS](.#uls-zh)地震主导 | [ULS](.#uls-zh) Seismic Load | 极限状态地震组合 | G + 0.3Q + E\_u = 34,939 kN（垂直） + 1,705 kN（水平） |
+| [SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh)组合 | [SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh) Load Combination | 使用极限状态组合 | G + 0.4Q = 33,100 + 0.4×6,130 = 35,552 kN |
+| [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh)重力主导 | [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh) Gravity Load | 极限状态重力组合 | 1.2G + 1.5Q = 39,720 + 9,195 = 48,915 kN |
+| [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh)地震主导 | [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh) Seismic Load | 极限状态地震组合 | G + 0.3Q + E\_u = 34,939 kN（垂直） + 1,705 kN（水平） |
 
 #### 2.5 基础设计参数
 
 | **参数分类** | **英文名称** | **中文名称** | **计算说明** |
 | --- | --- | --- | --- |
 | 桩数 | Number of Piles | 桩数 | 38根（8×5网格，间距3m） |
-| 单桩承载力（[SLS](.#sls-zh)） | Pile Capacity ([SLS](.#sls-zh)) | 单桩承载力 | P\_max=1,157 kN（压力），T=335 kN（拉力） |
+| 单桩承载力（[SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh)） | Pile Capacity ([SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh)) | 单桩承载力 | P\_max=1,157 kN（压力），T=335 kN（拉力） |
 | 筏板厚度 | Raft Thickness | 筏板厚度 | 600mm（核心筒下800mm） |
 | 桩径 | Pile Diameter | 桩径 | 600mm钻孔桩（砂岩端承≥1,500 kN） |
 
@@ -105,7 +105,7 @@
 
 3. 垂直荷載計算（永久荷載與活荷載）
 
-4. 荷載組合（[SLS](.#sls-zh)和[ULS](.#uls-zh)）
+4. 荷載組合（[SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh)和[ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh)）
 
 5. 橫向荷載計算（風荷載和地震荷載）
 
@@ -157,8 +157,8 @@
 | 地震基底剪力 | Base Shear (V\_eq) | 基底剪力 | [1.3×0.08×1.35×0.7/2.0]×34,939 kN = 1,705 kN |
 | 风基底剪力 | Wind Load (F\_wind) | 风荷载 | 1.74 kPa × 853.7 m² = 1,485 kN (保守取 1,500 kN) |
 | 荷载组合 |  |  |  |
-| [SLS](.#sls-zh)组合 | [SLS](.#sls-zh) Load Combination | 使用极限状态组合 | G + 0.4Q = 33,100 + 0.4×6,130 = 35,552 kN |
-| [ULS](.#uls-zh)重力主导 | [ULS](.#uls-zh) Gravity Load | 极限状态重力组合 | 1.2G + 1.5Q = 39,720 + 9,195 = 48,915 kN |
+| [SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh)组合 | [SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh) Load Combination | 使用极限状态组合 | G + 0.4Q = 33,100 + 0.4×6,130 = 35,552 kN |
+| [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh)重力主导 | [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh) Gravity Load | 极限状态重力组合 | 1.2G + 1.5Q = 39,720 + 9,195 = 48,915 kN |
 | 地震倾覆力矩 | Overturning Moment (M\_OT) | 倾覆力矩 | V\_eq × 0.7h = 1,705 kN × 22.05 m = 37,615 kN·m |
 
 ### 2. 关键设计计算
@@ -254,8 +254,8 @@ Veq=[kp⋅Z⋅Ch(T)⋅Spμ]×Wseismic
 | --- | --- | --- |
 | 桩数 | 38根 | 8×5网格布局（间距3m），边桩抗拔加强 |
 | 桩径 | 600 mm | 钻孔灌注桩，穿透黏土层至砂岩层（深度≥15m） |
-| [SLS](.#sls-zh)最大压力 | 1,157 kN/桩 | Pmax=35,55238+37,615×10.51,764=934+223  *P*  *max*  ​  =  38  35,552  ​  +  1,764  37,615×10.5  ​  =934+223 |
-| [ULS](.#uls-zh)最大压力 | 1,736 kN/桩 | 1.5×1,157  1.5×1,157 |
+| [SLS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#sls-zh)最大压力 | 1,157 kN/桩 | Pmax=35,55238+37,615×10.51,764=934+223  *P*  *max*  ​  =  38  35,552  ​  +  1,764  37,615×10.5  ​  =934+223 |
+| [ULS](../../AU_STRUCTURAL_TECHNICAL_TERMS_EN_TW.md#uls-zh)最大压力 | 1,736 kN/桩 | 1.5×1,157  1.5×1,157 |
 | 桩身抗拔力 | 335 kN/桩 | 配筋6N24（  As=2,712mm2  *A*  *s*  ​  =2,712mm  2  ,  fy=500MPa  *f*  *y*  ​  =500MPa) |
 
 #### 3.2 筏板设计

@@ -39,7 +39,7 @@ Decision record, 13 December 2026/00_方案暫緩與結案紀錄_2026-12-12.md>)
 - [SWP](../../../CONTRIBUTING.md#project-terminology--statuses) SITE3D — Existing site
 - [SWP](../../../CONTRIBUTING.md#project-terminology--statuses) COST — Cost parameters (legacy path unverified — `Parameter_001_Cost_and_Finance_Management`)
 - [SWP](../../../CONTRIBUTING.md#project-terminology--statuses) REG — Codes
-- [SWP](../../../CONTRIBUTING.md#project-terminology--statuses) TERM — [Technical terms](../../../terminology/AU/NSW_Construction_and_DA_Terminology)
+- [SWP](../../../CONTRIBUTING.md#project-terminology--statuses) TERM — [Technical terms](../../../terminology/README.md)
 - LM — Leasing research
 - REF — Examples (legacy path unverified — `Feasibility_Analysis_and_Study/BoardingHouse_Example`)
 - Shared engineering · [AI engineering workflow R02 · gates, option changes and automation](AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) · Shared assets and archive (legacy path unverified — `Shared_Engineering/CADs/README.md`)

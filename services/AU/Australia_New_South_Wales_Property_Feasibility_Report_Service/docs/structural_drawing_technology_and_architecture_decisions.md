@@ -24,7 +24,7 @@
 
 在規劃 `development-feasibility` 的 G2–G5 結構分析與出圖商業服務時，必須同時滿足兩個條件：
 1. **工程自動化相容性**：必須能無頭（Headless）執行於 AIYO 現有的 **Mac / Linux Docker + Python + Blender** 管線，並符合 Ports & Adapters 標準的輸入雜湊與可重現性要求。
-2. **澳洲 NSW 法定合規性**：10 層公寓屬於 **[National Construction Code (NCC, 國家建築規範)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ncc-zh) / [Building Code of Australia (BCA, 澳洲建築規範)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#bca-zh) Class 2 建築**，受 *Design and Building Practitioners Act 2020 (DBP Act)* 管轄。任何用於申請 Construction Certificate (CC) 或施工的結構圖說，皆須由 NSW 註冊的 Design Practitioner (Structural Engineering) / CPEng 簽發 **Design Compliance Declaration (DCD)**。
+2. **澳洲 NSW 法定合規性**：10 層公寓屬於 **[National Construction Code (NCC, 國家建築規範)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ncc-zh) / [Building Code of Australia (BCA, 澳洲建築規範)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#bca-zh) Class 2 建築**，受 *Design and Building Practitioners Act 2020 (DBP Act)* 管轄。任何用於申請 Construction Certificate (CC) 或施工的結構圖說，皆須由 NSW 註冊的 Design Practitioner (Structural Engineering) / CPEng 簽發 **Design Compliance Declaration (DCD)**。
 
 ---
 

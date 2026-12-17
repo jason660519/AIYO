@@ -14,7 +14,7 @@ Pass the gates in order. A study may stop at any gate. Stopping early is a resul
 | Gate | Question | Deliverable in the study folder | Stop or park if |
 |---|---|---|---|
 | **G0 Intake** | Which decision does this study test? | INDEX.md status card: code, one-line question, owner, reviewer | No clear question or owner |
-| **G1 Planning gateway** | Is the use permitted, does the lot qualify, which pathway applies? | `01_Planning_Controls_Table.md` with knock-out items first | A knock-out item fails and there is no realistic variation path (e.g. [Local Environmental Plan (LEP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) cl 4.6) |
+| **G1 Planning gateway** | Is the use permitted, does the lot qualify, which pathway applies? | `01_Planning_Controls_Table.md` with knock-out items first | A knock-out item fails and there is no realistic variation path (e.g. [Local Environmental Plan (LEP)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) cl 4.6) |
 | **G2 Yield** | How much can be built inside the controls? | `CADs/Parameters/design_parameters.json`, Sculta preview (workflow step 02A), GFA and dwelling or room count | Yield cannot reach what G3 needs |
 | **G3 Financial** | Does the money work? | `Financial/financial_inputs.json`, model run, `02_Financial_Feasibility.md` | Below the owner's hurdle after sensitivity |
 | **G4 Decision** | Go, park or drop? | `03_Decision_Memo_R<nn>.md`: one page, recommendation, top risks, what would change it | Owner decides |
@@ -27,13 +27,13 @@ Run G1 before any design time. Run a quick G2/G3 together when G1 passes: a nega
 **G1 Planning (NSW hierarchy).** Check from the top down. Cite instrument, clause and check date; mark ✅ confirmed, 🟡 estimated or ❓ to check.
 
 1. Site: title (lot/DP), area, frontage, easements, Section 10.7 planning certificate, hazards (flood, bushfire, heritage, contamination).
-2. Permissibility: zone and land-use table (Penrith LEP 2010), and any State pathway that overrides it (Housing [State Environmental Planning Policy (SEPP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh) chapters such as in-fill affordable housing, boarding houses, co-living, low and mid-rise housing; TOD).
+2. Permissibility: zone and land-use table (Penrith LEP 2010), and any State pathway that overrides it (Housing [State Environmental Planning Policy (SEPP)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh) chapters such as in-fill affordable housing, boarding houses, co-living, low and mid-rise housing; TOD).
 3. Knock-out standards: minimum lot size or frontage, site-area minimums in the pathway, storey limits, prohibited uses. List these first.
-4. Built form: height, FSR (LEP map or SEPP non-discretionary standard, plus any bonus and its conditions), setbacks and separation (Penrith [Development Control Plan (DCP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh) 2014, [Apartment Design Guide (ADG)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh)), deep soil, landscaping.
+4. Built form: height, FSR (LEP map or SEPP non-discretionary standard, plus any bonus and its conditions), setbacks and separation (Penrith [Development Control Plan (DCP)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh) 2014, [Apartment Design Guide (ADG)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh)), deep soil, landscaping.
 5. Parking and access: SEPP or DCP rates, vehicle access, waste.
 6. Use-specific standards (e.g. Child Care Planning Guideline, boarding room sizes).
 7. Approval pathway and authority (Council, Local Planning Panel, State).
-8. Building code ([National Construction Code (NCC)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#ncc-zh)/[Building Code of Australia (BCA)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#bca-zh) class, effective height, exits) is noted here but resolved in G5.
+8. Building code ([National Construction Code (NCC)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ncc-zh)/[Building Code of Australia (BCA)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#bca-zh) class, effective height, exits) is noted here but resolved in G5.
 
 **G2 Yield.** Use the Sculta preview for the envelope. Convert to GFA with the study's own rules (walls, core, exclusions). Record dwellings or rooms per level. Never report the envelope FSR as GFA.
 

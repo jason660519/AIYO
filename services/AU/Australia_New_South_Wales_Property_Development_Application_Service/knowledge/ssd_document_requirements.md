@@ -4,11 +4,11 @@
 
 - **Version**: v1.0
 - **As-at date**: 2026-12-15 (Asia/Shanghai)
-- **Scope**: Development declared **State Significant Development ([State significant development (SSD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ssd-zh))** under **s4.36** of the NSW *Environmental Planning and Assessment Act 1979* (EP&A Act); determined by the **Minister for Planning or the Independent Planning Commission ([Independent Planning Commission (IPC)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ipc-zh))**.
+- **Scope**: Development declared **State Significant Development ([State significant development (SSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ssd-zh))** under **s4.36** of the NSW *Environmental Planning and Assessment Act 1979* (EP&A Act); determined by the **Minister for Planning or the Independent Planning Commission ([Independent Planning Commission (IPC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ipc-zh))**.
 - **Primary case references**: SSD templates under `CASES_LOCAL_ONLY/Australia_New_South_Wales/templates/` (48-storey 614-632 High Street Penrith `SSD-99780457`; Atlassian Office & Hotel `SSD-10405`).
 - **Document nature**: A **requirements baseline** for AIYO when generating SSD lodgement documents; bilingual English–Chinese.
 
-> ⚠️ **Currency statement**: SSD thresholds and categories changed repeatedly during 2024–2026 (Housing [State Environmental Planning Policy (SEPP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh), HDA designation, Planning System Reforms Act 2025). This document is current as at **the provisions in force on 2026-12-15** and notes the changes.
+> ⚠️ **Currency statement**: SSD thresholds and categories changed repeatedly during 2024–2026 (Housing [State Environmental Planning Policy (SEPP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh), HDA designation, Planning System Reforms Act 2025). This document is current as at **the provisions in force on 2026-12-15** and notes the changes.
 
 ---
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | **In-fill affordable housing** | Schedule 1 **s26A** | Residential component CIV **> $75M (Greater Sydney)**; **> $30M (regional elsewhere)**; and the residential component **≥15% affordable housing, retained for ≥15 years** |
 | **Public authority housing (AHO / LAHC)** | Schedule 1 **s26** | CIV **> $30M** or **> 75 dwellings** |
-| **Seniors housing** | Schedule 1 **s28** | Seniors housing component [Estimated development cost (EDC)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#edc-zh) **> $30M (Greater Sydney)** |
+| **Seniors housing** | Schedule 1 **s28** | Seniors housing component [Estimated development cost (EDC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh) **> $30M (Greater Sydney)** |
 | **Build-to-rent (BTR)** | Housing SEPP Ch 3 Pt 4 | CIV **> $50M (Greater Sydney, excluding City of Sydney)**; **> $30M (elsewhere)** |
 | **HDA ministerial designation (call-in)** | s4.36(3) | EOI threshold about **> $60M and ≥100 dwellings** (Greater Sydney / Newcastle / Wollongong); **$30M and ≥40 dwellings** (elsewhere) |
 | **TOD accelerated precincts** | Schedule 2 **s19** | Per TOD thresholds |
@@ -38,9 +38,9 @@
 | Specified development on port land | Transport and Infrastructure SEPP 2021 Ch 5 | Per that SEPP |
 
 ### 1.4 Key clarifications
-- **There is no single universal threshold for residential.** $75M = in-fill affordable (Greater Sydney); $30M = seniors / public housing / regional in-fill; $100M = tourist/hotel/commercial. **General residential / commercial / retail development over $100M is not SSD but [Regionally significant development (RSD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rsd-zh).**
+- **There is no single universal threshold for residential.** $75M = in-fill affordable (Greater Sydney); $30M = seniors / public housing / regional in-fill; $100M = tourist/hotel/commercial. **General residential / commercial / retail development over $100M is not SSD but [Regionally significant development (RSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rsd-zh).**
 - **The SSD versus RSD divide**: SSD = state significant (Minister / IPC decides); RSD = regionally significant (general development with CIV > $30M; decided by the LPP / Panel). The two differ; do not confuse them.
-- **SSD is not constrained by a [Local Environmental Plan (LEP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) prohibition**: if an SSD project is wholly prohibited by an EPI, it must be assessed together with a LEP/SEPP amendment (usually decided by the IPC).
+- **SSD is not constrained by a [Local Environmental Plan (LEP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) prohibition**: if an SSD project is wholly prohibited by an EPI, it must be assessed together with a LEP/SEPP amendment (usually decided by the IPC).
 
 ---
 
@@ -51,11 +51,11 @@
 
 | Stage | Key points |
 |---|---|
-| **Scoping / [Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sears-zh)** | Submit a **Scoping Report** to the Planning Secretary to apply for **SEARs (Secretary's Environmental Assessment Requirements)** |
-| **[Environmental impact statement (EIS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#eis-zh)** | Every SSD **must include an EIS (with Declaration)**; its sections must respond to the SEARs |
+| **Scoping / [Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sears-zh)** | Submit a **Scoping Report** to the Planning Secretary to apply for **SEARs (Secretary's Environmental Assessment Requirements)** |
+| **[Environmental impact statement (EIS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#eis-zh)** | Every SSD **must include an EIS (with Declaration)**; its sections must respond to the SEARs |
 | **Lodgement** | Via the **NSW Planning Portal — Major Projects** entry; if the form is non-compliant or documents are incomplete, the Department may return it **within 14 days** of receipt; deemed lodged after payment |
 | **Public exhibition** | **At least 28 days**; **14 days for related residential applications** (under the Department Community Participation Plan) |
-| **[Response to submissions (RtS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rts-zh)** | After exhibition, submit a **Response to Submissions Report** (including a Submissions Report) |
+| **[Response to submissions (RtS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rts-zh)** | After exhibition, submit a **Response to Submissions Report** (including a Submissions Report) |
 | **Time limit** | An EIS lapses if not submitted **within 2 years after the SEARs are issued**; for **HDA call-in residential** this shortens to **9 months** (the Secretary may extend) |
 | **Determination** | Minister or IPC, assessed under EP&A Act **s4.15** |
 
@@ -66,7 +66,7 @@ SSD fees are set out in **Part 5 (SSD application fees) and Part 6 (additional f
 
 ## 3. Required Document Set
 
-> SSD has no single statutory checklist of the "[Development Control Plan (DCP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh) F3" kind; the document set is driven item-by-item by the **SEARs** and organised using the **EIS Appendix A–ZZ** classification (see the `SSD-99780457` / `SSD-10405` templates).
+> SSD has no single statutory checklist of the "[Development Control Plan (DCP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh) F3" kind; the document set is driven item-by-item by the **SEARs** and organised using the **EIS Appendix A–ZZ** classification (see the `SSD-99780457` / `SSD-10405` templates).
 
 ### 3.1 Main and preliminary documents
 
@@ -96,11 +96,11 @@ SSD fees are set out in **Part 5 (SSD application fees) and Part 6 (additional f
 ### 3.4 Appendix classification (Appendix A–ZZ)
 
 - Single letters **A–Z**, continuing with double letters **AA–ZZ** (e.g. `Appendix AA - Geotechnical Investigation`, `Appendix ZZ - Attestation`), and may include addenda `PP1 / PP2`.
-- Common appendix categories: Architectural Drawings, Design Report, Geotechnical, Flood, Traffic & Transport, Acoustic, Contamination, Biodiversity, Aboriginal Heritage, [Ecologically sustainable development (ESD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#esd-zh)/Sustainability, Waste, Utilities, Landscape, Visual Impact, Aviation, Civil/Stormwater, Social Impact, Accessibility.
+- Common appendix categories: Architectural Drawings, Design Report, Geotechnical, Flood, Traffic & Transport, Acoustic, Contamination, Biodiversity, Aboriginal Heritage, [Ecologically sustainable development (ESD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#esd-zh)/Sustainability, Waste, Utilities, Landscape, Visual Impact, Aviation, Civil/Stormwater, Social Impact, Accessibility.
 - Modification (**s4.55**): Modification Report, Consolidated Consent, Stamped Plans (e.g. `SSD-10405-MOD-9 …`).
 
 ### 3.5 Technical report list (determined case-by-case by the SEARs; scope usually covers)
-Design Quality / SEPP 65 (apartments), Built Form & Urban Design, Residential Amenity (solar access, cross ventilation, privacy), Traffic & Transport, Parking, Acoustic & Vibration, Flood, Stormwater & Drainage, Contamination (SEPP 55), Biodiversity / Vegetation, Aboriginal & Environmental Heritage, Social Impact, Economic Impact, ESD / Sustainability, Waste, Utilities & Infrastructure, Aviation, Accessibility & [Building Code of Australia (BCA)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#bca-zh), Visual Impact, Geotechnical, Air Quality.
+Design Quality / SEPP 65 (apartments), Built Form & Urban Design, Residential Amenity (solar access, cross ventilation, privacy), Traffic & Transport, Parking, Acoustic & Vibration, Flood, Stormwater & Drainage, Contamination (SEPP 55), Biodiversity / Vegetation, Aboriginal & Environmental Heritage, Social Impact, Economic Impact, ESD / Sustainability, Waste, Utilities & Infrastructure, Aviation, Accessibility & [Building Code of Australia (BCA)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#bca-zh), Visual Impact, Geotechnical, Air Quality.
 
 ---
 
@@ -115,7 +115,7 @@ The EIS and each appendix must **correspond to each SEARs issue**; the SEARs Com
 - Must incorporate the **RtS** cycle: exhibition → response → supplementation.
 
 ### 4.3 Apartment-type SSD
-- Must still respond to the **[Apartment Design Guide (ADG)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh) / SEPP 65 (now Housing SEPP Schedule 9)** design quality principles and the **[Design verification statement (DVS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dvs-zh)**.
+- Must still respond to the **[Apartment Design Guide (ADG)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh) / SEPP 65 (now Housing SEPP Schedule 9)** design quality principles and the **[Design verification statement (DVS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dvs-zh)**.
 - The Design Excellence / Design Review Panel process must be fully documented.
 
 ### 4.4 Modification

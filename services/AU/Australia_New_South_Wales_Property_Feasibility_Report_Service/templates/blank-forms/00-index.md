@@ -4,7 +4,7 @@
 
 - **Version**: v1.0 · **As-at**: 2026-12-15 (Asia/Shanghai)
 - **Purpose**: One findable library of the **blank official forms and templates** used to lodge a development application (DA) on each NSW approval pathway. An AI agent copies a blank form from here and fills it per case, instead of re-downloading it every time.
-- **Pathways covered (all four)**: Common (every pathway), Local DA (including [Regionally significant development (RSD)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rsd-zh)), [State significant development (SSD)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ssd-zh), [Complying development certificate (CDC)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#cdc-zh), Integrated.
+- **Pathways covered (all four)**: Common (every pathway), Local DA (including [Regionally significant development (RSD)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rsd-zh)), [State significant development (SSD)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ssd-zh), [Complying development certificate (CDC)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#cdc-zh), Integrated.
 - **Not in scope**: (a) completed worked examples — those live in `CASES_LOCAL_ONLY/Australia_New_South_Wales/templates/` (local-only); (b) legislation and guidance PDFs — those live under `Appendix_002_All_Construction_Code/` (local-only).
 - **Companion documents**: [pathway decision matrix](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md), [local DA specification](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md), [SSD specification](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md), [document-generation architecture (ADR-002)](../../../Australia_New_South_Wales_Property_Development_Application_Service/docs/da_document_generation_architecture.md).
 
@@ -49,7 +49,7 @@ templates/blank-forms/
 | C1 | Design Verification Statement — **Development Applications** | NSW DPE | `local` | design-verification-statement-template-development-applications-form.pdf |
 | C2 | Design Verification Statement — **Complying Development** | NSW DPE | `local` | design-verification-statement-template-complying-development-form.pdf |
 | C3 | Development Application form (incl. Owner's Consent) | NSW Planning Portal | `online tool` | Completed in the Portal per application; no blank PDF to store |
-| C4 | [Building Sustainability Index (BASIX)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#basix-zh) Certificate | NSW DPE (BASIX) | `online tool` | Generated via the BASIX online tool against stamped plans |
+| C4 | [Building Sustainability Index (BASIX)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh) Certificate | NSW DPE (BASIX) | `online tool` | Generated via the BASIX online tool against stamped plans |
 | C5 | Cost report / Cost Estimate (QS) | Quantity Surveyor / applicant | `project-prepared` | No official blank; > $3M requires a detailed cost report (Planning Circular PS 21-022) |
 | C6 | Title search / cadastral plan | NSW LRS | `to download` | Obtained per property |
 
@@ -57,12 +57,12 @@ templates/blank-forms/
 
 | # | Blank form / template | Issuing authority | Status | Local path / note |
 |---|---|---|---|---|
-| L1 | DA submission requirements (F3) | Penrith City Council ([Development Control Plan (DCP)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh) 2014) | `local` | Penrith_DCP_2014_Part_F3_DA_Submission_Requirements.pdf |
+| L1 | DA submission requirements (F3) | Penrith City Council ([Development Control Plan (DCP)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh) 2014) | `local` | Penrith_DCP_2014_Part_F3_DA_Submission_Requirements.pdf |
 | L2 | Technical information (F4) | Penrith City Council (DCP 2014) | `local` | f4_technical_information.pdf |
 | L3 | DA information sheet | Penrith City Council | `local` | Penrith DA form dainformationsheet_190516.pdf |
 | L4 | Construction Work Zone application | Penrith City Council | `local` | Construction_Work_Zone_Application_FY2022-23.pdf |
-| L5 | Statement of Environmental Effects ([Statement of environmental effects (SEE, 環境影響說明書)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#see-zh)) template | AIYO (no official form) | `project-prepared` | Skeleton in [local DA specification §4.2](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md) |
-| L6 | [Local Environmental Plan (LEP)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) / DCP compliance table | AIYO (no official form) | `project-prepared` | `Control ｜ Requirement ｜ Proposed ｜ Complies` |
+| L5 | Statement of Environmental Effects ([Statement of environmental effects (SEE, 環境影響說明書)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#see-zh)) template | AIYO (no official form) | `project-prepared` | Skeleton in [local DA specification §4.2](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md) |
+| L6 | [Local Environmental Plan (LEP)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) / DCP compliance table | AIYO (no official form) | `project-prepared` | `Control ｜ Requirement ｜ Proposed ｜ Complies` |
 | L7 | Clause 4.6 variation request | AIYO (no official form) | `project-prepared` | Six-step justification |
 | L8 | Council lodgement / checklist forms (per Council) | LGA (Council) | `to download` | Add per LGA as cases require (Penrith confirmed local) |
 
@@ -70,14 +70,14 @@ templates/blank-forms/
 
 | # | Blank form / template | Issuing authority | Status | Local path / note |
 |---|---|---|---|---|
-| S1 | Generic [Secretary's environmental assessment requirements (SEARs)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sears-zh) template ([State Environmental Planning Policy (SEPP)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh) (Planning Systems) 2021 Sch 1 s19(2)(a)/s26(1), Sch 2 s1–16) | NSW [NSW Department of Planning, Housing and Infrastructure (DPHI)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dphi-zh) | `to download` | A generic copy exists **outside the repo** (Desktop PDF); file the official copy into `ssd/` |
+| S1 | Generic [Secretary's environmental assessment requirements (SEARs)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sears-zh) template ([State Environmental Planning Policy (SEPP)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh) (Planning Systems) 2021 Sch 1 s19(2)(a)/s26(1), Sch 2 s1–16) | NSW [NSW Department of Planning, Housing and Infrastructure (DPHI)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dphi-zh) | `to download` | A generic copy exists **outside the repo** (Desktop PDF); file the official copy into `ssd/` |
 | S2 | SEARs industry-specific templates (e.g. Housing) | NSW DPHI | `to download` | Placeholders already used in the 64 Union Road case (`03_SEARs/`) |
 | S3 | Scoping Report template | NSW DPHI | `to download` | — |
-| S4 | [Environmental impact statement (EIS, 環境影響評估報告)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#eis-zh) template / structure | NSW DPHI (SEARs-driven) | `project-prepared` | Structure in [SSD specification §3.2](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md) |
+| S4 | [Environmental impact statement (EIS, 環境影響評估報告)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#eis-zh) template / structure | NSW DPHI (SEARs-driven) | `project-prepared` | Structure in [SSD specification §3.2](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md) |
 | S5 | EIS Declaration | NSW DPHI | `to download` | Signed by applicant + principal environmental consultant |
 | S6 | SEARs / Statutory / DCP compliance-table templates | NSW DPHI / AIYO | `project-prepared` | Column structure in [SSD specification §3.3](../../../Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md) |
 | S7 | Major Projects application form | NSW Planning Portal — Major Projects | `online tool` | Completed in the Portal |
-| S8 | Response to Submissions ([Response to submissions (RtS)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rts-zh)) Report template | NSW DPHI | `to download` | — |
+| S8 | Response to Submissions ([Response to submissions (RtS)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rts-zh)) Report template | NSW DPHI | `to download` | — |
 
 #### 4.4 CDC — Complying Development Certificate
 
@@ -108,7 +108,7 @@ These official PDFs are already in the repository (local-only) and are linked fr
 | Penrith DCP 2014 Part F4 — Technical Information | `Appendix_002_All_Construction_Code/PENRITH DCP/f4_technical_information.pdf` | Local DA / RSD |
 | Penrith DA information sheet | `Appendix_002_All_Construction_Code/PENRITH DCP/Penrith DA form dainformationsheet_190516.pdf` | Local DA |
 | Construction Work Zone application | `Appendix_002_All_Construction_Code/PENRITH DCP/Construction_Work_Zone_Application_FY2022-23.pdf` | Local DA |
-| Apartment Design Guide ([Apartment Design Guide (ADG, 公寓設計指南)](../../../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh)) — DA documentation checklist (Appendices 1–5) | `Appendix_002_All_Construction_Code/NSW DPE/apartment-design-guide-appendices-DA範本.pdf` | Common (apartments) |
+| Apartment Design Guide ([Apartment Design Guide (ADG, 公寓設計指南)](../../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh)) — DA documentation checklist (Appendices 1–5) | `Appendix_002_All_Construction_Code/NSW DPE/apartment-design-guide-appendices-DA範本.pdf` | Common (apartments) |
 | Residential flat design code | `Appendix_002_All_Construction_Code/00_All_Construction_Code/residential-flat-design-code.pdf` | Guidance |
 
 > The case folder `CASES_LOCAL_ONLY/Australia_New_South_Wales/Penrith_City_Council/64 Union Road/…/DA_Submission_Package/03_SEARs/` currently holds **placeholder** SEARs documents (`01 - SSD SEARs Industry Specific Cover Letter.placeholder.md`, `02 - Industry Specific SEARs Housing.placeholder.md`). The formally issued, project-specific SEARs must replace them there; the generic templates belong in this register (`ssd/`).

@@ -66,7 +66,7 @@ New work must keep this suite green; the case-study naming check runs in CI.
 - **Contracts** — Validate every external payload against a versioned JSON Schema before use.
 - **No hardcoded secrets** — Read credentials from the environment; never commit them.
 - **Docstrings** — Document public functions with a short summary and its parameters and return value.
-- **File & Folder Naming (Repo-wide)** — All new or renamed files and directories across the repository (including `docs/`, `services/`, `scripts/`, and `_DA_Audit/` reports) must use **English ASCII names only** (no non-ASCII characters or spaces; use `snake_case` or `kebab-case`). Do **not** embed last-updated dates in filenames — record dates such as `updated_at` / `as_of` inside YAML frontmatter instead.
+- **File & Folder Naming (Repo-wide)** — All new or renamed files and directories across the repository (including `docs/`, `services/`, `scripts/`, and `_DA_Audit/` reports) must use **English ASCII names only** (no non-ASCII characters or spaces; use `snake_case` or `kebab-case`). Do **not** embed last-updated dates in filenames — record dates such as `updated_at` / `as_of` inside YAML frontmatter instead. The one exception is the terminology registries under `terminology/`, which use `<SCOPE>_TECHNICAL_TERMS_EN_TW.md` in upper snake case so the scope and the bilingual marker stay visible in the filename; see [`terminology/README.md`](terminology/README.md).
 
 ## Project Structure
 
@@ -114,7 +114,8 @@ Record status dimensions separately rather than overloading a single label (use 
 ## Language & Glossary Policy
 
 - **English Originals**: All new original files, documentation, code comments, generated reports, and examples must be written in **English**. Keep third-party materials, official identifiers, and prescribed forms intact. Reader translations (e.g., Traditional Chinese) are generated separately via [`tools/en_to_entw_translation/`](tools/en_to_entw_translation/).
-- **Abbreviations & Glossaries**: On first use in a document, write the full English term followed by its abbreviation and link to the matching entry under `terminology/` (e.g., `State Significant Development (SSD)`); use the abbreviation alone thereafter. Headings, table headers, code, and prescribed forms are exempt.
+- **Bilingual terminology registries**: The registries under `terminology/` named `*_TECHNICAL_TERMS_EN_TW.md` are the one place where an English original and its Traditional Chinese counterpart sit in the same entry, because a glossary is only useful when both languages can be read side by side. Every other original stays English-only.
+- **Abbreviations & Glossaries**: On first use in a document, write the full English term followed by its abbreviation and link to the matching entry in the registry that owns the term (e.g., `State Significant Development (SSD)`); use the abbreviation alone thereafter. New links use the canonical anchor `#<id>`; the legacy `#<id>-zh` anchor keeps working. See [`terminology/README.md`](terminology/README.md). Headings, table headers, code, and prescribed forms are exempt.
 
 ---
 
@@ -131,7 +132,7 @@ Use lowercase `kebab-case` with the `aiyo-` prefix:
 
 ### Git Repo Files vs. External Deliverables
 
-- **Inside Git (`docs/`, `services/`, `scripts/`, `_DA_Audit/`)**: Use English ASCII names (`snake_case` or `kebab-case`) **without** dates or version numbers in filenames. Track dates (`updated_at`, `as_of`) in YAML frontmatter and versions in Git. Move retired folders into `_archive/`.
+- **Inside Git (`docs/`, `services/`, `scripts/`, `_DA_Audit/`)**: Use English ASCII names (`snake_case` or `kebab-case`) **without** dates or version numbers in filenames. Track dates (`updated_at`, `as_of`) in YAML frontmatter and versions in Git. Move retired folders into `_archive/`. The terminology registries are the one exception to the letter case; see [`terminology/README.md`](terminology/README.md).
 - **External Deliverables / Cloud Drive Exports** (PDF/XLSX shared with clients or councils outside Git):
   ```text
   AIYO_<DocType>_<Topic>_<YYYYMMDD>_v<MAJOR.MINOR>.<ext>

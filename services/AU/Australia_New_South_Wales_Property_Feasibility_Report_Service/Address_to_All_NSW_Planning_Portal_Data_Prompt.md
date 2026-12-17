@@ -26,14 +26,14 @@
 1. **Property Report**：點地塊卡片旁的「Generate property report」，下載 PDF（免費、免登入）。
    同時截圖保存 Spatial Viewer 畫面（地塊黃色高亮 + zoning 標籤）。
 2. **Search Results（全部展開，含收合項）**：逐項記錄所有欄位，特別是
-   Land Zoning（zone code + 名稱）、Lot Size（m² + [Local Environmental Plan (LEP, 地方環境計畫)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) clause）、Height of Buildings（m + clause）、
+   Land Zoning（zone code + 名稱）、Lot Size（m² + [Local Environmental Plan (LEP, 地方環境計畫)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) clause）、Height of Buildings（m + clause）、
    Floor Space Ratio、Heritage、Land Application、Local Provisions、Special Provisions
-   （[Building Sustainability Index (BASIX, 建築永續指標)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#basix-zh) Climate Zones class/label、Water Use %、Thermal Energy 等）、
+   （[Building Sustainability Index (BASIX, 建築永續指標)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh) Climate Zones class/label、Water Use %、Thermal Energy 等）、
    Tree Canopy %（各年份）、Local Aboriginal Land Council、Regional Plan Boundary。
    每一項的 Amendment / Commenced / Currency / Published 日期都要記。
-3. **[State Environmental Planning Policy (SEPP, 州環境規劃政策)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh) Results**：每一部 SEPP 都要下載現行全文（in-force current 版），
+3. **[State Environmental Planning Policy (SEPP, 州環境規劃政策)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh) Results**：每一部 SEPP 都要下載現行全文（in-force current 版），
    記錄 EPI 編號（epi-YYYY-NNNN）。不要用 as-made 舊版（例如 2021-12-02 的骨架版）。
-4. **Development Control Plans ([Development Control Plan (DCP, 開發控制計畫)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh))**：面板列出的每一份都下載；
+4. **Development Control Plans ([Development Control Plan (DCP, 開發控制計畫)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh))**：面板列出的每一份都下載；
    另外查 Council 官網有沒有更新版（Portal 標籤常過時，例如寫 2016 但 Council 已有 2026 版），
    新舊版都存，檔名標明版本日期，報告裡註明哪份是現行版。
 5. **Contribution Plans (LGA-Based)**：面板列出的每一份都下載，
@@ -157,7 +157,7 @@ Portal 部分文件連結已失效（404）、面板清單會先顯示舊版再�
    格式含 ArcGIS REST Service / WMS / WFS / JSON，授權 CC BY（需標註來源）。
    用座標查詢回 JSON/GeoJSON，不用爬 Spatial Viewer 畫面。
    Shapefile 數據包：聯絡 data.broker@environment.nsw.gov.au。
-2. **申請流程（DA/[Complying development certificate (CDC, 合規開發證書)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#cdc-zh)/證書）→ ePlanning APIs，不是給一般開發者抓文件的。**
+2. **申請流程（DA/[Complying development certificate (CDC, 合規開發證書)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#cdc-zh)/證書）→ ePlanning APIs，不是給一般開發者抓文件的。**
    對象是 Council、私人 certifier、州政府機關與其軟體廠商；
    subscription key 需 email 申請（ePlanningAPI@planning.nsw.gov.au，附組織名稱與聯絡人），
    throttling 150 calls/60 秒。官方未公布 API call 單價；

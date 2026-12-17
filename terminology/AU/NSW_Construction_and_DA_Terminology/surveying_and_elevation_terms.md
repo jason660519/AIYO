@@ -1,5 +1,5 @@
 ---
-doc_type: terminology
+doc_type: terminology_note
 region: AU-NSW
 topic: surveying_and_elevation
 version: "1.0"
@@ -7,6 +7,8 @@ updated_at: "2026-12-17"
 ---
 
 # 澳洲測量與高程專業詞彙（DSM / DTM / DEM / AHD / NGL）
+
+> **定義以註冊檔為準** — 本檔是主題筆記。權威詞彙定義在 [`AU_SURVEYING_TECHNICAL_TERMS_EN_TW.md`](../../AU_SURVEYING_TECHNICAL_TERMS_EN_TW.md)；本檔僅保留脈絡與案例說明，請勿在此新增或修改定義。
 
 本文件整理 AIYO 在基地分析、可行性研究（Feasibility）、DA 申請與 2D/3D 建模流程中常見的高程與空間測量詞彙，供工程、建築與產品團隊統一用語。
 

@@ -25,7 +25,7 @@ Original author and updater — OpenAI · GPT-6 (exact version undisclosed) · C
 
 **03 · Build.** Start with Python and Blender on the Mac. Generate storeys, core, walls and openings from the same parameters. Record stable element IDs, level, material and revision. Reuse shared tools when available. Keep study-specific scripts and outputs in the study.
 
-**04 · Check independently.** Reopen the model, count units per floor and reconcile [GFA](../../../terminology/AU/NSW_Construction_and_DA_Terminology#gfa-zh) and [FSR](../../../terminology/AU/NSW_Construction_and_DA_Terminology#fsr-zh) with an independent calculation. List exclusions, units and discrepancies. Only add [BIM](../../../terminology/AU/NSW_Construction_and_DA_Terminology#bim-zh) exchange or extensions when the deliverable requires them.
+**04 · Check independently.** Reopen the model, count units per floor and reconcile [GFA](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#gfa-zh) and [FSR](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#fsr-zh) with an independent calculation. List exclusions, units and discrepancies. Only add [BIM](../../../terminology/AU_CAD_DRAWING_TECHNICAL_TERMS_EN_TW.md#bim-zh) exchange or extensions when the deliverable requires them.
 
 ### 3. Phase C · Draw and review
 
@@ -53,7 +53,7 @@ Follow the [study process](AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md). On
 | Later, if commissioned | Link construction changes to approved instructions, superseded sheets and field verification. At handover distinguish verified installed assets from design intent. |
 
 ### 6. What to store first
-Start with linked records. Add a local [database](../../../terminology/AU/NSW_Construction_and_DA_Terminology#database) such as SQLite when cross-study queries recur. Rebuild it from the sources below. Only the integrator writes the index. Avoid concurrent writes to a synced database.
+Start with linked records. Add a local [database](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#database) such as SQLite when cross-study queries recur. Rebuild it from the sources below. Only the integrator writes the index. Avoid concurrent writes to a synced database.
 
 | Priority and source | Fields to index and reuse |
 |---|---|
@@ -94,9 +94,9 @@ Each job returns study, option, input digest, dependencies, writer, output, chec
 | Layer | Responsibility and acceptance |
 |---|---|
 | Markdown | Plan records why. INDEX identifies the current revision. Log records changes and proof. Handoff specifies the next reproducible action. |
-| JSON and Python | Edit study inputs once. Use the existing resolver and Sculta generator. Next extract pure functions for plates, openings and schedules with explicit units, errors and [regression tests](../../../terminology/AU/NSW_Construction_and_DA_Terminology#regression). |
-| Proposed [skills](../../../terminology/AU/NSW_Construction_and_DA_Terminology#skill) | Start with CAD intake, option comparison and sheet review. Each recipe specifies trigger, required inputs, ordered calls, stop conditions, evidence and reviewer. Promote a fix only after replaying a failure and a second case. |
-| Proposed [hooks](../../../terminology/AU/NSW_Construction_and_DA_Terminology#hook) | On input save flag stale results. Before build stop on missing required data, duplicate IDs or broken levels. After build compare geometry and counts. Before issue block stale sheets or failed checks. Log failures without rewriting inputs. |
+| JSON and Python | Edit study inputs once. Use the existing resolver and Sculta generator. Next extract pure functions for plates, openings and schedules with explicit units, errors and [regression tests](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#regression). |
+| Proposed [skills](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#skill) | Start with CAD intake, option comparison and sheet review. Each recipe specifies trigger, required inputs, ordered calls, stop conditions, evidence and reviewer. Promote a fix only after replaying a failure and a second case. |
+| Proposed [hooks](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#hook) | On input save flag stale results. Before build stop on missing required data, duplicate IDs or broken levels. After build compare geometry and counts. Before issue block stale sheets or failed checks. Log failures without rewriting inputs. |
 
 ### 10. Delivery and implementation order
 Lock boundary, building and road vectors. Align Blender orthographic views and aerial references to the same crop, scale and north. Overlay vectors after styling. Use one sheet template for margins, title, revision and legend. Derive the owner summary and full set from the same schedule. Keep drawing references, exclusions and unresolved risks in both.
@@ -117,7 +117,7 @@ Lock boundary, building and road vectors. Align Blender orthographic views and a
 
 **03 · 建模。** 優先在 Mac 執行 Python 和 Blender。使用同一份參數生成樓層、核心筒、牆體及開口。記錄固定構件代碼、樓層、材料及版次。有合用的共用工具就沿用，專用腳本及成果留在各案。
 
-**04 · 獨立複核。** 重開模型、逐層核對戶數，獨立計算[總樓地板面積 GFA](../../../terminology/AU/NSW_Construction_and_DA_Terminology#gfa-zh)及[容積率 FSR](../../../terminology/AU/NSW_Construction_and_DA_Terminology#fsr-zh)。列出扣除項、單位和差異。交付需要時才加入 [BIM](../../../terminology/AU/NSW_Construction_and_DA_Terminology#bim-zh) 交換或擴充套件。
+**04 · 獨立複核。** 重開模型、逐層核對戶數，獨立計算[總樓地板面積 GFA](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#gfa-zh)及[容積率 FSR](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#fsr-zh)。列出扣除項、單位和差異。交付需要時才加入 [BIM](../../../terminology/AU_CAD_DRAWING_TECHNICAL_TERMS_EN_TW.md#bim-zh) 交換或擴充套件。
 
 ### 3. 階段 C · 出圖與審閱（Review）
 
@@ -145,7 +145,7 @@ Lock boundary, building and road vectors. Align Blender orthographic views and a
 | 後續如獲委託 | 施工變更連回核准指示、失效圖紙及現場查驗。移交時分清實際查驗過的設備與設計預期。 |
 
 ### 6. 優先建哪些資料庫（Database）
-先建立可互相追溯的紀錄。經常需要跨案查詢時，再用 SQLite 等本機[資料庫](../../../terminology/AU/NSW_Construction_and_DA_Terminology#database)從下列來源重建索引。僅由整合者寫入，避免多人同時改雲端同步中的資料庫。
+先建立可互相追溯的紀錄。經常需要跨案查詢時，再用 SQLite 等本機[資料庫](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#database)從下列來源重建索引。僅由整合者寫入，避免多人同時改雲端同步中的資料庫。
 
 | 優先順序與來源 | 可索引及重用的欄位 |
 |---|---|
@@ -186,9 +186,9 @@ python3 -IB Shared_Engineering/QA/test_floor_parameters.py
 | 層次 | 責任與驗收 |
 |---|---|
 | Markdown | 計畫記原因，INDEX 指現行版，日誌記變更與證據，交接給出可重現的下一步。 |
-| JSON 與 Python | 個案輸入只改一次。沿用逐層計算及 Sculta 生成器。接著將樓板、洞口、面積表寫成純函式，明訂單位、錯誤及[回歸測試](../../../terminology/AU/NSW_Construction_and_DA_Terminology#regression)。 |
-| 建議[技能 Skill](../../../terminology/AU/NSW_Construction_and_DA_Terminology#skill) | 先做圖資匯入、方案比較、圖紙審閱。逐項寫觸發情境、必要輸入、呼叫順序、停止條件、證據及複核人。先重現錯誤並驗證修正，再用第二案例通過才共用。 |
-| 建議[事件觸發程序 Hook](../../../terminology/AU/NSW_Construction_and_DA_Terminology#hook) | 儲存參數時標記失效結果。生成前遇必填缺漏、重複代碼或斷層即停。生成後比對幾何及數量。發行前攔截過期圖紙或未通過項。記錄錯誤，保留原輸入。 |
+| JSON 與 Python | 個案輸入只改一次。沿用逐層計算及 Sculta 生成器。接著將樓板、洞口、面積表寫成純函式，明訂單位、錯誤及[回歸測試](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#regression)。 |
+| 建議[技能 Skill](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#skill) | 先做圖資匯入、方案比較、圖紙審閱。逐項寫觸發情境、必要輸入、呼叫順序、停止條件、證據及複核人。先重現錯誤並驗證修正，再用第二案例通過才共用。 |
+| 建議[事件觸發程序 Hook](../../../terminology/PROJECT_TECHNICAL_TERMS_EN_TW.md#hook) | 儲存參數時標記失效結果。生成前遇必填缺漏、重複代碼或斷層即停。生成後比對幾何及數量。發行前攔截過期圖紙或未通過項。記錄錯誤，保留原輸入。 |
 
 ### 10. 交付與開發順序（Delivery）
 鎖定地界、建築及道路向量線。Blender 正投影與空拍參考統一裁切範圍、比例及北向。美化後疊回線稿。共用圖框管理邊距、標題、版次及圖例。業主摘要及完整圖冊取自同一份數量表，兩者都保留圖號、排除項及待查風險。

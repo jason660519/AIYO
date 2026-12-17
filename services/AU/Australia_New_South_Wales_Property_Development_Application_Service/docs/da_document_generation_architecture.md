@@ -34,7 +34,7 @@
 
 #### 1.1 Problem statement
 
-The template library (`output/templates/`, 11 real cases, see [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) section 1) shows that a DA submission set is built from a **main document ([Statement of environmental effects (SEE, 環境影響說明書)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#see-zh) or [Environmental impact statement (EIS, 環境影響評估報告)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#eis-zh)) + compliance tables + drawings + technical reports + forms + register**. It spans many items, several disciplines and is highly affected by jurisdiction and pathway. The current preparation process is manually assembled, which causes:
+The template library (`output/templates/`, 11 real cases, see [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) section 1) shows that a DA submission set is built from a **main document ([Statement of environmental effects (SEE, 環境影響說明書)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#see-zh) or [Environmental impact statement (EIS, 環境影響評估報告)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#eis-zh)) + compliance tables + drawings + technical reports + forms + register**. It spans many items, several disciplines and is highly affected by jurisdiction and pathway. The current preparation process is manually assembled, which causes:
 
 - document lists that vary by case and are prone to omission;
 - inconsistent compliance argument formats that are hard to verify;
@@ -57,7 +57,7 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 | Term | Definition |
 |---|---|
 | Pathway | Approval pathway: `local_da` / `rsd` / `ssd` |
-| Baseline | Control instrument library (the set of [Local Environmental Plan (LEP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh)/[Development Control Plan (DCP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh)/[State Environmental Planning Policy (SEPP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh)/[Apartment Design Guide (ADG)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh)/[Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sears-zh) requirements, with version lock) |
+| Baseline | Control instrument library (the set of [Local Environmental Plan (LEP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh)/[Development Control Plan (DCP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh)/[State Environmental Planning Policy (SEPP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh)/[Apartment Design Guide (ADG)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh)/[Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sears-zh) requirements, with version lock) |
 | DocSet | A DA document set (including manifest and per-document status) |
 | Gate | Stage gate G0–G9; the next gate is entered only after the previous one passes |
 
@@ -67,12 +67,12 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 
 #### 2.1 Functional requirements
 
-- **F1 Pathway parameterisation**: `pathway` determines the main document type (SEE vs EIS), the appendix numbering scheme (`Appendix N`/`Attachment N` vs `Appendix A–ZZ`) and the front-end process (Scoping/SEARs for [State significant development (SSD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ssd-zh) only), exhibition and [Response to submissions (RtS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rts-zh).
+- **F1 Pathway parameterisation**: `pathway` determines the main document type (SEE vs EIS), the appendix numbering scheme (`Appendix N`/`Attachment N` vs `Appendix A–ZZ`) and the front-end process (Scoping/SEARs for [State significant development (SSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ssd-zh) only), exhibition and [Response to submissions (RtS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rts-zh).
 - **F2 Document set derivation**: derive the document list required for the case from the Baseline mandatory (`M`) / conditional (`C`) rules.
 - **F3 Compliance table generation**: compare Baseline clauses with the proposal parameters item by item and output four-column compliance rows.
 - **F4 Gap analysis**: existing documents vs Baseline, outputting present / missing / to-supplement and completion difficulty (see [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) section 9).
 - **F5 Drawing and technical report index**: normalise naming, map to the manifest and mark sources.
-- **F6 Form completion**: field mapping for the application form, [Design verification statement (DVS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dvs-zh), [Building Sustainability Index (BASIX)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#basix-zh) summary and Owner's Consent.
+- **F6 Form completion**: field mapping for the application form, [Design verification statement (DVS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dvs-zh), [Building Sustainability Index (BASIX)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh) summary and Owner's Consent.
 - **F7 Register and cover**: manifest, drawing list, BASIX commitments.
 - **F8 Lodgement check**: format checks (merged files, non-CAD, version naming) and completeness validation.
 
@@ -158,7 +158,7 @@ This subsystem belongs to **G5 Professional delivery** ("modelling, drawing, rev
 | `options` | `Option[] = {name, requires, basis, exclusion}` | Development options |
 | `provenance` | `{data_source, verification, release_ready, note}` | Provenance and release flags |
 
-**New requirement (decided, see [ADR-002](da_document_generation_architecture.md))**: this subsystem needs two **proposal-level** data items — `proposal` (height/floors/FSR/dwellings/parking/CIV/[Estimated development cost (EDC)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#edc-zh)) and `pathway`. Decided to extend via **`nsw-casepack.v2`** (adding `proposal` and `pathway`) and **not** to create `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid and consumers pin the version they read.
+**New requirement (decided, see [ADR-002](da_document_generation_architecture.md))**: this subsystem needs two **proposal-level** data items — `proposal` (height/floors/FSR/dwellings/parking/CIV/[Estimated development cost (EDC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh)) and `pathway`. Decided to extend via **`nsw-casepack.v2`** (adding `proposal` and `pathway`) and **not** to create `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid and consumers pin the version they read.
 
 #### 4.2 Control instrument library: `da-baseline.v1`
 

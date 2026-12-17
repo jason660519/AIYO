@@ -6,7 +6,7 @@
 - **Scope**: DA document preparation for the 64 Union Road Penrith project; also serves as the **general DA document generation baseline** for the AIYO `development-feasibility` service.
 - **Companion documents**:
   - [Local Council DA — Document Preparation Specification](local_da_document_requirements.md) — Local Council DA requirements baseline
-  - [State Government DA (SSD) — Document Preparation Specification](ssd_document_requirements.md) — [SSD](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#ssd-zh) requirements baseline
+  - [State Government DA (SSD) — Document Preparation Specification](ssd_document_requirements.md) — [SSD](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ssd-zh) requirements baseline
   - [Approval Pathway Decision Matrix](pathway_decision_matrix.md) — the two pathways' criteria and case-by-case determination
   - [DA Document Generation Process — Architecture Design](../docs/da_document_generation_architecture.md) — generation subsystem SDD (architecture + data structures)
   - Each template-case report: `output/templates/<case>/_DA_Audit/DA_Document_Readiness_Report.md`
@@ -27,7 +27,7 @@
 | Refused | TOGA 634-638 `DA20-0148`; UPG 614-632 `DA20-0167` | Local |
 
 ### 1.2 Core analysis conclusions
-1. **The main document differs between the two pathways**: Local DA = **[Statement of environmental effects (SEE)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#see-zh)**; SSD = **[Environmental impact statement (EIS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#eis-zh) (with Declaration) + Scoping + [Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sears-zh)**. This is the most fundamental difference and determines the structure of the whole document set.
+1. **The main document differs between the two pathways**: Local DA = **[Statement of environmental effects (SEE)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#see-zh)**; SSD = **[Environmental impact statement (EIS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#eis-zh) (with Declaration) + Scoping + [Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sears-zh)**. This is the most fundamental difference and determines the structure of the whole document set.
 2. **The appendix classification differs**: SSD uses **Appendix A–ZZ** (double letters); Local DA uses `Appendix N` / `Attachment N` / numeric prefix `NN.`.
 3. **Compliance tables vary in form but share one axis**: all are "**control provision → proposal → complies / assessment**". Observed columns:
    - `Control ｜ Requirement ｜ Proposed ｜ Complies`
@@ -35,21 +35,21 @@
    - `Clause ｜ Provision ｜ Proposal ｜ Complies`
    - `Design ｜ Provisions ｜ Compliance`
    - SSD: `Issues and Requirements ｜ EIS Section ｜ Technical Study`
-4. **The residential iron triangle**: **Site Analysis + SEE + [Building Sustainability Index (BASIX)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#basix-zh)** is the minimum mandatory set for a Local DA.
-5. **Apartment added-value requirements**: [State Environmental Planning Policy (SEPP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh) 65 / [Apartment Design Guide (ADG)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#adg-zh) ([Design verification statement (DVS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dvs-zh), solar access, cross ventilation, material board, illustrative views, models).
-6. **Refusal risk is highly concentrated**: the two refused cases (TOGA / UPG) share the risks of **Penrith [Local Environmental Plan (LEP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) cl 8.4 design excellence**, **cl 8.7 community infrastructure**, **solar access / ADG/SEPP65**, **traffic consistency ([Development Control Plan (DCP)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh) Figure E11.26)** and **SEPP 55 contamination**. → See §8 "Risk checklist" of this report.
+4. **The residential iron triangle**: **Site Analysis + SEE + [Building Sustainability Index (BASIX)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh)** is the minimum mandatory set for a Local DA.
+5. **Apartment added-value requirements**: [State Environmental Planning Policy (SEPP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh) 65 / [Apartment Design Guide (ADG)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh) ([Design verification statement (DVS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dvs-zh), solar access, cross ventilation, material board, illustrative views, models).
+6. **Refusal risk is highly concentrated**: the two refused cases (TOGA / UPG) share the risks of **Penrith [Local Environmental Plan (LEP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) cl 8.4 design excellence**, **cl 8.7 community infrastructure**, **solar access / ADG/SEPP65**, **traffic consistency ([Development Control Plan (DCP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh) Figure E11.26)** and **SEPP 55 contamination**. → See §8 "Risk checklist" of this report.
 7. **Naming and version control**: Penrith requires plans to be merged into a single file, prohibits CAD, and marks versions in the name.
 
 ### 1.3 Common attributes vs differentiated requirements (summary)
 - **Common**: s4.15 is the core of assessment; all have a main document + technical appendices; all have compliance tables; all require Site Analysis, landscape, civil/stormwater, transport, noise, geotechnical, waste and accessibility.
-- **Differentiated**: preliminary procedure (Scoping/SEARs mandatory only for SSD), appendix numbering method, jurisdiction (Commonwealth only for SSD), exhibition and [Response to submissions (RtS)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rts-zh) (mandatory for SSD), and the closing and modification procedures.
+- **Differentiated**: preliminary procedure (Scoping/SEARs mandatory only for SSD), appendix numbering method, jurisdiction (Commonwealth only for SSD), exhibition and [Response to submissions (RtS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rts-zh) (mandatory for SSD), and the closing and modification procedures.
 
 ---
 
 ## 2. Pathway Determination
 
 Criteria rest on **EP&A Act s4.36** and **SEPP (Planning Systems) 2021 Sch 1/2/6**. The decision tree, thresholds and case-by-case determinations are set out in [Approval Pathway Decision Matrix](pathway_decision_matrix.md). Key points:
-- `SSD ≠ RSD ≠ Local DA`; [Regionally significant development (RSD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#rsd-zh) is a Local DA with a "different determiner".
+- `SSD ≠ RSD ≠ Local DA`; [Regionally significant development (RSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rsd-zh) is a Local DA with a "different determiner".
 - There is no single SSD dollar threshold for residential; verify category by category.
 - Penrith: from 2026-01-16 most RSD is decided by the **LPP** on behalf of the panel.
 
@@ -112,11 +112,11 @@ G9 Lodgement check and release (Checklist gate, format check, completeness valid
 
 | Document | Required data items (dependencies) |
 |---|---|
-| Application form / checklist | applicant, owner, lot (Lot/DP), address, zoning, use, CIV/[Estimated development cost (EDC)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#edc-zh) |
+| Application form / checklist | applicant, owner, lot (Lot/DP), address, zoning, use, CIV/[Estimated development cost (EDC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh) |
 | SEE / EIS | site analysis elements (a–q), proposal description, control provisions, impact assessment |
 | Site Analysis | boundary dimensions and area, north point, **0.5–1 m contours**, access points, services, easements, view, drainage, geology, heritage, adjoining buildings, vegetation, noise sources, contamination |
 | Compliance tables | control provision library (LEP/DCP/SEPP/ADG/SEARs versions) + proposal parameters (height, FSR, setback, dwellings, parking…) |
-| BASIX / [Ecologically sustainable development (ESD)](../../../../terminology/AU/NSW_Construction_and_DA_Terminology#esd-zh) | dwelling count, area, energy/water/hot water system parameters |
+| BASIX / [Ecologically sustainable development (ESD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#esd-zh) | dwelling count, area, energy/water/hot water system parameters |
 | DVS | designer name/registration number, design-criteria correspondence |
 | Shadow / Solar access | geometric model, **21 June sun path**, adjoining obstruction, living-room window and private open space locations |
 | Landscape | site, retained/removed trees, deep soil zone, material standards (AS 4419/4454) |

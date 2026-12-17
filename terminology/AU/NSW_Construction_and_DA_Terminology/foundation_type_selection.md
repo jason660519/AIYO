@@ -346,7 +346,7 @@ P類（問題土壤）
 高層公寓的土壤檢測費用較高，因其需要更深入的鑽探、更多鑽孔和複雜分析。以下是費用參考：
 
 * 基本費用：
-  + 範圍：$2,000-$10,000（不含 [GST](<TECHNICAL_TERMS.md#gst-zh>)），視地塊面積和測試複雜性。
+  + 範圍：$2,000-$10,000（不含 [GST](../../AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#gst-zh)），視地塊面積和測試複雜性。
   + 細分：
     - 小型高層（10-20 層，地塊 <1 公頃）：$2,000-$5,000，包括 6-8 個鑽孔（10-20 米深）和標準報告。
     - 中大型高層（20 層以上或複雜地質）：$5,000-$10,000，包括更多鑽孔（10-30 米）和附加測試（如液化分析）。
@@ -423,16 +423,16 @@ P類（問題土壤）
 專案地址：64 Union Road, Penrith, NSW 2750, Australia
 
 * 地方議會：Penrith City Council
-* 分區：[R4](<TECHNICAL_TERMS.md#r4-zh>)[高密度住宅區](<TECHNICAL_TERMS.md#r4-zh>)
+* 分區：[R4](../../AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#r4-zh)[高密度住宅區](../../AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#r4-zh)
 * 土地面積：655平方公尺（17.2公尺 × 38.1公尺）
 * 建築分類：Class 2 Building(Apartment)
-* [容積率](<TECHNICAL_TERMS.md#fsr-zh>)上限：2.86:1（2.2 × 1.3）
-* [總樓地板面積](<TECHNICAL_TERMS.md#gfa-zh>)上限：655 × 2.86 = 1,873.3平方公尺
+* [容積率](../../AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#fsr-zh)上限：2.86:1（2.2 × 1.3）
+* [總樓地板面積](../../AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#gfa-zh)上限：655 × 2.86 = 1,873.3平方公尺
 * 建築限高：31.2公尺（24公尺 × 1.3）
 * 最小綠化面積：97.5平方公尺（佔地15%）
 * 樹木要求：至少2棵小型樹（每棵半徑3公尺，面積約28平方公尺），樹冠覆蓋率15%
 * 最小深層土壤面積：7%（655 × 0.07 = 45.85平方公尺）
-* [退縮](<TECHNICAL_TERMS.md#setback-zh>)要求：前5m後6m，左右鄰居各3m
+* [退縮](../../AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#setback-zh)要求：前5m後6m，左右鄰居各3m
 * 建蔽面積: 寬11.2公尺x 27.1公尺
 * 地基選型:混凝土地樁+混凝土板基础(樁筏聯合基礎（Piled Raft Foundation）)
 

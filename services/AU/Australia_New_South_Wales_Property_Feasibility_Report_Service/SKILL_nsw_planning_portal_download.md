@@ -14,7 +14,7 @@ Mac Google Drive), with an md report. Full cross-platform prompt:
    `06_Housing-and-Productivity-Contribution`.
 2. Parallelise discovery, never serialise:
    - Live browser: Spatial Viewer search for the address, expand ALL panels
-     (Search Results incl. collapsed, [State Environmental Planning Policy (SEPP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#sepp-zh), [Development Control Plan (DCP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#dcp-zh), Contribution, [Housing and Productivity Contribution (HPC)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#hpc-zh)),
+     (Search Results incl. collapsed, [State Environmental Planning Policy (SEPP)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh), [Development Control Plan (DCP)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh), Contribution, [Housing and Productivity Contribution (HPC)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#hpc-zh)),
      generate + download the Property Report, toggle Flood Planning and
      Bush Fire Prone Land layers and report overlay on the lot.
      Wait for "Fetching results..." to finish — panels can show a stale list
@@ -22,7 +22,7 @@ Mac Google Drive), with an md report. Full cross-platform prompt:
      list, download BOTH and report the discrepancy.
    - Subagents in parallel: (a) SEPP in-force texts + EPI numbers,
      (b) DCP + contribution plan PDFs (check council site for newer versions;
-     Portal labels are often stale), (c) [Local Environmental Plan (LEP)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#lep-zh) instrument/maps, [Building Sustainability Index (BASIX)](../../../terminology/AU/NSW_Construction_and_DA_Terminology#basix-zh) maps,
+     Portal labels are often stale), (c) [Local Environmental Plan (LEP)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) instrument/maps, [Building Sustainability Index (BASIX)](../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh) maps,
      HPC order/maps, Regional Plan, bushfire/flood official sources.
 3. Download by script, not browser clicks: build a manifest
    (folder, filename, verbatim URL, portal title, note), batch-download with

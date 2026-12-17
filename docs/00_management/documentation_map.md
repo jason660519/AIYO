@@ -85,13 +85,13 @@ The Feasibility Report Service keeps eight documents in its folder root. Under t
 | `.../Property_Feasibility_Report_Service/Address_to_All_NSW_Planning_Portal_Data_Prompt.md` | `.../docs/planning_portal_data_prompt.md` | Service engineering design |
 | `.../Property_Feasibility_Report_Service/BLENDER_WORKFLOW.md` | `.../docs/blender_workflow.md` | Service engineering design |
 | `.../Property_Feasibility_Report_Service/project_work_log_prompt_dcf.md` | `.../docs/project_work_log_prompt.md` | Service engineering design |
-| `.../Property_Feasibility_Report_Service/TERMINOLOGY_GUIDE.md` | `terminology/AU/NSW_Construction_and_DA_Terminology/README.md` | A glossary index, not a service document |
+| `.../Property_Feasibility_Report_Service/TERMINOLOGY_GUIDE.md` | `terminology/README.md` (merge) | A glossary guide, not a service document. The registries now exist, so the guide only has to be merged into the index. |
 | `.../Property_Feasibility_Report_Service/SKILL_nsw_planning_portal_download.md` | `.agents/skills/nsw-planning-portal-download/SKILL.md` | An agent operating procedure, matching the existing thin-SOP skill convention |
 | `.../Property_Feasibility_Report_Service/MASTER_PROJECT_REGISTER.md` | the 64 Union Road case workspace | A case register that points at private case paths; it belongs with its case |
 
 Also stale: `結構出圖技術選型與架構決策.md.gdoc` and `結構出圖開發流程與測試計劃.md.gdoc` in `services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/` are Google Docs shortcuts for files that have since been renamed in place. They are untracked local artifacts and should be deleted.
 
-Also missing: `terminology/AU/NSW_Construction_and_DA_Terminology/TECHNICAL_TERMS.md` and `terms.en.json`. The feasibility service README names both, and six links in `foundation_type_selection.md` point at the index, so those links are broken. Restore the index or repoint the links; see PRD-001 open question 6.
+Resolved 2026-12-18: the terminology index was rebuilt as five category registries under `terminology/` — `PROJECT`, `AU_CONSTRUCTION`, `AU_STRUCTURAL`, `AU_SURVEYING` and `AU_CAD_DRAWING` — holding 78 terms and 156 anchors, and 249 links were repointed to them. `terms.en.json` was not restored: `docs/terms.en.json` is not trackable under the current `.gitignore` allowlist and no code consumes it. Still open: `tools/en_to_entw_translation/` reads `docs/terms.en.json` and a `governance/property/docs/TECHNICAL_TERMS.md` path that no longer exists, and its tests are not wired into CI.
 
 ### 2.3 Specification backlog
 
