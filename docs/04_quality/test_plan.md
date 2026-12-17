@@ -3,7 +3,7 @@ doc_type: test_plan
 id: TP-001
 title: AIYO Unit Test Plan
 status: Draft
-version: "1.0"
+version: "1.1"
 updated_at: "2026-12-18"
 related: "./quality_assurance.md"
 ---
@@ -54,17 +54,18 @@ Rules:
 
 | Suite | Files | Tests | Covers |
 |---|---|---|---|
-| `packages/All_Countries_Shared` | 4 | 29 | Intake and evidence domain, 3D massing contracts and verification, Sculta CLI adapter, import boundaries |
+| `packages/All_Countries_Shared` | 7 | 138 | Intake and evidence domain, site context and elevation Port, 3D massing contracts and verification, Sculta CLI adapter, financial input reader, import boundaries |
+| `packages/Australia_New_South_Wales_Shared` | 4 | 46 | NSW public data adapters, spatial checks, land-use rule tables, council tables |
 | `services/AU/Australia_New_South_Wales_Property_Development_Application_Service` | 4 | 46 | DA baseline, document set generation, gap analysis, archive review |
 | `services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service` | 12 | 103 | Intake, screening, benchmarking, blind tests, NSW adapters, reporting |
-| **Total** | **20** | **178** | 3 tests skipped until the `sculta` binary is installed |
+| **Total** | **27** | **333** | 330 passed, 3 skipped until the `sculta` binary is installed |
 
 Coverage gaps to close, in priority order:
 
-1. `packages/Australia_New_South_Wales_Shared` ships 10 modules and no `tests/` directory at all. It must have one — `packages/README.md` already requires it.
-2. `services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service` has no `tests/` directory.
-3. `dcf_shared_database/QA/test_floor_parameters.py` sits outside `tests/` and is ignored by Git. Move it into `tests/` so CI can run it.
-4. No Python test job exists in CI. Add one so the 178 tests run on every pull request.
+1. `services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service` has no `tests/` directory.
+2. `dcf_shared_database/QA/test_floor_parameters.py` sits outside `tests/` and is ignored by Git. Move it into `tests/` so CI can run it.
+
+Closed on 2026-12-18: `packages/Australia_New_South_Wales_Shared` now has a `tests/` directory, and [`.github/workflows/test-python.yml`](../../.github/workflows/test-python.yml) runs all four suites on every pull request and on `main`.
 
 ## 5. Commands
 
@@ -74,6 +75,7 @@ Run everything from the repository root:
 uv sync
 uv run --all-packages python -m pytest \
   packages/All_Countries_Shared/tests \
+  packages/Australia_New_South_Wales_Shared/tests \
   services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests \
   services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
 ```

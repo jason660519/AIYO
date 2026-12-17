@@ -47,4 +47,4 @@ Every report carries the YAML frontmatter of [the template](./service_test_repor
 
 | Run | Date | Scope | Result |
 |---|---|---|---|
-| [baseline](./baseline_2026-12-18.md) | 2026-12-18 | Full workspace suite | 178 passed, 3 skipped |
+| [baseline](./baseline_2026-12-18.md) | 2026-12-18 | Full workspace suite | 330 passed, 3 skipped |

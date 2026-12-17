@@ -7,6 +7,10 @@
 !/.github/workflows/*.yml
 !/.agents/skills/**/*.md
 
+# Workspace root (uv workspace manifests)
+!/pyproject.toml
+!/uv.lock
+
 # Shared code packages
 !/packages/README.md
 !/packages/*_Shared/README.md
