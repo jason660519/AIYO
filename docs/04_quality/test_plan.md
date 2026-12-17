@@ -5,7 +5,7 @@ title: AIYO Unit Test Plan
 status: Draft
 version: "1.0"
 updated_at: "2026-12-18"
-related: "./../04_00_QA_QualityAssurance_測試與驗收/quality_assurance.md"
+related: "./quality_assurance.md"
 ---
 
 # TP-001 · Unit Test Plan
@@ -14,7 +14,7 @@ This plan states where AIYO test files live, how they are named and structured, 
 
 Executed evidence is recorded separately in [`04_quality/service_test_report/`](./service_test_report/README.md).
 
-Read [QA-001 Quality Assurance Strategy](../04_00_QA_QualityAssurance_測試與驗收/quality_assurance.md) for test levels, gate coverage, and defect handling.
+Read [QA-001 Quality Assurance Strategy](./quality_assurance.md) for test levels, gate coverage, and defect handling.
 
 ## 1. Test Layout
 
@@ -102,4 +102,4 @@ A change is done when:
 
 ## 7. When This Plan Is Reviewed
 
-This plan is reviewed when a new gate, a new package, or a new external integration is added. Test reports are recorded separately under `04_02` and `04_03`, and are written only after a run has produced reproducible output.
+This plan is reviewed when a new gate, a new package, or a new external integration is added. Test reports are recorded separately under [`service_test_report/`](./service_test_report/README.md), and are written only after a run has produced reproducible output.

@@ -3,12 +3,12 @@ doc_type: api_specification
 category: external_geodata_api
 version: "1.0"
 updated_at: "2026-12-17"
-related_standard: "../../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters"
+related_standard: "../../../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters"
 ---
 
 # 外部圖資與高程串接接口規格（Elevation & Site Context API）
 
-本文件依據 [CONTRIBUTING.md 第三方串接標準（Ports & Adapters）](../../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters) 定義 AIYO 跨國通用的基地環境與高程 Port 契約（`ElevationPort` / `SiteContextPort`），以及 AU-NSW 與全球備援的實際資料源 Adapter 規格。
+本文件依據 [CONTRIBUTING.md 第三方串接標準（Ports & Adapters）](../../../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters) 定義 AIYO 跨國通用的基地環境與高程 Port 契約（`ElevationPort` / `SiteContextPort`），以及 AU-NSW 與全球備援的實際資料源 Adapter 規格。
 
 ---
 

@@ -66,8 +66,8 @@ Does it describe a single service's design?
 
 | Folder | Contents | State |
 |---|---|---|
-| `00_management/` | empty | Project management, contract, WBS, meeting minutes — not yet written |
-| `01_requirements/` | empty | Product requirements and common flows — not yet written |
+| `00_management/` | `documentation_map.md` | This map. Contract, WBS and meeting minutes — not yet written |
+| `01_requirements/` | `product_requirements.md` | PRD-001 (Draft). Common flows — not yet written |
 | `02_design/` | empty | UI/UX and design — no Web or Mobile surface exists yet |
 | `03_architecture/` | `api_specification/third_party_geodata_api/elevation_and_site_context_api.md` | One specification written; system architecture, database design and deployment notes not yet written |
 | `04_quality/` | `quality_assurance.md`, `test_plan.md`, `service_test_report/` | Complete |
@@ -89,15 +89,17 @@ The Feasibility Report Service keeps eight documents in its folder root. Under t
 | `.../Property_Feasibility_Report_Service/SKILL_nsw_planning_portal_download.md` | `.agents/skills/nsw-planning-portal-download/SKILL.md` | An agent operating procedure, matching the existing thin-SOP skill convention |
 | `.../Property_Feasibility_Report_Service/MASTER_PROJECT_REGISTER.md` | the 64 Union Road case workspace | A case register that points at private case paths; it belongs with its case |
 
-Also stale: `docs/結構出圖技術選型與架構決策.md.gdoc` and `docs/結構出圖開發流程與測試計劃.md.gdoc` are Google Docs shortcuts for files that have since been renamed in place. They are local artifacts and should be deleted, not committed.
+Also stale: `結構出圖技術選型與架構決策.md.gdoc` and `結構出圖開發流程與測試計劃.md.gdoc` in `services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/` are Google Docs shortcuts for files that have since been renamed in place. They are untracked local artifacts and should be deleted.
 
-### 2.3 Specifications that are not yet written
+Also missing: `terminology/AU/NSW_Construction_and_DA_Terminology/TECHNICAL_TERMS.md` and `terms.en.json`. The feasibility service README names both, and six links in `foundation_type_selection.md` point at the index, so those links are broken. Restore the index or repoint the links; see PRD-001 open question 6.
+
+### 2.3 Specification backlog
 
 Ranked by what unblocks the most downstream work.
 
 | Priority | Document | Home | Why it matters now |
 |---|---|---|---|
-| 1 | Product Requirements | `docs/01_requirements/product_requirements.md` | Two service PRDs exist (`.../docs/prd.md` in the Feasibility service) and disagree about scope and gates. Nothing states what AIYO is. |
+| 1 | Product Requirements | `docs/01_requirements/product_requirements.md` | Written 2026-12-18 as PRD-001 (Draft). It fixes the gate vocabulary and states the shared rules; its section 10 open questions still need an owner decision. |
 | 2 | System Architecture | `docs/03_architecture/system_architecture.md` | The Ports and Adapters standard is in `CONTRIBUTING.md`, but there is no document showing how the packages and services actually fit together. This is what the new `site_context` module and the Sculta adapter need to be described against. |
 | 3 | API Specification index | `docs/03_architecture/api_specification/README.md` | Four API families are planned (internal, public paid, third-party financial, third-party geodata) and only one is written. An index gives the rest a home. |
 | 4 | Work Breakdown Structure | `docs/00_management/work_breakdown_structure.md` | The gates G0–G5 exist in the engineering workflow, but there is no schedule, no owner per gate, and no definition of done per gate. |
@@ -110,13 +112,13 @@ Ranked by what unblocks the most downstream work.
 
 1. Move the eight misplaced Feasibility Report Service documents to their homes, then update every inbound link.
 2. Delete the two stale `.gdoc` shortcuts.
-3. Write the Product Requirements document, reusing the two service PRDs as inputs rather than starting from zero.
+3. Resolve the open questions in PRD-001 with the owner, then promote it from Draft.
 4. Write the System Architecture document, using the Packages and Services layers as the skeleton.
 5. Write the API Specification index so the three unwritten API families have a declared home.
 6. Add a CI check that fails when a service folder root contains a document other than `README.md` or `AGENTS.md`, and when a tracked markdown file contains a broken relative link. Both checks are cheap and prevent the drift that produced this list.
 
 ## 4. Open Questions for the Owner
 
-1. **Is `docs/` meant to hold product-level documents only, or should service documents be centralised there instead?** This map assumes product-level only, because `CONTRIBUTING.md` already assigns `services/<Service>/docs/` to engineering SDDs. If the intent was one central library, the rule in `CONTRIBUTING.md` changes first.
+1. **Resolved 2026-12-18 — `docs/` holds product-level documents only.** The owner confirmed the four-layer rule in §1: service engineering design stays in `services/<Service>/docs/`, domain baselines in `services/<Service>/knowledge/`, shared package usage in `packages/<Package>/README.md`. This matches `CONTRIBUTING.md`, so no rule changes there.
 2. **Should `02_design/` and `05_release/` exist while empty?** They currently do. If empty folders are noise, remove them and recreate on first use.
 3. **Does the master project register belong in Git at all?** It points at private case paths, so most of it cannot be committed. Either it becomes a local case artefact, or it is rewritten to reference only public case studies.

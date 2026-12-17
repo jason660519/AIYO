@@ -5,14 +5,14 @@ title: AIYO Quality Assurance Strategy
 status: Draft
 version: "1.0"
 updated_at: "2026-12-18"
-related: "./../04_01_TP_TestPlan_測試計畫/test_plan.md"
+related: "./test_plan.md"
 ---
 
 # QA-001 · Quality Assurance Strategy
 
 This document defines how AIYO proves that its outputs are trustworthy. It covers scope, test levels, defect handling, and the entry and exit criteria that each design gate must meet.
 
-The executable plan — where test files live, which module needs which suite, and the exact commands — lives in [TP-001 Unit Test Plan](../04_01_TP_TestPlan_測試計畫/test_plan.md). The binding conventions live in [CONTRIBUTING.md](../../CONTRIBUTING.md). Evidence of executed runs is recorded separately under `04_02` and `04_03`.
+The executable plan — where test files live, which module needs which suite, and the exact commands — lives in [TP-001 Unit Test Plan](./test_plan.md). The binding conventions live in [CONTRIBUTING.md](../../CONTRIBUTING.md). Evidence of executed runs is recorded separately under [`service_test_report/`](./service_test_report/README.md).
 
 ## 1. Scope
 

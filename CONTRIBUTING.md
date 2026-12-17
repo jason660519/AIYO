@@ -10,6 +10,7 @@ AIYO is a Python monorepo. `uv` owns the workspace and dependencies; run everyth
 uv sync                                      # install workspace members
 uv run --all-packages python -m pytest \
   packages/All_Countries_Shared/tests \
+  packages/Australia_New_South_Wales_Shared/tests \
   services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests \
   services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
 ```
@@ -45,11 +46,12 @@ The root `pyproject.toml` declares the workspace members; `uv.lock` is committed
 
 ### Pull Request Requirements
 
-Current test status: **20 unit test files / 178 tests**, all passing offline. Three tests stay skipped until the `sculta` binary is installed locally.
+Current test status: **27 test files / 333 tests** across four suites. 330 pass offline; three stay skipped until the `sculta` binary is installed locally.
 
 | Suite | Covers |
 |---|---|
 | `packages/All_Countries_Shared` | Shared intake and evidence domain, 3D massing contracts and verification, Sculta CLI adapter, import boundaries |
+| `packages/Australia_New_South_Wales_Shared` | NSW public data adapters, spatial checks, land-use rule tables, council tables |
 | `services/AU/Australia_New_South_Wales_Property_Development_Application_Service` | DA baseline, document set generation, gap analysis, archive review |
 | `services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service` | Intake, screening, benchmarking, blind tests, NSW adapters, reporting |
 
