@@ -1,0 +1,35 @@
+name: Run Python unit tests
+
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+      - "services/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/run-python-unit-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  python-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install workspace dependencies
+        run: uv sync --locked --all-packages
+
+      - name: Run the test suite
+        run: >
+          uv run --all-packages python -m pytest
+          packages/All_Countries_Shared/tests
+          packages/Australia_New_South_Wales_Shared/tests
+          services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests
+          services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests

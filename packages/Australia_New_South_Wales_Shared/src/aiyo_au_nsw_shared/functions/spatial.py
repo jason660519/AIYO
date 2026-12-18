@@ -1,7 +1,7 @@
 """Pure-Python 2D polygon overlap analysis for NSW cadastral and planning layers.
 
 Computes exact polygon intersection area in local projected metres without
-third-party geometry libraries (ADR-001 compliant). Never discards intersecting
+third-party geometry libraries (Ports & Adapters compliant). Never discards intersecting
 features: boundary touches (<1% parcel coverage) and split controls are both
 preserved with explicit area metrics for human review.
 """

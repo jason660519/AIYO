@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Enable once per clone: git config core.hooksPath .githooks
+# Checks run against the working tree, so commit or stash unrelated edits first.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+zero=0000000000000000000000000000000000000000
+changed=""
+
+while read -r _ local_sha _ remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    base=$(git merge-base origin/main "$local_sha")
+  else
+    base=$remote_sha
+  fi
+  changed+=$(git diff --name-only "$base" "$local_sha")$'\n'
+done
+
+touched() { grep -qE "$1" <<<"$changed"; }
+
+if touched '\.md$|^terminology/|^scripts/ci/check_terminology'; then
+  python3 scripts/ci/check_terminology_ids_and_links.py
+fi
+
+if touched '^case_studies/|^scripts/ci/(check_case_study|rules/)'; then
+  python3 scripts/ci/check_case_study_names.py --changed-only --base origin/main
+fi
+
+if touched '^(packages|services)/.*\.(py|json|toml|csv|xlsx)$|^pyproject\.toml$|^uv\.lock$'; then
+  uv run --all-packages python -m pytest -q \
+    packages/All_Countries_Shared/tests \
+    packages/Australia_New_South_Wales_Shared/tests \
+    services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests \
+    services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
+fi

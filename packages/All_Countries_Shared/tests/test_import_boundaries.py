@@ -28,7 +28,7 @@ def imported(path: Path):
 class ImportBoundaryTests(unittest.TestCase):
     def test_no_package_imports_sideways_or_downwards(self):
         sources = sorted((ROOT / 'packages').glob('*/src/aiyo_*')) + \
-            sorted((ROOT / 'products').glob('*/src/aiyo_*'))
+            sorted((ROOT / 'services').glob('*/*_Service/src/aiyo_*'))
         self.assertGreaterEqual(len(sources), 4)
         broken = [
             f'{path.relative_to(ROOT)} imports {name}'

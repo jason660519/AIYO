@@ -2,12 +2,12 @@
 
 ## Part 1 — English instructions for AI agents
 
-**Cost correction · 2026-12-16.** This takes precedence over generic historical cost references below. Under [PS 25-004](https://www.planning.nsw.gov.au/sites/default/files/2025-10/planning-circular-ps-25-004-changes-to-how-development-costs-are-calculated-for-planning-purposes.pdf), use the original portal submission date for modifications. Before 4 March 2024 use [capital investment value](../../../governance/property/docs/TECHNICAL_TERMS.md#civ) for legacy value tests. From that date use [estimated development cost](../../../governance/property/docs/TECHNICAL_TERMS.md#edc-zh) excluding tax on goods and services. Missing dates in the transition year block monetary checks. Schedule 1 clause 26A uses the residential component and requires independent applicability and permissibility evidence. Check the instrument in force. Do not substitute total or non-residential cost.
+**Cost correction · 2026-12-16.** This takes precedence over generic historical cost references below. Under [PS 25-004](https://www.planning.nsw.gov.au/sites/default/files/2025-10/planning-circular-ps-25-004-changes-to-how-development-costs-are-calculated-for-planning-purposes.pdf), use the original portal submission date for modifications. Before 4 March 2024 use [capital investment value](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#civ) for legacy value tests. From that date use [estimated development cost](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh) excluding tax on goods and services. Missing dates in the transition year block monetary checks. Schedule 1 clause 26A uses the residential component and requires independent applicability and permissibility evidence. Check the instrument in force. Do not substitute total or non-residential cost.
 
 - **Version**: v1.0 ｜ **As-at**: 2026-12-15
-- **Purpose**: Decide whether any given development should take the **State ([State significant development (SSD)](<../../../governance/property/docs/TECHNICAL_TERMS.md#ssd-zh>))** or **Local Council (Local DA)** pathway, and fully compare the two on document set, format, process and timeframes; also make a **dual-track (year of lodgement + current 2026)** pathway determination for each template case under `output/templates/`.
+- **Purpose**: Decide whether any given development should take the **State ([State significant development (SSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ssd-zh))** or **Local Council (Local DA)** pathway, and fully compare the two on document set, format, process and timeframes; also make a **dual-track (year of lodgement + current 2026)** pathway determination for each template case under `output/templates/`.
 
-> The criteria rest on **EP&A Act 1979 s4.36** and **[State Environmental Planning Policy (SEPP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#sepp-zh>) (Planning Systems) 2021 Schedule 1/2/6**. Monetary criteria rely on **CIV / [Estimated development cost (EDC)](<../../../governance/property/docs/TECHNICAL_TERMS.md#edc-zh>)** (to be issued by a QS).
+> The criteria rest on **EP&A Act 1979 s4.36** and **[State Environmental Planning Policy (SEPP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh) (Planning Systems) 2021 Schedule 1/2/6**. Monetary criteria rely on **CIV / [Estimated development cost (EDC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh)** (to be issued by a QS).
 
 ---
 
@@ -24,7 +24,7 @@ Development proposal
   └─ None of the above → Local DA (Council / LPP decides)
 ```
 
-**Must remember**: `RSD ≠ SSD`. [Regionally significant development (RSD)](<../../../governance/property/docs/TECHNICAL_TERMS.md#rsd-zh>) is a Local DA with a "different determiner" and is still assessed under **s4.15**.
+**Must remember**: `RSD ≠ SSD`. [Regionally significant development (RSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rsd-zh) is a Local DA with a "different determiner" and is still assessed under **s4.15**.
 
 ---
 
@@ -41,7 +41,7 @@ Development proposal
 | Specified categories | — | **> $5M** (council-related, Crown, private infra, eco-tourism, etc.) | — |
 | Other triggers | Minister / HDA designation; TOD accelerated precincts | designated development; coastal protection works; $10M–$30M referred after 120 days | — |
 | Exceptions | — | City of Sydney excluded | — |
-| Determiner | Minister / [Independent Planning Commission (IPC)](<../../../governance/property/docs/TECHNICAL_TERMS.md#ipc-zh>) | LPP (from 2026-01-16 mostly decided by the LPP on behalf of the panel) | Council / LPP |
+| Determiner | Minister / [Independent Planning Commission (IPC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ipc-zh) | LPP (from 2026-01-16 mostly decided by the LPP on behalf of the panel) | Council / LPP |
 
 ---
 
@@ -49,13 +49,13 @@ Development proposal
 
 | Aspect | SSD | Local DA |
 |---|---|---|
-| **Main document** | **[Environmental impact statement (EIS)](<../../../governance/property/docs/TECHNICAL_TERMS.md#eis-zh>)** + **Scoping Report** + **[Secretary's environmental assessment requirements (SEARs)](<../../../governance/property/docs/TECHNICAL_TERMS.md#sears-zh>)** (preliminary) | **[Statement of environmental effects (SEE)](<../../../governance/property/docs/TECHNICAL_TERMS.md#see-zh>)** (Statement of Environmental Effects) |
+| **Main document** | **[Environmental impact statement (EIS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#eis-zh)** + **Scoping Report** + **[Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sears-zh)** (preliminary) | **[Statement of environmental effects (SEE)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#see-zh)** (Statement of Environmental Effects) |
 | **Preliminary procedure** | **Mandatory**: Scoping → SEARs → EIS | Optional: pre-DA, DIP, pre-lodgement |
-| **Compliance-table focus** | SEARs Compliance Table; Statutory Compliance Table; [Development Control Plan (DCP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dcp-zh>) Compliance Table (**not mandatory**) | [Local Environmental Plan (LEP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#lep-zh>) / DCP compliance table (`Control｜Requirement｜Proposed｜Complies`) |
+| **Compliance-table focus** | SEARs Compliance Table; Statutory Compliance Table; [Development Control Plan (DCP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh) Compliance Table (**not mandatory**) | [Local Environmental Plan (LEP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) / DCP compliance table (`Control｜Requirement｜Proposed｜Complies`) |
 | **Appendix numbering** | **Appendix A–ZZ** (double-letter method) | `Appendix N` / `Attachment N` / `NN.` prefix |
 | **Jurisdiction** | NSW + local + **Commonwealth (EPBC Act)** | NSW + local (LEP / DCP) |
-| **Exhibition and response** | Public exhibition (≥28 days, 14 days for residential) + **[Response to submissions (RtS)](<../../../governance/property/docs/TECHNICAL_TERMS.md#rts-zh>) Report** | Council Community Participation Plan |
-| **[Building Sustainability Index (BASIX)](<../../../governance/property/docs/TECHNICAL_TERMS.md#basix-zh>) / [Design verification statement (DVS)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dvs-zh>)** | Per SEARs; apartments still require a DVS | Residential requires BASIX; apartments require a DVS / [Apartment Design Guide (ADG)](<../../../governance/property/docs/TECHNICAL_TERMS.md#adg-zh>) cross-reference |
+| **Exhibition and response** | Public exhibition (≥28 days, 14 days for residential) + **[Response to submissions (RtS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rts-zh) Report** | Council Community Participation Plan |
+| **[Building Sustainability Index (BASIX)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh) / [Design verification statement (DVS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dvs-zh)** | Per SEARs; apartments still require a DVS | Residential requires BASIX; apartments require a DVS / [Apartment Design Guide (ADG)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh) cross-reference |
 | **Closing documents** | Assessment Report, Instrument of Consent, Consolidated Consent, Notice of Determination | Council Assessment Report, Determination & SOR, Record of Briefing, Panel Declarations |
 | **Modification** | **Modification (s4.55)**: Mod Report, Consolidated Consent, Stamped Plans | Mostly a new DA |
 | **Common items** | Architectural drawings (A1), Site Analysis, landscape, civil/stormwater, transport, noise, geotechnical, waste, accessibility, SEPP 65 / ADG evidence; all centre on s4.15 | Same as left |
@@ -133,9 +133,9 @@ Development proposal
 
 ## Part 2 — 審批管道判定對照總表｜Approval Pathway Decision Matrix — State (SSD) vs Local Council DA / Bilingual guide for engineers
 
-**成本更正 · 2026-12-16。** 本段優先於下方歷史成本通稱。依 [PS 25-004](https://www.planning.nsw.gov.au/sites/default/files/2025-10/planning-circular-ps-25-004-changes-to-how-development-costs-are-calculated-for-planning-purposes.pdf)，修改案回看原申請的平台提交日。2024 年 3 月 4 日前舊制門檻採[資本投資價值](../../../governance/property/docs/TECHNICAL_TERMS.md#civ)，當日起採未稅[預估開發成本](../../../governance/property/docs/TECHNICAL_TERMS.md#edc-zh)。跨制年度缺確切日期時暫停金額判定。附表一第 26A 條採住宅部分，另核實適用性與允許性。須查當時法規，不用整案或非住宅金額替代。
+**成本更正 · 2026-12-16。** 本段優先於下方歷史成本通稱。依 [PS 25-004](https://www.planning.nsw.gov.au/sites/default/files/2025-10/planning-circular-ps-25-004-changes-to-how-development-costs-are-calculated-for-planning-purposes.pdf)，修改案回看原申請的平台提交日。2024 年 3 月 4 日前舊制門檻採[資本投資價值](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#civ)，當日起採未稅[預估開發成本](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh)。跨制年度缺確切日期時暫停金額判定。附表一第 26A 條採住宅部分，另核實適用性與允許性。須查當時法規，不用整案或非住宅金額替代。
 
-**Cost correction · 2026-12-16.** This takes precedence over generic historical cost references below. Under [PS 25-004](https://www.planning.nsw.gov.au/sites/default/files/2025-10/planning-circular-ps-25-004-changes-to-how-development-costs-are-calculated-for-planning-purposes.pdf), use the original portal submission date for modifications. Before 4 March 2024 use [capital investment value](../../../governance/property/docs/TECHNICAL_TERMS.md#civ) for legacy value tests. From that date use [estimated development cost](../../../governance/property/docs/TECHNICAL_TERMS.md#edc-zh) excluding tax on goods and services. Missing dates in the transition year block monetary checks. Schedule 1 clause 26A uses the residential component and requires independent applicability and permissibility evidence. Check the instrument in force. Do not substitute total or non-residential cost.
+**Cost correction · 2026-12-16.** This takes precedence over generic historical cost references below. Under [PS 25-004](https://www.planning.nsw.gov.au/sites/default/files/2025-10/planning-circular-ps-25-004-changes-to-how-development-costs-are-calculated-for-planning-purposes.pdf), use the original portal submission date for modifications. Before 4 March 2024 use [capital investment value](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#civ) for legacy value tests. From that date use [estimated development cost](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh) excluding tax on goods and services. Missing dates in the transition year block monetary checks. Schedule 1 clause 26A uses the residential component and requires independent applicability and permissibility evidence. Check the instrument in force. Do not substitute total or non-residential cost.
 
 - **文件版本 / Version**: v1.0｜**查詢基準日 / As-at**: 2026-12-15
 - **用途 / Purpose**: 判定任一開發案應走 **州政府（SSD）** 或 **地方政府（Local DA）** 管道，並完整對照兩者之文件清單、格式、流程與時限差異；同時對 `output/templates/` 各範本案例做**雙軌（送審當年 + 現行 2026）** 管道判定。

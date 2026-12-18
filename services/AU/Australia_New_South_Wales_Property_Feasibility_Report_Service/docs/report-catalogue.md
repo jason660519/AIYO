@@ -2,7 +2,7 @@
 
 - **Document Version**: V1.0-Discovery
 - **Last Updated**: 2026-12-15
-- **Related Documents** — [AIYO Property PRD](../../../governance/property/docs/aiyo-property-prd.md) · [法規資料庫](../../../governance/property/database/05_法規資料庫.md) · [研究流程](../AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md)
+- **Related Documents** — [AIYO Property PRD](prd.md) · [法規資料庫](../../../../regulations/README.md) · [研究流程](../AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md)
 
 ---
 
@@ -69,8 +69,8 @@
 - **驗收方式**：AC-01, AC-05（面積必須附註精度警語，絕不宣稱已查核權狀或地役權）。
 
 ### 04. 分區與規劃條件（Planning Controls）
-- **觸發條件**：`01` 確認地塊與 LGA，且已核對該 LGA 適用之 [Local Environmental Plan (LEP, 地方環境計畫)](<../../../governance/property/docs/TECHNICAL_TERMS.md#lep-zh>) 與 NSW 州級 [State Environmental Planning Policy (SEPP, 州環境規劃政策)](<../../../governance/property/docs/TECHNICAL_TERMS.md#sepp-zh>) 生效版本後。
-- **輸入來源**：NSW Planning Portal EPI ArcGIS REST Layers（LZN, HOB, FSR, LSZ, Heritage, LMR/TOD 相關圖層）、NSW Legislation（`legislation.nsw.gov.au` LEP Land Use Table & SEPP 條文 XML/文本）、試點 Council [Development Control Plan (DCP, 開發控制計畫)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dcp-zh>) 關鍵條文索引。
+- **觸發條件**：`01` 確認地塊與 LGA，且已核對該 LGA 適用之 [Local Environmental Plan (LEP, 地方環境計畫)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh) 與 NSW 州級 [State Environmental Planning Policy (SEPP, 州環境規劃政策)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh) 生效版本後。
+- **輸入來源**：NSW Planning Portal EPI ArcGIS REST Layers（LZN, HOB, FSR, LSZ, Heritage, LMR/TOD 相關圖層）、NSW Legislation（`legislation.nsw.gov.au` LEP Land Use Table & SEPP 條文 XML/文本）、試點 Council [Development Control Plan (DCP, 開發控制計畫)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh) 關鍵條文索引。
 - **核心欄位**：`applicable_lep_name_and_effective_date`, `zone_code_and_name`（e.g. R2 Low Density Residential）, `permitted_with_consent[]`, `prohibited[]`, `max_hob_m`, `max_fsr`, `min_lot_size_m2`, `applicable_sepps[]`（如 Housing SEPP Ch.6 LMR / TOD / Codes SEPP）, `control_classification`（Statutory / Proposal / Guideline）, `conflicts[]`, `source_id`, `as_of`。
 - **下載格式**：`04_Planning_Controls.pdf`（併入 Stage 1 PDF）。
 - **適用客群**：全客群。
@@ -89,7 +89,7 @@
 ### 06. 可研究的開發選項（Development Options）
 - **觸發條件**：`03`、`04`、`05` 完成且通過 QA 一致性檢查後（至少具分區與核心限制狀態）。
 - **輸入來源**：確定性法規資格規則引擎（Deterministic Rule Engine：比對分區允許用途、最小地塊面積、臨街寬、SEPP 條件）＋ AI 整理說明與例外情境。
-- **核心欄位**：每個候選選項（如 Single Dwelling Alterations、Secondary Dwelling / Granny Flat、Dual Occupancy / Duplex、Multi-Dwelling Housing / Townhouses、Low/Mid-Rise RFB、Land Subdivision）包含：`option_name`, `screening_status`（`WORTH_INVESTIGATING` / `CONDITIONAL_ON_UNKNOWN` / `LIKELY_EXCLUDED`）, `supporting_evidence[]`, `exclusion_or_dealbreaker_conditions[]`, `likely_approval_pathway`（[Complying development certificate (CDC, 合規開發證書)](<../../../governance/property/docs/TECHNICAL_TERMS.md#cdc-zh>) vs DA — 標註待驗證）, `missing_info_to_verify[]`, `professionals_to_engage[]`。
+- **核心欄位**：每個候選選項（如 Single Dwelling Alterations、Secondary Dwelling / Granny Flat、Dual Occupancy / Duplex、Multi-Dwelling Housing / Townhouses、Low/Mid-Rise RFB、Land Subdivision）包含：`option_name`, `screening_status`（`WORTH_INVESTIGATING` / `CONDITIONAL_ON_UNKNOWN` / `LIKELY_EXCLUDED`）, `supporting_evidence[]`, `exclusion_or_dealbreaker_conditions[]`, `likely_approval_pathway`（[Complying development certificate (CDC, 合規開發證書)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#cdc-zh) vs DA — 標註待驗證）, `missing_info_to_verify[]`, `professionals_to_engage[]`。
 - **下載格式**：`06_Development_Options.pdf`（併入 Stage 1 PDF）。
 - **適用客群**：準買家、現有屋主、小型開發商。
 - **失敗時替代結果**：若地塊屬高度受限（如極端洪水＋遺產核心區）或 Strata 單位，允許產出 0 或 1 個選項，明確交代排除原因，禁止硬湊 3 個選項。
@@ -115,7 +115,7 @@
 
 ### 09. 樓層、戶型與停車試排（Yield & Parking） — *Phase 2*
 - **觸發條件**：使用者選定 `06` 候選用途並確認 `07/08` 量體配置後。
-- **輸入來源**：`07/08` 樓地板面積、Council DCP 最低停車位與住宅面積標準（或 Housing SEPP / [Apartment Design Guide (ADG, 公寓設計指南)](<../../../governance/property/docs/TECHNICAL_TERMS.md#adg-zh>) 標準）、使用者目標戶型配比。
+- **輸入來源**：`07/08` 樓地板面積、Council DCP 最低停車位與住宅面積標準（或 Housing SEPP / [Apartment Design Guide (ADG, 公寓設計指南)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh) 標準）、使用者目標戶型配比。
 - **核心欄位**：清楚拆分為四欄：(1) `User Target`（目標戶數/房型）、(2) `Planning Requirement`（法規車位/面積/開放空間要求）、(3) `Fitted Estimate`（實際可排入數與估計 NSA）、(4) `Unverified Items`（如地下室開挖可行性、轉彎半徑、無障礙電梯核）。
 - **下載格式**：`09_Yield_Parking.xlsx`。
 - **適用客群**：小型開發商。

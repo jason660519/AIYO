@@ -1,6 +1,6 @@
 # DA Document Generation — Solution Design Document (SDD)
 
-> **Path and module names changed on 2026-12-16** ([ADR-003](../../../platform/docs/architecture/adr/0003-jurisdiction-packages-and-service-workspaces.md)). The text below keeps the earlier names.
+> **Path and module names changed on 2026-12-16** ([ADR-003](../../../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters)). The text below keeps the earlier names.
 >
 > | Earlier | Now |
 > |---|---|
@@ -16,10 +16,10 @@
 
 - **Document version**: v0.1 (design draft) | **As-at**: 2026-12-15
 - **Service**: `aiyo-property` → `development-feasibility`
-- **Status**: Draft (proposal, not yet implemented; registered as [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))
+- **Status**: Draft (proposal, not yet implemented; registered as [ADR-002](da_document_generation_architecture.md))
 - **Authority**:
-  - [ADR-001 · Hexagonal architecture](../../../platform/docs/architecture/adr/0001-hexagonal-architecture.md)
-  - [ADR-002 · DA document generation](../../../platform/docs/architecture/adr/0002-da-document-generation.md)
+  - [Ports & Adapters standard](../../../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters)
+  - [ADR-002 · DA document generation](da_document_generation_architecture.md)
   - [Service PRD](../../Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/prd.md) (section 8 pilot and release gates; section 9 service expansion order G0–G5)
   - [Report catalogue](../../Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/report-catalogue.md) (output units and naming)
   - [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) (section 4 generation logic; section 7 validation criteria)
@@ -34,7 +34,7 @@
 
 #### 1.1 Problem statement
 
-The template library (`output/templates/`, 11 real cases, see [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) section 1) shows that a DA submission set is built from a **main document ([Statement of environmental effects (SEE, 環境影響說明書)](<../../../governance/property/docs/TECHNICAL_TERMS.md#see-zh>) or [Environmental impact statement (EIS, 環境影響評估報告)](<../../../governance/property/docs/TECHNICAL_TERMS.md#eis-zh>)) + compliance tables + drawings + technical reports + forms + register**. It spans many items, several disciplines and is highly affected by jurisdiction and pathway. The current preparation process is manually assembled, which causes:
+The template library (`output/templates/`, 11 real cases, see [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) section 1) shows that a DA submission set is built from a **main document ([Statement of environmental effects (SEE, 環境影響說明書)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#see-zh) or [Environmental impact statement (EIS, 環境影響評估報告)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#eis-zh)) + compliance tables + drawings + technical reports + forms + register**. It spans many items, several disciplines and is highly affected by jurisdiction and pathway. The current preparation process is manually assembled, which causes:
 
 - document lists that vary by case and are prone to omission;
 - inconsistent compliance argument formats that are hard to verify;
@@ -57,7 +57,7 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 | Term | Definition |
 |---|---|
 | Pathway | Approval pathway: `local_da` / `rsd` / `ssd` |
-| Baseline | Control instrument library (the set of [Local Environmental Plan (LEP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#lep-zh>)/[Development Control Plan (DCP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dcp-zh>)/[State Environmental Planning Policy (SEPP)](<../../../governance/property/docs/TECHNICAL_TERMS.md#sepp-zh>)/[Apartment Design Guide (ADG)](<../../../governance/property/docs/TECHNICAL_TERMS.md#adg-zh>)/[Secretary's environmental assessment requirements (SEARs)](<../../../governance/property/docs/TECHNICAL_TERMS.md#sears-zh>) requirements, with version lock) |
+| Baseline | Control instrument library (the set of [Local Environmental Plan (LEP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#lep-zh)/[Development Control Plan (DCP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dcp-zh)/[State Environmental Planning Policy (SEPP)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sepp-zh)/[Apartment Design Guide (ADG)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#adg-zh)/[Secretary's environmental assessment requirements (SEARs)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#sears-zh) requirements, with version lock) |
 | DocSet | A DA document set (including manifest and per-document status) |
 | Gate | Stage gate G0–G9; the next gate is entered only after the previous one passes |
 
@@ -67,12 +67,12 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 
 #### 2.1 Functional requirements
 
-- **F1 Pathway parameterisation**: `pathway` determines the main document type (SEE vs EIS), the appendix numbering scheme (`Appendix N`/`Attachment N` vs `Appendix A–ZZ`) and the front-end process (Scoping/SEARs for [State significant development (SSD)](<../../../governance/property/docs/TECHNICAL_TERMS.md#ssd-zh>) only), exhibition and [Response to submissions (RtS)](<../../../governance/property/docs/TECHNICAL_TERMS.md#rts-zh>).
+- **F1 Pathway parameterisation**: `pathway` determines the main document type (SEE vs EIS), the appendix numbering scheme (`Appendix N`/`Attachment N` vs `Appendix A–ZZ`) and the front-end process (Scoping/SEARs for [State significant development (SSD)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#ssd-zh) only), exhibition and [Response to submissions (RtS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#rts-zh).
 - **F2 Document set derivation**: derive the document list required for the case from the Baseline mandatory (`M`) / conditional (`C`) rules.
 - **F3 Compliance table generation**: compare Baseline clauses with the proposal parameters item by item and output four-column compliance rows.
 - **F4 Gap analysis**: existing documents vs Baseline, outputting present / missing / to-supplement and completion difficulty (see [DA Document Readiness Report](../knowledge/da_document_readiness_master.md) section 9).
 - **F5 Drawing and technical report index**: normalise naming, map to the manifest and mark sources.
-- **F6 Form completion**: field mapping for the application form, [Design verification statement (DVS)](<../../../governance/property/docs/TECHNICAL_TERMS.md#dvs-zh>), [Building Sustainability Index (BASIX)](<../../../governance/property/docs/TECHNICAL_TERMS.md#basix-zh>) summary and Owner's Consent.
+- **F6 Form completion**: field mapping for the application form, [Design verification statement (DVS)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#dvs-zh), [Building Sustainability Index (BASIX)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#basix-zh) summary and Owner's Consent.
 - **F7 Register and cover**: manifest, drawing list, BASIX commitments.
 - **F8 Lodgement check**: format checks (merged files, non-CAD, version naming) and completeness validation.
 
@@ -94,11 +94,11 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 
 ---
 
-### 3. Architecture (per ADR-001, hexagonal)
+### 3. Architecture (per the Ports & Adapters standard)
 
 #### 3.1 Boundary mapping (Boundary → DA subsystem elements)
 
-| ADR-001 boundary | DA subsystem element |
+| Standard boundary | DA subsystem element |
 |---|---|
 | **Driving adapter** | CLI subcommands `aiyo-da build` / `aiyo-da gap`; later HTTP/background jobs |
 | **Input port & use case** | `BuildDocSet`, `AnalyseGap`, `ExportPackage` (orchestrate G0→G9 and failure handling) |
@@ -118,7 +118,7 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 
 > Dependencies always point **inward**: `aiyo_da` → `aiyo_docgen` → `aiyo_docset` (core); adapters implement the ports defined by the core. The core **must not** import template files, SDKs, the file system or CLI arguments.
 >
-> **Decided ([ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))**: the four modules above are **independent modules** and are **not merged into** `aiyo_report`; `aiyo_docgen` may call `aiyo_report` and `aiyo_preview` as adapters.
+> **Decided ([ADR-002](da_document_generation_architecture.md))**: the four modules above are **independent modules** and are **not merged into** `aiyo_report`; `aiyo_docgen` may call `aiyo_report` and `aiyo_preview` as adapters.
 
 #### 3.3 Dependency graph (text DAG)
 
@@ -158,7 +158,7 @@ This subsystem belongs to **G5 Professional delivery** ("modelling, drawing, rev
 | `options` | `Option[] = {name, requires, basis, exclusion}` | Development options |
 | `provenance` | `{data_source, verification, release_ready, note}` | Provenance and release flags |
 
-**New requirement (decided, see [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))**: this subsystem needs two **proposal-level** data items — `proposal` (height/floors/FSR/dwellings/parking/CIV/[Estimated development cost (EDC)](<../../../governance/property/docs/TECHNICAL_TERMS.md#edc-zh>)) and `pathway`. Decided to extend via **`nsw-casepack.v2`** (adding `proposal` and `pathway`) and **not** to create `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid and consumers pin the version they read.
+**New requirement (decided, see [ADR-002](da_document_generation_architecture.md))**: this subsystem needs two **proposal-level** data items — `proposal` (height/floors/FSR/dwellings/parking/CIV/[Estimated development cost (EDC)](../../../../terminology/AU_CONSTRUCTION_TECHNICAL_TERMS_EN_TW.md#edc-zh)) and `pathway`. Decided to extend via **`nsw-casepack.v2`** (adding `proposal` and `pathway`) and **not** to create `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid and consumers pin the version they read.
 
 #### 4.2 Control instrument library: `da-baseline.v1`
 
@@ -322,7 +322,7 @@ Only requires the delivery of **resolved geometry or layout** and sheet frame pa
 
 ### 11. Decisions and Open Questions
 
-**Decided (2026-12-15, owner confirmed; registered as [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))**:
+**Decided (2026-12-15, owner confirmed; registered as [ADR-002](da_document_generation_architecture.md))**:
 
 1. **Casepack version**: extend to **`nsw-casepack.v2`** (adding `proposal` and `pathway` fields), **without** creating `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid.
 2. **Module naming**: `aiyo_baseline` / `aiyo_docset` / `aiyo_docgen` / `aiyo_da` are **independent modules** and are **not merged into** `aiyo_report`.
@@ -351,7 +351,7 @@ Only requires the delivery of **resolved geometry or layout** and sheet frame pa
 
 ## Part 2 — 繁中與英文對照 / Bilingual guide
 
-The original language requirement in this archive was superseded by the [platform policy](../../../governance/project-terminology.md#5-bilingual-documents).
+The original language requirement in this archive was superseded by the [platform policy](../../../../CONTRIBUTING.md#project-terminology--statuses).
 
 ### 1. Purpose and Scope / 目的與範圍
 
@@ -457,11 +457,11 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 
 ---
 
-### 3. Architecture / 架構（依 ADR-001 六角形）
+### 3. Architecture / 架構（依 Ports & Adapters 標準）
 
 #### 3.1 分層對應（Boundary → DA 子系統元素）
 
-| ADR-001 邊界 | 本子系統元素 |
+| 標準邊界 | 本子系統元素 |
 |---|---|
 | **Driving adapter**（輸入轉接器） | CLI 子命令 `aiyo-da build` / `aiyo-da gap`；日後 HTTP/背景任務 |
 | **Input port & use case**（輸入埠與使用案例） | `BuildDocSet`、`AnalyseGap`、`ExportPackage`（編排 G0→G9 與失敗處理） |
@@ -470,7 +470,7 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 | **Driven adapter**（輸出轉接器） | NSW 法規/入口轉接器、本機範本庫轉接器、PDF/Office 渲染器、Sculta/`aiyo_preview` 圖則轉接器、檔案系統寫入器 |
 | **Composition root**（啟動組裝） | 依環境選擇實作：本機 CLI、測試替身（doubles）、隔離 worker |
 
-| ADR-001 boundary | DA subsystem element |
+| Standard boundary | DA subsystem element |
 |---|---|
 | **Driving adapter** | CLI subcommands `aiyo-da build` / `aiyo-da gap`; later HTTP/background jobs |
 | **Input port & use case** | `BuildDocSet`, `AnalyseGap`, `ExportPackage` (orchestrate G0→G9 and failure handling) |
@@ -497,11 +497,11 @@ Using `nsw-casepack` as input, produce — **deterministically, traceably and th
 
 > 依賴方向一律**由外向內**：`aiyo_da` → `aiyo_docgen` → `aiyo_docset`（core）；adapters 實作 core 所定義之 ports。core **不得**匯入範本檔、SDK、檔案系統或 CLI 參數。
 >
-> **已定案（[ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md)）**：上述四模組為**獨立模組**，**不併入** `aiyo_report`；`aiyo_docgen` 可將 `aiyo_report` 與 `aiyo_preview` 作為 adapter 呼叫。
+> **已定案（[ADR-002](da_document_generation_architecture.md)）**：上述四模組為**獨立模組**，**不併入** `aiyo_report`；`aiyo_docgen` 可將 `aiyo_report` 與 `aiyo_preview` 作為 adapter 呼叫。
 
 > Dependencies always point **inward**: `aiyo_da` → `aiyo_docgen` → `aiyo_docset` (core); adapters implement the ports defined by the core. The core **must not** import template files, SDKs, the file system or CLI arguments.
 >
-> **Decided ([ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))**: the four modules above are **independent modules** and are **not merged into** `aiyo_report`; `aiyo_docgen` may call `aiyo_report` and `aiyo_preview` as adapters.
+> **Decided ([ADR-002](da_document_generation_architecture.md))**: the four modules above are **independent modules** and are **not merged into** `aiyo_report`; `aiyo_docgen` may call `aiyo_report` and `aiyo_preview` as adapters.
 
 #### 3.3 依賴圖（文字 DAG）
 
@@ -556,9 +556,9 @@ This subsystem belongs to **G5 Professional delivery** ("modelling, drawing, rev
 | `options` | `Option[] = {name, requires, basis, exclusion}` | Development options |
 | `provenance` | `{data_source, verification, release_ready, note}` | Provenance and release flags |
 
-**新增需求（已定案，見 [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md)）**：本子系統需要 `proposal`（高度/樓層/FSR/戶數/車位/CIV/EDC）與 `pathway` 兩個**提案層**資料。定案以 **`nsw-casepack.v2`** 擴充（新增 `proposal`、`pathway` 欄位），**不另立** `da-casepack.v1`；`nsw-casepack.v1` 讀取器維持有效，消費端固定其讀取版本。
+**新增需求（已定案，見 [ADR-002](da_document_generation_architecture.md)）**：本子系統需要 `proposal`（高度/樓層/FSR/戶數/車位/CIV/EDC）與 `pathway` 兩個**提案層**資料。定案以 **`nsw-casepack.v2`** 擴充（新增 `proposal`、`pathway` 欄位），**不另立** `da-casepack.v1`；`nsw-casepack.v1` 讀取器維持有效，消費端固定其讀取版本。
 
-**New requirement (decided, see [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))**: this subsystem needs two **proposal-level** data items — `proposal` (height/floors/FSR/dwellings/parking/CIV/EDC) and `pathway`. Decided to extend via **`nsw-casepack.v2`** (adding `proposal` and `pathway`) and **not** to create `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid and consumers pin the version they read.
+**New requirement (decided, see [ADR-002](da_document_generation_architecture.md))**: this subsystem needs two **proposal-level** data items — `proposal` (height/floors/FSR/dwellings/parking/CIV/EDC) and `pathway`. Decided to extend via **`nsw-casepack.v2`** (adding `proposal` and `pathway`) and **not** to create `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid and consumers pin the version they read.
 
 #### 4.2 管制條文庫：`da-baseline.v1`
 
@@ -836,7 +836,7 @@ Only requires the delivery of **resolved geometry or layout** and sheet frame pa
 
 ### 11. Decisions and Open Questions / 決議與未決問題
 
-**已定案（2026-12-15，業主確認；登錄 [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md)）**：
+**已定案（2026-12-15，業主確認；登錄 [ADR-002](da_document_generation_architecture.md)）**：
 
 1. **案件包版本**：擴充為 **`nsw-casepack.v2`**（新增 `proposal`、`pathway` 欄位），**不另立** `da-casepack.v1`；`nsw-casepack.v1` 讀取器維持有效。
 2. **模組命名**：`aiyo_baseline` / `aiyo_docset` / `aiyo_docgen` / `aiyo_da` 為**獨立模組**，**不併入** `aiyo_report`。
@@ -847,7 +847,7 @@ Only requires the delivery of **resolved geometry or layout** and sheet frame pa
 4. Baseline 是否提升至 `packages/contracts/`（跨產品契約）？目前該目錄為空；待第二個產品有需求時再定。
 5. `DrawingSource` 幾何來源之優先序（Sculta / Blender / 外部 CAD）？
 
-**Decided (2026-12-15, owner confirmed; registered as [ADR-002](../../../platform/docs/architecture/adr/0002-da-document-generation.md))**:
+**Decided (2026-12-15, owner confirmed; registered as [ADR-002](da_document_generation_architecture.md))**:
 
 1. **Casepack version**: extend to **`nsw-casepack.v2`** (adding `proposal` and `pathway` fields), **without** creating `da-casepack.v1`; the `nsw-casepack.v1` reader remains valid.
 2. **Module naming**: `aiyo_baseline` / `aiyo_docset` / `aiyo_docgen` / `aiyo_da` are **independent modules** and are **not merged into** `aiyo_report`.
