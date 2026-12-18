@@ -65,7 +65,7 @@ Coverage gaps to close, in priority order:
 1. `services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service` has no `tests/` directory.
 2. `dcf_shared_database/QA/test_floor_parameters.py` sits outside `tests/` and is ignored by Git. Move it into `tests/` so CI can run it.
 
-Closed on 2026-12-18: `packages/Australia_New_South_Wales_Shared` now has a `tests/` directory, and [`.github/workflows/test-python.yml`](../../.github/workflows/test-python.yml) runs all four suites on every pull request and on `main`.
+Closed on 2026-12-18: `packages/Australia_New_South_Wales_Shared` now has a `tests/` directory, and [`.github/workflows/run-python-unit-tests.yml`](../../.github/workflows/run-python-unit-tests.yml) runs all four suites on pull requests that change `packages/`, `services/` or the workspace manifests. The [`pre-push` hook](../../.githooks/pre-push) runs them locally.
 
 ## 5. Commands
 

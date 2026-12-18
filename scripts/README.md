@@ -12,6 +12,16 @@ Lightweight automation scripts organized by purpose (not by country). Country-sp
 
 > Standalone multi-file tools with their own dependencies or docs belong in `tools/`, not `scripts/`.
 
+## Local Pre-push Checks
+
+`.githooks/pre-push` runs the checks that match the files being pushed. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+GitHub Actions runs the same checks on pull requests. Direct pushes to `main` are not checked there.
+
 ## Naming Prefixes
 
 - `check_*` — Read-only validation (exits `0` on pass, `1` on violation).
@@ -22,7 +32,8 @@ Lightweight automation scripts organized by purpose (not by country). Country-sp
 
 | Script | Purpose | Trigger |
 | --- | --- | --- |
-| `scripts/ci/check_case_study_names.py` | Validate case study folder names against `CONTRIBUTING.md` | GitHub Actions PR check & manual |
+| `scripts/ci/check_case_study_names.py` | Validate case study folder names against `CONTRIBUTING.md` | `pre-push` hook, GitHub Actions PR check & manual |
+| `scripts/ci/check_terminology_ids_and_links.py` | Check terminology ids and links | `pre-push` hook, GitHub Actions PR check & manual |
 
 ## Usage Examples
 

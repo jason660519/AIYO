@@ -20,7 +20,7 @@ Follow the [Language & Glossary Policy](../../../CONTRIBUTING.md#language--gloss
 
 ### 4. Quality checks
 
-Run `python3 scripts/ci/check_terminology.py` from the repository root. It fails when an anchor is duplicated, when a registry index misses one of its terms, or when a link points at the wrong registry.
+Run `python3 scripts/ci/check_terminology_ids_and_links.py` from the repository root. It fails when an anchor is duplicated, when a registry index misses one of its terms, or when a link points at the wrong registry.
 
 ### 5. Maintenance
 

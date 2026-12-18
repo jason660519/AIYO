@@ -5,6 +5,7 @@
 !/.gitignore
 !/*.md
 !/.github/workflows/*.yml
+!/.githooks/*
 !/.agents/skills/**/*.md
 
 # Workspace root (uv workspace manifests)

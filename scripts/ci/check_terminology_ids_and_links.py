@@ -12,7 +12,7 @@ Rules:
      owns it, and that anchor must exist in the target file.
 
 Usage:
-    python3 scripts/ci/check_terminology.py
+    python3 scripts/ci/check_terminology_ids_and_links.py
 """
 
 from __future__ import annotations

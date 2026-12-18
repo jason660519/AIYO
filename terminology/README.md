@@ -36,7 +36,7 @@ Every term carries two explicit anchors, the canonical `#<id>` and the legacy `#
 2. Give it an id that is unique across all registries, and write both anchors.
 3. Fill in English, abbreviation, 繁體中文, meaning, 意義, source and scope. An entry without a source stays Draft.
 4. Add a row to the index table at the top of that registry.
-5. Run `python3 scripts/ci/check_terminology.py`.
+5. Run `python3 scripts/ci/check_terminology_ids_and_links.py`.
 
 ## Deep-dive notes
 
@@ -44,4 +44,4 @@ Every term carries two explicit anchors, the canonical `#<id>` and the legacy `#
 
 ## Checks
 
-`python3 scripts/ci/check_terminology.py` verifies that every registry anchor is unique and paired, that every registry index lists its own terms, that no link points at a directory with an anchor, and that every anchor link resolves to the registry that owns it.
+`python3 scripts/ci/check_terminology_ids_and_links.py` verifies that every registry anchor is unique and paired, that every registry index lists its own terms, that no link points at a directory with an anchor, and that every anchor link resolves to the registry that owns it.

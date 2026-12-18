@@ -1,34 +1,17 @@
-name: Python Tests
+name: Run Python unit tests
 
 on:
   pull_request:
     paths:
       - "packages/**"
       - "services/**"
-      - "scripts/**"
-      - "terminology/**"
-      - "docs/**"
-      - "CONTRIBUTING.md"
       - "pyproject.toml"
       - "uv.lock"
-      - ".github/workflows/test-python.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "packages/**"
-      - "services/**"
-      - "scripts/**"
-      - "terminology/**"
-      - "docs/**"
-      - "CONTRIBUTING.md"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/test-python.yml"
+      - ".github/workflows/run-python-unit-tests.yml"
   workflow_dispatch:
 
 jobs:
-  test-python:
+  python-unit-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -50,9 +33,3 @@ jobs:
           packages/Australia_New_South_Wales_Shared/tests
           services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests
           services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
-
-      - name: Validate case study folder names
-        run: python3 scripts/ci/check_case_study_names.py
-
-      - name: Validate terminology registries and links
-        run: python3 scripts/ci/check_terminology.py

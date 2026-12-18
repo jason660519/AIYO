@@ -1,4 +1,4 @@
-name: Check Case Study Names
+name: Check case study folder names
 
 on:
   pull_request:
@@ -6,7 +6,7 @@ on:
       - "case_studies/**"
       - "scripts/ci/check_case_study_names.py"
       - "scripts/ci/rules/**"
-      - ".github/workflows/check-case-studies.yml"
+      - ".github/workflows/check-case-study-folder-names.yml"
   workflow_dispatch:
     inputs:
       check_all:
