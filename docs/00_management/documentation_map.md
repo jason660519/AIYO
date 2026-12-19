@@ -69,7 +69,7 @@ Does it describe a single service's design?
 | `00_management/` | `documentation_map.md` | This map. Contract, WBS and meeting minutes — not yet written |
 | `01_requirements/` | `product_requirements.md` | PRD-001 (Draft). Common flows — not yet written |
 | `02_design/` | empty | UI/UX and design — no Web or Mobile surface exists yet |
-| `03_architecture/` | `api_specification/third_party_geodata_api/elevation_and_site_context_api.md` | One specification written; system architecture, database design and deployment notes not yet written |
+| `03_architecture/` | `system_architecture.md`, `api_specification/third_party_geodata_api/elevation_and_site_context_api.md`, `api_specification/third_party_drawing_tools/open_pdf_studio.json` | `ARCH-001` (Draft) and two API specs written; database design (`database/schemas/core_v1.sql`) initialized; deployment notes not yet written |
 | `04_quality/` | `quality_assurance.md`, `test_plan.md`, `service_test_report/` | Complete |
 | `05_release/` | empty | No release has been cut yet |
 | `99_archive/` | empty | Nothing retired yet |
@@ -100,7 +100,7 @@ Ranked by what unblocks the most downstream work.
 | Priority | Document | Home | Why it matters now |
 |---|---|---|---|
 | 1 | Product Requirements | `docs/01_requirements/product_requirements.md` | Written 2026-12-18 as PRD-001 (Draft). It fixes the gate vocabulary and states the shared rules; its section 10 open questions still need an owner decision. |
-| 2 | System Architecture | `docs/03_architecture/system_architecture.md` | The Ports and Adapters standard is in `CONTRIBUTING.md`, but there is no document showing how the packages and services actually fit together. This is what the new `site_context` module and the Sculta adapter need to be described against. |
+| 2 | System Architecture | `docs/03_architecture/system_architecture.md` | Written 2026-12-19 as `ARCH-001` (Draft). Covers hexagonal boundaries, Cloud vs. Local/Geometry workers, 4-layer workspace contract, DB/S3 mapping, semantic naming rules, and 5-tab UI blueprint. |
 | 3 | API Specification index | `docs/03_architecture/api_specification/README.md` | Four API families are planned (internal, public paid, third-party financial, third-party geodata) and only one is written. An index gives the rest a home. |
 | 4 | Work Breakdown Structure | `docs/00_management/work_breakdown_structure.md` | The gates G0–G5 exist in the engineering workflow, but there is no schedule, no owner per gate, and no definition of done per gate. |
 | 5 | Meeting Minutes | `docs/00_management/meeting_minutes.md` | Decisions are recorded in chat and in developer logs that are never committed. Nothing durable records why a decision was made. |

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiyo-au-nsw-existing-site-model"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["aiyo-all-countries-shared"]
+
+[project.optional-dependencies]
+# Heavy raster / point-cloud readers stay optional: the frame and contract build with the standard library.
+pointcloud = ["numpy>=2,<3", "scipy>=1.13,<2", "laspy[lazrs]>=2.5,<3"]
+ortho = ["numpy>=2,<3", "tifffile>=2024.1", "imagecodecs>=2024.1", "pillow>=10,<12"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiyo_au_nsw_existing_site_model"]
+
+[tool.uv.sources]
+aiyo-all-countries-shared = { workspace = true }
+
+[project.scripts]
+aiyo-site-model = "aiyo_au_nsw_existing_site_model.cli:main"

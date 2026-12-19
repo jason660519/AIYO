@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>aiyo-draw — Sheet Catalog</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Sheet catalog sidebar">
+        <div class="brand-row">
+          <div>
+            <div class="brand-title">aiyo-draw</div>
+            <div class="brand-subtitle">Sheet Catalog · 圖紙總覽</div>
+          </div>
+          <div class="brand-actions">
+            <a href="/3d" class="nav-pill" title="Open interactive 3D building view">3D View →</a>
+            <span id="sheet-count-badge" class="count-badge">0</span>
+          </div>
+        </div>
+
+        <label class="field-label" for="fixture-select">Model Fixture · 參數模型</label>
+        <select id="fixture-select" class="select-control"></select>
+
+        <div class="search-wrap">
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search ID, EN/ZH title, regulation..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="category-filters" class="category-chips" aria-label="Filter by category"></div>
+
+        <div class="bulk-bar">
+          <span id="selected-count" class="selected-count">0 selected</span>
+          <div class="bulk-actions">
+            <button id="btn-select-visible" class="btn btn-ghost" type="button">Select visible</button>
+            <button id="btn-clear-selection" class="btn btn-ghost" type="button">Clear</button>
+            <button id="btn-export-zip" class="btn btn-accent" type="button" disabled>Export ZIP</button>
+          </div>
+        </div>
+
+        <div id="sheet-list" class="sheet-list" role="listbox" aria-label="Drawing sheets"></div>
+      </aside>
+
+      <main class="workspace">
+        <header class="toolbar">
+          <div class="active-meta">
+            <div class="active-title-row">
+              <span id="active-sheet-id" class="sheet-id-pill">—</span>
+              <h1 id="active-title-en" class="active-title-en">Select a sheet</h1>
+              <span id="active-scale-pill" class="meta-pill">NTS</span>
+              <span id="render-time-pill" class="meta-pill meta-muted">—</span>
+            </div>
+            <div class="active-sub-row">
+              <span id="active-title-zh" class="active-title-zh"></span>
+              <span id="active-reg-tags" class="reg-tags"></span>
+            </div>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="zoom-group" role="group" aria-label="Zoom controls">
+              <button id="btn-zoom-out" class="btn btn-tool" type="button" title="Zoom out">−</button>
+              <button id="btn-zoom-fit" class="btn btn-tool" type="button" title="Fit sheet">Fit</button>
+              <button id="btn-zoom-100" class="btn btn-tool" type="button" title="100% scale">100%</button>
+              <button id="btn-zoom-in" class="btn btn-tool" type="button" title="Zoom in">+</button>
+            </div>
+            <span id="zoom-readout" class="zoom-readout">Fit</span>
+            <button id="btn-download-svg" class="btn btn-primary" type="button" disabled>Download SVG</button>
+          </div>
+        </header>
+
+        <section id="stage" class="stage" aria-label="Drawing viewport">
+          <div id="viewport-message" class="viewport-message">Loading sheet catalog…</div>
+          <div id="svg-wrapper" class="svg-wrapper"></div>
+        </section>
+
+        <footer class="status-bar">
+          <div class="status-left">
+            <span class="status-chip status-concept">CONCEPT REVIEW · NOT FOR DA OR CONSTRUCTION</span>
+            <span id="status-paper">A1 Landscape (841 × 594 mm)</span>
+          </div>
+          <div id="status-fixture" class="status-right">—</div>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
