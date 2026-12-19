@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIYO · EV lift parking film</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #e6ecf0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      #stage {
+        position: relative;
+        width: 100vw;
+        height: 56.25vw;
+        overflow: hidden;
+        container-type: inline-size;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #caption {
+        position: absolute;
+        left: 3.4cqw;
+        bottom: 3.2cqw;
+        display: flex;
+        align-items: center;
+        gap: 1.2cqw;
+        padding: 1.1cqw 1.9cqw 1.1cqw 1.1cqw;
+        border-radius: 999px;
+        background: rgba(16, 27, 37, 0.9);
+        color: #fff;
+        font-size: 2.15cqw;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      #caption b {
+        display: grid;
+        place-items: center;
+        width: 3.3cqw;
+        height: 3.3cqw;
+        border-radius: 50%;
+        background: #149ddd;
+        font-size: 1.9cqw;
+        font-weight: 700;
+      }
+      #tag {
+        position: absolute;
+        right: 3.4cqw;
+        bottom: 3.9cqw;
+        padding: 0.7cqw 1.3cqw;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        color: #33424e;
+        font-size: 1.2cqw;
+        letter-spacing: 0.02em;
+      }
+      #fade {
+        position: absolute;
+        inset: 0;
+        background: #e6ecf0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="view"></canvas>
+      <div id="caption"><b></b><span></span></div>
+      <div id="tag">AIYO · Concept visualisation</div>
+      <div id="fade"></div>
+    </div>
+    <script type="module" src="/film.js"></script>
+  </body>
+</html>

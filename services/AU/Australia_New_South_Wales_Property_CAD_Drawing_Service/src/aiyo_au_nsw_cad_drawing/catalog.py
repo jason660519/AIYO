@@ -316,6 +316,8 @@ def create_server(
         "/parking.js": ("parking.js", "application/javascript; charset=utf-8"),
         "/viewer3d.js": ("viewer3d.js", "application/javascript; charset=utf-8"),
         "/existing_site.js": ("existing_site.js", "application/javascript; charset=utf-8"),
+        "/3d/film": ("film.html", "text/html; charset=utf-8"),
+        "/film.js": ("film.js", "application/javascript; charset=utf-8"),
         "/3d/pipeline": ("pipeline.html", "text/html; charset=utf-8"),
         "/pipeline.html": ("pipeline.html", "text/html; charset=utf-8"),
     }

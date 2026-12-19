@@ -43,12 +43,27 @@ def test_catalog_payload_lists_79_sheets_and_both_fixtures() -> None:
 
 def test_static_frontend_assets_exist() -> None:
     static_dir = find_static_dir()
-    for name in ("index.html", "styles.css", "app.js", "viewer3d.html", "viewer3d.css", "viewer3d.js"):
+    for name in ("index.html", "styles.css", "app.js", "viewer3d.html", "viewer3d.css", "viewer3d.js", "film.html", "film.js"):
         assert (static_dir / name).is_file()
     three_root = static_dir.parent / "node_modules" / "three"
     assert (three_root / "build" / "three.module.js").is_file()
     assert (three_root / "examples" / "jsm" / "loaders" / "DRACOLoader.js").is_file()
     assert (three_root / "examples" / "jsm" / "libs" / "draco" / "gltf" / "draco_decoder.wasm").is_file()
+
+
+def test_parking_views_hide_the_orthophoto() -> None:
+    viewer = (find_static_dir() / "viewer3d.js").read_text(encoding="utf-8")
+    line = next(row for row in viewer.splitlines() if "geoAnchor.visible =" in row)
+    assert "!parkingView()" in line
+
+
+def test_presentation_film_is_clean_and_anonymous() -> None:
+    static_dir = find_static_dir()
+    film = (static_dir / "film.js").read_text(encoding="utf-8")
+    page = (static_dir / "film.html").read_text(encoding="utf-8")
+    assert "model3d?fixture=sample_g9" in film
+    for word in ("existing_site.js", "webodm", "GLTFLoader", "TextureLoader", "Union", "Penrith"):
+        assert word not in film + page
 
 
 def test_model3d_geo_orientation_and_neighbours() -> None:

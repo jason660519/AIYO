@@ -40,6 +40,14 @@ Optional flags:
 - `--revision R00`
 - `--study "<path-to-case-study-folder>"`
 
+## Presentation films
+
+`/3d/film?film=arrival` and `/3d/film?film=basement` play the two EV lift parking films. They use the same deck geometry as `/3d` but load no orthophoto, point cloud, neighbours or address. Render them to MP4 and poster JPG with:
+
+```bash
+node tools/repository/showcase/render_ev_films.mjs --out <output folder>
+```
+
 ## API Endpoints
 
 - `GET /api/health` — liveness check, discovered sheet count, and `has_3d` flag
