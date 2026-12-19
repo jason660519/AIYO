@@ -30,27 +30,29 @@ def test_plan_shadow_matches_geographic_sun(model, hour, sign):
     assert dy * cos(a) - dx * sin(a) == pytest.approx(model.top * south / up)
 
 
-def test_west_approach_inside_title(model):
+def test_east_approach_inside_title(model):
+    """Driveway on the 60 Union side; POLE01 blocks the old west entry."""
     b = union_parking(model)
     drive = b["ground_driveway"]
+    assert drive["side"] == "EAST" and drive["x"] + drive["w"] < 8.6
     assert {x for x, y in drive["entry_path"]} == {b["car_lift"]["cx"]}
     assert drive["x"] + drive["w"] / 2 == pytest.approx(b["car_lift"]["cx"])
-    assert drive["west_gaps_m"] == {"paving": 2.15, "car": 2.6, "jamb": 1.525}
+    assert drive["side_gaps_m"] == {"paving": 2.15, "car": 2.6, "jamb": 1.525}
     lift = b["car_lift"]
     assert (lift["w"], lift["d"]) == (3.45, 6.26)
     assert drive["entry_path"][-1] == [lift["cx"], lift["cy"]]
     assert b["elevation_m"] == -3.2
     p05 = b["options"]["option_a_18"]["bays"][4]
     assert (p05["id"], p05["w"], p05["d"]) == ("P05", 1.85, 4.8)
-    assert b["jambs"][0]["x"] - p05["x"] - p05["w"] == pytest.approx(0.4)
-    drive["w"] += 2.16
-    with pytest.raises(ValueError, match="West boundary"):
+    assert p05["x"] - b["jambs"][0]["x"] - b["jambs"][0]["w"] == pytest.approx(0.4)
+    drive["x"] -= 2.16
+    with pytest.raises(ValueError, match="East boundary"):
         check_boundary(b, model.vertices)
 
 
 def test_sloping_frontage(model):
     deck = union_parking(model)
-    deck["ground_driveway"]["apron"]["y"] = 0.4
+    deck["ground_driveway"]["apron"]["y"] = 0.05  # frontage line is ~0.07 m here
     with pytest.raises(ValueError, match="frontage"):
         check_boundary(deck, model.vertices)
 
@@ -66,18 +68,18 @@ def test_all_routes_fixed_heading(model, key, count):
         assert path[-1] == [bay["cx"], bay["cy"]]
         for (x, y), (u, v) in pairwise(path):
             assert (x == u) != (y == v)
-    bays[0]["path"].insert(1, [3, 8.9])
+    bays[0]["path"].insert(1, [14.2, 8.9])
     with pytest.raises(ValueError, match="Blocked route"):
         validate_deck(deck)
 
 
 def test_column_and_lift_clashes_fail_closed(model):
     deck = union_parking(model)
-    deck["columns"][0].update(x=2, y=8)
+    deck["columns"][0].update(x=14.75, y=8)
     with pytest.raises(ValueError, match="static clash"):
         validate_deck(deck)
     deck = union_parking(model)
-    deck["options"]["option_b_15"]["bays"][3]["x"] = 12
+    deck["options"]["option_b_15"]["bays"][3]["x"] = 3.2
     with pytest.raises(ValueError, match="static clash"):
         validate_deck(deck)
 

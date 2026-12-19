@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from aiyo_all_countries_shared.georeference import validate_existing_site_model
+from aiyo_all_countries_shared.landscape import LayoutInput, Rect, auto_layout, validate_landscape
+from aiyo_au_nsw_shared.functions.landscape_controls import adg_deep_soil_min_dim, check_landscape
 
 from .parking import union_parking
 from .site_frame import penrith_june21_sun_vector, site_rotation
@@ -38,6 +40,76 @@ def load_site_model(study: Path | None, validate: bool = True) -> dict:
     return payload
 
 
+VERGE_CLEARANCE_M = 1.0  # HOLD: confirm against Penrith DCP / AS 2890.1 / Endeavour Energy before treating as a rule
+
+
+def driveway_conflicts(sm: dict, b1_parking: dict) -> list[dict]:
+    """Verge objects in the crossover corridor (between the title boundary and the kerb). Any hit is a FAIL."""
+    drive = b1_parking.get("ground_driveway") or {}
+    if "x" not in drive or "w" not in drive:
+        return []
+    x0, x1 = drive["x"] - VERGE_CLEARANCE_M, drive["x"] + drive["w"] + VERGE_CLEARANCE_M
+    centre = drive["x"] + drive["w"] / 2
+    lm = sm["landmarks"]
+    found = []
+    candidates = [(p, "power pole", 0.0) for p in lm["poles"]]
+    candidates += [(t, "street tree", t.get("crown_r_m", 0) * 0.3) for t in lm["trees"] if t.get("kind") == "street_tree"]
+    for obj, kind, reach in candidates:
+        px, py = obj["local"]
+        if -6.0 < py < 0 and x0 - reach <= px <= x1 + reach:
+            found.append(
+                {
+                    "id": obj["id"],
+                    "kind": kind,
+                    "local": [px, py],
+                    "severity": "FAIL",
+                    "offset_from_centreline_m": round(abs(px - centre), 2),
+                    "message": (
+                        f"FAIL: {obj['id']} {kind} in the Union Rd verge is {abs(px - centre):.2f} m from the "
+                        f"{drive.get('side', '').lower()} driveway centreline ({abs(py):.1f} m north of the boundary). "
+                        "Relocate it (owner approval) or move the driveway."
+                    ),
+                }
+            )
+    return found
+
+
+def build_landscape(fixture_id: str, vertices: list, building: dict, b1_parking: dict, site_area: float) -> dict:
+    """Concept landscape: deep soil outside the basement, trees where their soil fits, shrubs on strips and slab."""
+    drive = b1_parking.get("ground_driveway") or {}
+    hard = []
+    if "x" in drive:
+        hard.append(Rect(drive["x"], min(drive["y"], 0.0), drive["w"], drive["y"] + drive["d"] - min(drive["y"], 0.0), "driveway"))
+    lift = b1_parking.get("car_lift")
+    if lift:
+        hard.append(Rect(lift["x"], lift["y"], lift["w"], lift["d"], "driveway"))
+    # Pedestrian path to the lobby on the half of the frontage the driveway does not use.
+    bx, bw, by = building["x"], building["width"], building["y"]
+    east_drive = drive.get("side") == "EAST" or ("x" in drive and drive["x"] + drive["w"] / 2 < bx + bw / 2)
+    path_cx = bx + bw * (0.75 if east_drive else 0.25)
+    hard.append(Rect(path_cx - 0.9, 0.0, 1.8, by, "path"))
+    exc = b1_parking.get("excavation")
+    layout = auto_layout(
+        LayoutInput(
+            lot=[list(v) for v in vertices],
+            building=Rect(bx, by, bw, building["depth"]),
+            structure_below=[Rect(exc["x"], exc["y"], exc["w"], exc["d"])] if exc else [],
+            hardscape=hard,
+            deep_soil_min_dim_m=adg_deep_soil_min_dim(site_area),
+        )
+    )
+    payload = {
+        "schema": "aiyo.landscape",
+        "version": "1.0.0",
+        "option_id": fixture_id,
+        "generated_by": "aiyo_all_countries_shared.landscape.auto_layout (concept, not a landscape plan)",
+        **layout,
+    }
+    payload["checks"] = check_landscape(payload)
+    validate_landscape(payload)
+    return payload
+
+
 def _site_model_payload(sm: dict, site_vertices: list, b1_parking: dict) -> tuple[dict | None, list[str]]:
     if not sm:
         return None, []
@@ -49,18 +121,8 @@ def _site_model_payload(sm: dict, site_vertices: list, b1_parking: dict) -> tupl
     )
     if len(lot) != len(site_vertices) or drift > 0.05:
         holds.append(f"Lot polygon differs from the georeferenced existing site model by {drift:.2f} m")
-    drive = b1_parking.get("ground_driveway") or {}
-    if "x" in drive and "w" in drive:
-        centre = drive["x"] + drive["w"] / 2
-        for pole in sm["landmarks"]["poles"]:
-            px, py = pole["local"]
-            # Near verge only: between the title boundary and the Union Rd kerb.
-            if -6.0 < py < 0 and drive["x"] - 1.0 <= px <= drive["x"] + drive["w"] + 1.0:
-                holds.append(
-                    f"{pole['id']} power pole in the Union Rd verge is {abs(px - centre):.2f} m from the driveway "
-                    f"centreline ({abs(py):.1f} m north of the boundary): crossover needs pole relocation "
-                    "(Endeavour Energy) or a driveway shift"
-                )
+    conflicts = driveway_conflicts(sm, b1_parking)
+    holds.extend(c["message"] for c in conflicts)
     tile = sm.get("orthophoto_tile")
     return {
         "frame": sm["frame"],
@@ -72,6 +134,7 @@ def _site_model_payload(sm: dict, site_vertices: list, b1_parking: dict) -> tupl
         "orthophoto": None if not tile else {"url": "/api/assets/ortho.jpg", **tile},
         "holds": sm.get("holds", []),
         "generated_at": sm.get("generated_at"),
+        "conflicts": conflicts,
     }, holds
 
 
@@ -624,15 +687,18 @@ def build_model3d_payload(
             f"FSR {fsr_screen:.3f} exceeds provisional {fsr_control:.3f} ({fsr_delta:+.3f})",
             f"Roof {m.top:.2f} m (+{height_delta:.2f} m) & core {core_overrun_m:.2f} m exceed {height_control_m:.2f} m control",
             b1_parking["status"],
-            "West crossover, setback use, lift enclosure and B1 headroom pending review",
+            "East crossover (moved from west: POLE01), setback use, lift enclosure and B1 headroom pending review",
             "Dual-stair core fire engineering (>25 m effective height) pending certifier",
         ]
     holds = site_model_holds + holds
+    building_box = {"x": float(m.x), "y": float(m.y), "width": float(m.w), "depth": float(m.depth)}
+    landscape = build_landscape(fixture_id, [[float(x), float(y)] for x, y in m.vertices], building_box, b1_parking, float(m.area))
+    holds += [f"{c['id']} {c['status']}: {c['message']}" for c in landscape["checks"] if c["status"] == "FAIL"]
 
     payload = {
         "fixture_id": fixture_id,
         "revision": rev,
-        "status": "CONCEPT REVIEW",
+        "status": "CONFLICT" if site_model and site_model["conflicts"] else "CONCEPT REVIEW",
         "address": str(profile.get("address", "")),
         "locality": str(profile.get("locality", "")),
         "lot": str(profile.get("lot", "")),
@@ -671,6 +737,7 @@ def build_model3d_payload(
         "metrics": metrics,
         "holds": holds,
         "site_model": site_model,
+        "landscape": landscape,
         "assets": {
             "webodm_glb": "/api/assets/webodm.glb" if "webodm_glb" in study_assets else None,
             "sculta_glb": "/api/assets/sculta.glb" if "sculta_glb" in study_assets else None,
