@@ -43,6 +43,16 @@ def sweep(start, end, car):
     )
 
 
+def drop_collinear(path):
+    """Keep only the turns, so a straight run is one movement without a stop on the way."""
+    return [
+        p
+        for i, p in enumerate(path)
+        if i in (0, len(path) - 1)
+        or not any(path[i - 1][k] == p[k] == path[i + 1][k] for k in (0, 1))
+    ]
+
+
 def validate_deck(deck):
     lift = deck["car_lift"]
     start = [lift["cx"], lift["cy"]]
@@ -161,9 +171,11 @@ def union_parking(model=None, side=DRIVEWAY_SIDE):
             2.0,
             5.0,
             [
-                [2.45, 4.8, 7.35, 9.95],
-                [2.45, 4.65, 7.05, 9.45, 11.85],
-                [2.45, 4.65, 7.05, 9.45, 11.85, 14.25],
+                # One 2.25 m grid whose last line is the lift centreline, so the
+                # EV leaves the lift and drives the spine without a side shift.
+                [2.45, 4.7, 6.95, 9.2],
+                [2.45, 4.7, 6.95, 9.2, 11.45],
+                [2.45, 4.7, 6.95, 9.2, 11.45, 13.7],
             ],
         ),
         (
@@ -194,7 +206,7 @@ def union_parking(model=None, side=DRIVEWAY_SIDE):
                     dict(
                         id=f"P{len(bays) + 1:02}",
                         row=row,
-                        path=path,
+                        path=drop_collinear(path),
                         **centred(x, y, w, d),
                     )
                 )

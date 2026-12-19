@@ -73,6 +73,23 @@ def test_all_routes_fixed_heading(model, key, count):
         validate_deck(deck)
 
 
+def test_presented_layout_has_no_jog_after_the_lift(model):
+    """The 15-bay layout shown to clients: every move is a long straight or one deliberate slide."""
+    deck = union_parking(model)
+    lift_x = deck["car_lift"]["cx"]
+    option = deck["options"]["option_b_15"]
+    spine = next(a for a in option["aisles"] if a["id"] == "spine")
+    assert spine["center_x"] == lift_x
+    for bay in option["bays"]:
+        path = bay["path"]
+        assert path[1][0] == lift_x
+        for a, b in pairwise(path):
+            if a[1] == b[1]:
+                assert abs(a[0] - b[0]) >= bay["w"]
+        for a, b, c in zip(path, path[1:], path[2:]):
+            assert not (a[0] == b[0] == c[0] or a[1] == b[1] == c[1])
+
+
 def test_column_and_lift_clashes_fail_closed(model):
     deck = union_parking(model)
     deck["columns"][0].update(x=14.75, y=8)

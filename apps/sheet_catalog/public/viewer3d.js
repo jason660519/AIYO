@@ -1084,7 +1084,8 @@ function applyExistingLayers() {
     for (const [id, g] of state.existing.layers) g.visible = on(id);
   }
   applyShow();
-  geoAnchor.visible = Boolean(state.existing) && groupOn && on("ortho") && state.activePreset !== "b1";
+  // The orthophoto is one opaque sheet with no lift opening: it would hide the EV below ground (P21).
+  geoAnchor.visible = Boolean(state.existing) && groupOn && on("ortho") && !parkingView();
   const orthoShown = geoAnchor.visible;
   systemGroups.get("site").traverse((obj) => {
     if (obj.userData.synthetic) obj.visible = !orthoShown;
