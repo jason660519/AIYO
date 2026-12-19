@@ -16,9 +16,10 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("study", type=Path)
     b.add_argument("--no-pointcloud", action="store_true", help="Reuse pointcloud_landmarks.json")
     b.add_argument("--no-ortho", action="store_true", help="Keep the existing orthophoto tile")
+    b.add_argument("--no-cadastre", action="store_true", help="Reuse cadastre_lots.json instead of querying NSW Spatial Services")
     args = parser.parse_args(argv)
 
-    m = build_model(args.study, pointcloud=not args.no_pointcloud, ortho=not args.no_ortho)
+    m = build_model(args.study, pointcloud=not args.no_pointcloud, ortho=not args.no_ortho, cadastre=not args.no_cadastre)
     f = m["frame"]
     print(f"Site {m['site_id']}  EPSG:{m['crs']['epsg']}")
     print(
@@ -44,9 +45,17 @@ def main(argv: list[str] | None = None) -> None:
     )
     for p in lm["poles"]:
         print(f"  {p['id']} local {p['local']} top {p['top_m']} m  ({p['source']})")
+    if m.get("cadastre"):
+        c = m["cadastre"]
+        print(
+            f"Cadastre  {c['lot_id']}  area {c['area_m2']} m² (DP polygon {c['dp_area_m2']} m²)  "
+            f"gap {c['raw_gap_m']} m → shape gap {c['shape_gap_after_fit_m']} m after shift {c['position_shift_m']} m / {c['position_rotation_deg']:+.2f}°"
+        )
+    for f in m.get("neighbour_files", []):
+        print(f"  neighbour file {f}")
     for b in lm["buildings"]:
         if b["side"] != "CONTEXT":
-            print(f"  {b['id']} {b['address']} roof box {b['footprint_local'][0]}→{b['footprint_local'][2]} ridge {b['ridge_m']} m")
+            print(f"  {b['id']} {b.get('lot_id') or '?'} {b['address']} roof box {b['footprint_local'][0]}→{b['footprint_local'][2]} ridge {b['ridge_m']} m")
 
 
 if __name__ == "__main__":

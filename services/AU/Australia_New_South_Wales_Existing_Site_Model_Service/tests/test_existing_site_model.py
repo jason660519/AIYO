@@ -97,11 +97,51 @@ def test_rationalise_keeps_verge_poles_and_infers_wires(study):
 
 
 def test_build_writes_valid_contract_without_extras(study):
-    m = build_model(study, pointcloud=False, ortho=False)
+    m = build_model(study, pointcloud=False, ortho=False, cadastre=False)
     assert m["frame"]["site_centre_local"] == pytest.approx([8.6, 19.3265])
     assert m["landmarks"] == {"poles": [], "trees": [], "buildings": [], "wires": []}
     assert json.loads((study / OUTPUT_DIR / MODEL_FILE).read_text())["frame"] == m["frame"]
-    assert m["holds"] == ["test hold"]
+    assert m["holds"][0] == "test hold"
+    # Offline with no declared lot IDs: the model must say how to look them up, not leave it to the user.
+    assert sum("do not ask the user" in h for h in m["holds"]) == 3
+    assert m["cadastre"] is None
+
+
+def _fake_cadastre(lots):
+    """Serve lots in probe order (SUBJECT, U66, U60) as ArcGIS JSON in the requested UTM CRS."""
+    queue = list(lots)
+
+    def fetch(url):
+        lot_id, poly = queue.pop(0)
+        ring = [list(lot_to_utm(*p)) for p in poly + poly[:1]]
+        return {"features": [{"attributes": {"lotidstring": lot_id}, "geometry": {"rings": [ring]}}]}
+
+    return fetch
+
+
+def test_build_resolves_lots_and_writes_one_file_per_neighbour(study):
+    from aiyo_all_countries_shared.georeference import validate_neighbour_lot
+
+    cfg = control()
+    cfg["neighbours"][0]["lot_id"] = "11/-/DP880723"
+    cfg["neighbours"][1]["lot_id"] = "Lot 9 DP1"  # wrong on purpose
+    (study / OUTPUT_DIR / CONTROL_FILE).write_text(json.dumps(cfg))
+    west = [[17.2, 0.0], [40.0, 0.0], [40.0, 38.0], [17.2, 38.0]]
+    east = [[-20.0, 0.0], [0.0, 0.0], [0.0, 38.0], [-20.0, 38.0]]
+    fetch = _fake_cadastre([("P//DP152527", LOT), ("11//DP880723", west), ("//SP21164", east)])
+
+    m = build_model(study, pointcloud=False, ortho=False, fetch=fetch)
+
+    assert m["cadastre"]["lot_id"] == "P//DP152527"
+    assert m["cadastre"]["raw_gap_m"] < 0.01 and m["cadastre"]["shape_gap_after_fit_m"] < 0.01
+    assert m["neighbour_files"] == ["neighbours/U66.json", "neighbours/U60.json"]
+    u66 = json.loads((study / OUTPUT_DIR / "neighbours/U66.json").read_text())
+    validate_neighbour_lot(u66)
+    assert u66["lot_id"] == "11//DP880723" and u66["lot_polygon_local"][1] == pytest.approx([40.0, 0.0], abs=1e-3)
+    assert [h for h in m["holds"] if "cadastre returns" in h] == [
+        "U60: control file says lot Lot 9 DP1 but the cadastre returns //SP21164."
+    ]
+    assert (study / OUTPUT_DIR / "cadastre_lots.json").is_file()
 
 
 def _hip_house(px, py):
@@ -144,3 +184,41 @@ def test_roof_analysis_gable_has_no_hips():
     assert m["ridge_pos"] == pytest.approx(6.0, abs=0.5)
     porch = [p for p in m["low_parts"] if p["kind"] == "porch"]
     assert len(porch) == 1 and porch[0]["face"] == "west"
+
+
+def test_merged_roof_component_is_split_per_cadastral_lot(monkeypatch):
+    """Two houses whose roofs touch across a fence: each lot keeps only its own cells."""
+    from aiyo_au_nsw_existing_site_model import build as b
+
+    monkeypatch.setattr(b, "_raster_sampler", lambda raster, frame, roof_only=False: lambda px, py: 6.0 if 0 <= py <= 10 else 0.0)
+    merged = {"box": [0.0, 0.0, 30.0, 10.0], "raster": {"stub": True}}
+    left = b._clip_to_lot(merged, None, [[-1, -5], [15, -5], [15, 20], [-1, 20]])
+    right = b._clip_to_lot(merged, None, [[15, -5], [31, -5], [31, 20], [15, 20]])
+    assert left["box"][2] < 15 <= right["box"][0]
+    assert left["area_m2"] == pytest.approx(150, rel=0.1) and right["area_m2"] == pytest.approx(150, rel=0.1)
+    assert b._clip_to_lot(merged, None, [[40, 0], [50, 0], [50, 5]]) is None
+
+
+def test_corner_lot_probe_uses_area_centroid():
+    from aiyo_au_nsw_existing_site_model.build import _centroid
+
+    square = [[0, 0], [10, 0], [10, 10]] + [[10 - 0.1 * i, 10 + 0.01 * i] for i in range(1, 40)] + [[0, 10]]
+    cx, cy = _centroid(square)
+    assert cx == pytest.approx(5, abs=0.3) and cy == pytest.approx(5, abs=0.3)
+
+
+def test_overhanging_canopy_is_not_a_roof():
+    """3 Worth St: a tree over the house read as a 14.5 m ridge until clipping used the roof mask."""
+    from types import SimpleNamespace
+
+    from aiyo_au_nsw_existing_site_model.build import _clip_to_lot
+
+    frame = SimpleNamespace(to_utm=lambda px, py: (px, -py))
+    hag = [[5.0] * 20 for _ in range(20)]
+    mask = [[1] * 20 for _ in range(20)]
+    for r in range(4):
+        for c in range(4):
+            hag[r][c], mask[r][c] = 14.5, 0
+    hit = {"box": [0.0, 0.0, 19.5, 19.5], "raster": {"origin_utm": [0, 0], "cell_m": 1.0, "r0": 0, "c0": 0, "hag": hag, "roof_mask": mask}}
+    roof = _clip_to_lot(hit, frame, [[-1, -1], [21, -1], [21, 21], [-1, 21]])
+    assert roof["ridge_m"] == 5.0

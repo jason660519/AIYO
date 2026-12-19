@@ -169,3 +169,17 @@ def validate_existing_site_model(payload: dict) -> None:
     """Raise jsonschema.ValidationError when the existing-site-model contract is broken."""
     schema = json.loads((SCHEMAS / "existing_site_model.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(payload)
+
+
+def validate_neighbour_lot(payload: dict) -> None:
+    schema = json.loads((SCHEMAS / "neighbour_lot.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema).validate(payload)
+
+
+def validate_development_option(payload: dict) -> None:
+    """Schema check plus the rule that a lot cannot be both drawn as context and amalgamated."""
+    schema = json.loads((SCHEMAS / "development_option.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema).validate(payload)
+    both = set(payload["context"]) & set(payload["amalgamate"])
+    if both:
+        raise ValueError(f"{payload['option_id']}: {sorted(both)} listed in both context and amalgamate")
