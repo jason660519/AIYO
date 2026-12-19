@@ -1,0 +1,9 @@
+{
+  "name": "aiyo-sheet-catalog",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline-ready 2D CAD Sheet Catalog and 3D Interactive Building Showcase for aiyo-draw.",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

@@ -3,8 +3,8 @@ doc_type: terminology_registry
 id: TERM-AU-CAD-DRAWING
 title: AU CAD Drawing Technical Terms (EN / 繁中)
 status: Draft
-version: "1.0"
-updated_at: "2026-12-18"
+version: "1.1"
+updated_at: "2026-12-19"
 scope: AU drawing pipeline
 related: "./README.md"
 ---
@@ -32,6 +32,18 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 | [`#envelope-preview`](#envelope-preview) | — | Envelope preview | 外框預覽 | Draft |
 | [`#design-parameters`](#design-parameters) | — | design_parameters.json | 設計參數檔 | Draft |
 | [`#coordinate-convention`](#coordinate-convention) | — | Coordinate convention | 座標慣例 | Draft |
+| [`#cad-rl`](#cad-rl) | RL | Reduced level | 基準標高 | Draft |
+| [`#cad-ffl`](#cad-ffl) | FFL | Finished floor level | 完成地坪標高 | Draft |
+| [`#cad-fcl`](#cad-fcl) | FCL | Finished ceiling level | 完成天花標高 | Draft |
+| [`#cad-rc`](#cad-rc) | RC | Reinforced concrete | 鋼筋混凝土 | Draft |
+| [`#cad-pc`](#cad-pc) | PC | Precast concrete | 預鑄混凝土 | Draft |
+| [`#cad-dpc`](#cad-dpc) | DPC | Damp-proof course | 防潮層 | Draft |
+| [`#cad-dpm`](#cad-dpm) | DPM | Damp-proof membrane | 防潮膜 | Draft |
+| [`#cad-bwk`](#cad-bwk) | BWK | Brickwork | 磚砌體 | Draft |
+| [`#cad-dg`](#cad-dg) | DG | Double glazing | 雙層玻璃 | Draft |
+| [`#cad-fw`](#cad-fw) | FW | Floor waste | 地排 | Draft |
+| [`#cad-w`](#cad-w) | W | Window | 窗 | Draft |
+| [`#cad-d`](#cad-d) | D | Door | 門 | Draft |
 
 ## Terms
 
@@ -144,3 +156,111 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **意義** — 圖紙流程的本機公尺慣例：x 向東、y 向北、z 向上，地面高程 0.0 m，地面以上為正、地下室為負。
 - **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 2
 - **Scope / Status** — Project · Draft
+
+<a id="cad-rl"></a><a id="cad-rl-zh"></a>
+### RL · Reduced level ｜ 基準標高
+
+- **English** — Reduced level
+- **Abbreviation** — RL
+- **意義** — 基準標高
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-ffl"></a><a id="cad-ffl-zh"></a>
+### FFL · Finished floor level ｜ 完成地坪標高
+
+- **English** — Finished floor level
+- **Abbreviation** — FFL
+- **意義** — 完成地坪標高
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-fcl"></a><a id="cad-fcl-zh"></a>
+### FCL · Finished ceiling level ｜ 完成天花標高
+
+- **English** — Finished ceiling level
+- **Abbreviation** — FCL
+- **意義** — 完成天花標高
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-rc"></a><a id="cad-rc-zh"></a>
+### RC · Reinforced concrete ｜ 鋼筋混凝土
+
+- **English** — Reinforced concrete
+- **Abbreviation** — RC
+- **意義** — 鋼筋混凝土
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-pc"></a><a id="cad-pc-zh"></a>
+### PC · Precast concrete ｜ 預鑄混凝土
+
+- **English** — Precast concrete
+- **Abbreviation** — PC
+- **意義** — 預鑄混凝土
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-dpc"></a><a id="cad-dpc-zh"></a>
+### DPC · Damp-proof course ｜ 防潮層
+
+- **English** — Damp-proof course
+- **Abbreviation** — DPC
+- **意義** — 防潮層
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-dpm"></a><a id="cad-dpm-zh"></a>
+### DPM · Damp-proof membrane ｜ 防潮膜
+
+- **English** — Damp-proof membrane
+- **Abbreviation** — DPM
+- **意義** — 防潮膜
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-bwk"></a><a id="cad-bwk-zh"></a>
+### BWK · Brickwork ｜ 磚砌體
+
+- **English** — Brickwork
+- **Abbreviation** — BWK
+- **意義** — 磚砌體
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-dg"></a><a id="cad-dg-zh"></a>
+### DG · Double glazing ｜ 雙層玻璃
+
+- **English** — Double glazing
+- **Abbreviation** — DG
+- **意義** — 雙層玻璃
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-fw"></a><a id="cad-fw-zh"></a>
+### FW · Floor waste ｜ 地排
+
+- **English** — Floor waste
+- **Abbreviation** — FW
+- **意義** — 地排
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-w"></a><a id="cad-w-zh"></a>
+### W · Window ｜ 窗
+
+- **English** — Window
+- **Abbreviation** — W
+- **意義** — 窗
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft
+
+<a id="cad-d"></a><a id="cad-d-zh"></a>
+### D · Door ｜ 門
+
+- **English** — Door
+- **Abbreviation** — D
+- **意義** — 門
+- **Source** — AS 1100.301—2008 §2.8, Tables 2.4–2.5 · 2026-12-19
+- **Scope / Status** — AU · Draft

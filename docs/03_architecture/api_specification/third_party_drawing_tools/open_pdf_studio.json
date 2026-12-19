@@ -1,0 +1,9 @@
+{
+  "product":"Open PDF Studio Desktop", "tested":"2026.51.7",
+  "endpoint":"http://127.0.0.1:9223/mcp", "auth":"loopback only, no credentials",
+  "licence":"LGPL-3.0-or-later, external process",
+  "accuracy":"Concept review only. Validate actual-size PDF independently.",
+  "source":"https://github.com/OpenAEC-Foundation/open-pdf-studio",
+  "launch":"open -a 'Open PDF Studio'",
+  "render":{"tool":"Google Chrome headless","auth":"local process","licence":"Google Chrome Terms of Service","accuracy":"A1 vector proof, calibrated before issue"}
+}

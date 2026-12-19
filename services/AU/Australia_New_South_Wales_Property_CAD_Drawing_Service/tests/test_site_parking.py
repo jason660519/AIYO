@@ -1,0 +1,102 @@
+"""Regression cases for the Union Road drawing and viewer frame."""
+
+import xml.etree.ElementTree as ET
+from itertools import pairwise
+from math import cos, radians, sin
+
+import pytest
+from aiyo_au_nsw_cad_drawing.catalog import get_fixture_context, render_sheet_svg
+from aiyo_au_nsw_cad_drawing.model3d import build_model3d_payload
+from aiyo_au_nsw_cad_drawing.parking import check_boundary, union_parking, validate_deck
+from aiyo_au_nsw_cad_drawing.site_frame import shadow_offset
+
+
+@pytest.fixture
+def model():
+    return get_fixture_context("sample_g9").model
+
+
+@pytest.mark.parametrize("hour,sign", [(9, 1), (12, 0), (15, -1)])
+def test_plan_shadow_matches_geographic_sun(model, hour, sign):
+    north = build_model3d_payload()["compass"]
+    assert north["approx_bearing_deg"] == -18
+    east, up, south = north["solar_vectors"][(hour - 9) * 4]
+    assert (east > 0) - (east < 0) == sign
+    assert south < 0 < up
+    dx, dy = shadow_offset(model, hour)
+    assert dy < 0
+    a = radians(north["approx_bearing_deg"])
+    assert dx * cos(a) + dy * sin(a) == pytest.approx(model.top * east / up)
+    assert dy * cos(a) - dx * sin(a) == pytest.approx(model.top * south / up)
+
+
+def test_west_approach_inside_title(model):
+    b = union_parking(model)
+    drive = b["ground_driveway"]
+    assert {x for x, y in drive["entry_path"]} == {b["car_lift"]["cx"]}
+    assert drive["x"] + drive["w"] / 2 == pytest.approx(b["car_lift"]["cx"])
+    assert drive["west_gaps_m"] == {"paving": 2.15, "car": 2.6, "jamb": 1.525}
+    lift = b["car_lift"]
+    assert (lift["w"], lift["d"]) == (3.45, 6.26)
+    assert drive["entry_path"][-1] == [lift["cx"], lift["cy"]]
+    assert b["elevation_m"] == -3.2
+    p05 = b["options"]["option_a_18"]["bays"][4]
+    assert (p05["id"], p05["w"], p05["d"]) == ("P05", 1.85, 4.8)
+    assert b["jambs"][0]["x"] - p05["x"] - p05["w"] == pytest.approx(0.4)
+    drive["w"] += 2.16
+    with pytest.raises(ValueError, match="West boundary"):
+        check_boundary(b, model.vertices)
+
+
+def test_sloping_frontage(model):
+    deck = union_parking(model)
+    deck["ground_driveway"]["apron"]["y"] = 0.4
+    with pytest.raises(ValueError, match="frontage"):
+        check_boundary(deck, model.vertices)
+
+
+@pytest.mark.parametrize("key,count", [("option_b_15", 15), ("option_a_18", 18)])
+def test_all_routes_fixed_heading(model, key, count):
+    deck = union_parking(model)
+    bays = deck["options"][key]["bays"]
+    assert len(bays) == count
+    for bay in bays:
+        path = bay["path"]
+        assert path[0] == deck["ground_driveway"]["entry_path"][-1]
+        assert path[-1] == [bay["cx"], bay["cy"]]
+        for (x, y), (u, v) in pairwise(path):
+            assert (x == u) != (y == v)
+    bays[0]["path"].insert(1, [3, 8.9])
+    with pytest.raises(ValueError, match="Blocked route"):
+        validate_deck(deck)
+
+
+def test_column_and_lift_clashes_fail_closed(model):
+    deck = union_parking(model)
+    deck["columns"][0].update(x=2, y=8)
+    with pytest.raises(ValueError, match="static clash"):
+        validate_deck(deck)
+    deck = union_parking(model)
+    deck["options"]["option_b_15"]["bays"][3]["x"] = 12
+    with pytest.raises(ValueError, match="static clash"):
+        validate_deck(deck)
+
+
+def test_both_drawings_include_full_layout_and_holds():
+    for sheet in ("A-151", "A-152"):
+        svg, _ = render_sheet_svg(sheet, "sample_g9")
+        bay_ids = [
+            node.text
+            for node in ET.fromstring(svg).findall(".//{*}text")
+            if float(node.get("y", "0")) < 381
+        ]
+        assert bay_ids.count("P05") == 2 and bay_ids.count("P18") == 1
+        assert "STRUCTURAL HOLD" in svg and "ZERO COLUMN" not in svg
+        assert "UNION ROAD" in svg
+
+
+def test_ground_side_shift_rejected(model):
+    deck = union_parking(model)
+    deck["ground_driveway"]["entry_path"][1][0] += 0.2
+    with pytest.raises(ValueError, match="straight"):
+        validate_deck(deck)

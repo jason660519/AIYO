@@ -33,3 +33,5 @@ jobs:
           packages/Australia_New_South_Wales_Shared/tests
           services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests
           services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
+          services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/tests
+          services/AU/Australia_New_South_Wales_Existing_Site_Model_Service/tests

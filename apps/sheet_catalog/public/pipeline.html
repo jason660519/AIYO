@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D 建置流程</title>
+    <style>
+      :root {
+        --bg: #f4f6f7;
+        --card: #ffffff;
+        --ink: #142f39;
+        --muted: #516a73;
+        --line: rgba(20, 47, 57, 0.14);
+        --accent: #0f766e;
+        --accent-soft: #e4f4f1;
+        --hold: #b44926;
+        --hold-bg: #fdeee7;
+        --cloud: #4338ca;
+        --cloud-bg: #eef0fd;
+        --local: #136f45;
+        --local-bg: #e5f5ec;
+        --browser: #9a6700;
+        --browser-bg: #fdf5dc;
+        --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1a1f;
+          --card: #16252c;
+          --ink: #e3eef1;
+          --muted: #9bb2ba;
+          --line: rgba(227, 238, 241, 0.14);
+          --accent: #2dd4bf;
+          --accent-soft: #123a37;
+          --hold: #f59e7b;
+          --hold-bg: #3a2119;
+          --cloud: #a5b4fc;
+          --cloud-bg: #23264a;
+          --local: #6ee7a8;
+          --local-bg: #15362a;
+          --browser: #fcd34d;
+          --browser-bg: #3a2f12;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      }
+      main { max-width: 1080px; margin: 0 auto; padding: 28px 16px 64px; }
+      header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+      h1 { font-size: 26px; margin: 0; }
+      h2 { font-size: 19px; margin: 40px 0 10px; }
+      h3 { font-size: 15px; margin: 0 0 4px; }
+      p { margin: 6px 0; }
+      a { color: var(--accent); }
+      .sub { color: var(--muted); }
+      .lead { font-size: 16.5px; max-width: 760px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+      .rule { border-left: 4px solid var(--accent); }
+      .flow { display: grid; gap: 10px; counter-reset: s; }
+      .step { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
+      .num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
+      .t-local { background: var(--local-bg); color: var(--local); border-color: transparent; }
+      .t-browser { background: var(--browser-bg); color: var(--browser); border-color: transparent; }
+      .t-cloud { background: var(--cloud-bg); color: var(--cloud); border-color: transparent; }
+      .t-hist { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+      code, .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+      .files { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+      .stat .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .stat .k { font-size: 12.5px; color: var(--muted); }
+      .table-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+      th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+      td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .hold { background: var(--hold-bg); color: var(--hold); border-radius: 10px; padding: 12px 16px; }
+      .hold li { margin: 4px 0; }
+      pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12.5px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>3D 互動網站是怎麼畫出來的</h1>
+          <p class="sub" id="site-line">64 Union Road, Penrith NSW 2750 · Existing Site Model → /3d</p>
+        </div>
+        <a href="/3d">← 回到 3D View</a>
+      </header>
+
+      <p class="lead">
+        先把地界放到地圖座標、再從點雲定位鄰房、樹和電桿，最後才疊上設計量體、停車與日照。
+        這個順序來自專案的 M0–M5 現況建模流程（<code>Neighbour_Lots_and_Blender_Plan.md</code>）與
+        <code>system_architecture.md</code> 的「點雲分析 → 凍結參數」。
+      </p>
+
+      <div class="card rule">
+        <h3>上一版為什麼會偏移</h3>
+        <p>WebODM 網格用整個航拍範圍的外框中心當成 64 號的中心，因此整片偏移約 16.8 m；北向也只用 −18° 估值。現在改由控制點擬合出的座標放置，不再猜。</p>
+      </div>
+
+      <h2>目前對位結果（即時讀取 /api/site-model）</h2>
+      <div class="grid" id="stats"><div class="card sub">載入中…</div></div>
+
+      <h2>建置流程</h2>
+      <div class="flow">
+        <div class="step"><div class="num">0</div><div class="card">
+          <h3>航拍重建（歷史資料）</h3>
+          <p>2018-09-19 兩趟空拍：01_Block_94（94 張、3.0 cm GSD、9,798,461 點）與 02_Site_146（146 張、0.8 cm GSD、6,445,908 點）。2025-05 以 WebODM 重建出點雲、網格與正射圖。</p>
+          <ul class="files"><li><code>01_User_Input/02_Survey_and_PointCloud/WebODM 9-19-2018-all/</code></li><li><code>…/64 Union Road point cloud/30M-all pics/datasets/project/</code></li></ul>
+          <div class="tags"><span class="tag t-hist">歷史本地工作站 · Threadripper 1950X · WSL2 · 17 分 21 秒</span><span class="tag">WebODM 3.5.5 · ODM · PDAL · Entwine</span></div>
+        </div></div>
+        <div class="step"><div class="num">1</div><div class="card">
+          <h3>座標對齊（M2）</h3>
+          <p>在正射圖上找 64 號圍籬的 4 個角，對應 DP152527 地界頂點，用最小平方法擬合旋轉＋平移（不縮放）。再算 UTM 子午線收斂角，得到 3D、2D 圖紙與日照共用的真北偏角。</p>
+          <ul class="files"><li><code>existing_site_model/site_control_points.json</code></li><li><code>odm_orthophoto/odm_orthophoto.tif</code>（只讀 GeoTIFF 標籤）</li></ul>
+          <div class="tags"><span class="tag t-local">本機 Mac · &lt;1 秒</span><span class="tag">aiyo_all_countries_shared.georeference（標準函式庫）</span></div>
+        </div></div>
+        <div class="step"><div class="num">2</div><div class="card">
+          <h3>用點雲定位標的物</h3>
+          <p>點雲沒有分類，自己做：地面模型 → 離地高度 → 依顏色分植被／建物 → 連通區。樹取樹冠頂點與冠幅；電桿用「0.75–7.5 m 每層都有點、四周低矮」的垂直連續性找桿腳；鄰房取屋頂外框與屋簷／屋脊高。</p>
+          <ul class="files"><li><code>odm_georeferencing/odm_georeferenced_model.laz</code>（兩套）</li></ul>
+          <div class="tags"><span class="tag t-local">本機 Mac · 約 10 秒</span><span class="tag">laspy · lazrs · NumPy · SciPy</span></div>
+        </div></div>
+        <div class="step"><div class="num">2b</div><div class="card">
+          <h3>鄰房量體與斜屋頂</h3>
+          <p>在地界座標重取 0.25 m 高度網格。高於門檻的部分是主體：屋簷取主體邊緣中位數，屋脊取 98 百分位，再從剖面判斷屋脊走向與位置；寄棟屋頂沿屋脊線量出前後斜脊長度。主體外的低屋頂依方位分成陽台列（66 號）或門廊（60 號）。</p>
+          <ul class="files"><li><code>existing_site_model/site_control_points.json</code> → <code>neighbours[].massing</code>（門檻、屋頂型式、層數、戶數、牆色）</li></ul>
+          <div class="tags"><span class="tag t-local">本機 Mac</span><span class="tag">roofs.py（純 Python）</span></div>
+        </div></div>
+        <div class="step"><div class="num">3</div><div class="card">
+          <h3>獨立檢核</h3>
+          <p>第二趟航拍（02_Site_146）不參與擬合，用離地高度相關性對到主資料，量出兩者平移與地面高差。高解析資料也用來找細電桿。</p>
+          <div class="tags"><span class="tag t-local">本機 Mac</span></div>
+        </div></div>
+        <div class="step"><div class="num">4</div><div class="card">
+          <h3>底圖與 QA 疊圖</h3>
+          <p>正射圖裁成 120 × 120 m、0.1 m/px JPEG 當 3D 底圖；另畫一張上北 QA 疊圖（地界、控制點殘差、電桿、樹、屋頂框）供人工複核。</p>
+          <ul class="files"><li><code>existing_site_model/orthophoto_site_tile.jpg</code></li><li><code>existing_site_model/qa_existing_site_overlay.png</code></li></ul>
+          <div class="tags"><span class="tag t-local">本機 Mac</span><span class="tag">tifffile · imagecodecs · Pillow</span></div>
+        </div></div>
+        <div class="step"><div class="num">5</div><div class="card">
+          <h3>寫出合約</h3>
+          <p>以 JSON Schema 驗證後寫出 <code>existing_site_model.json</code>。CAD Drawing Service 只讀這個檔，兩個 service 不互相 import。</p>
+          <div class="tags"><span class="tag t-local">本機 Mac</span><span class="tag">jsonschema</span></div>
+        </div></div>
+        <div class="step"><div class="num">6</div><div class="card">
+          <h3>疊上設計</h3>
+          <p>合約＋設計參數＋停車＋日照合成 <code>/api/model3d</code>。同時檢查電桿是否擋住車道入口，結果列為 HOLD。</p>
+          <ul class="files"><li><code>03_Development_Options/Option_G9_Apartment/01_Parameters/design_parameters.json</code>、<code>drawing_profile.json</code></li><li><code>02_Site_Intelligence/local_pointcloud_analysis/site_geometry_pointcloud.json</code></li></ul>
+          <div class="tags"><span class="tag t-local">本機 Mac · Python http.server</span></div>
+        </div></div>
+        <div class="step"><div class="num">7</div><div class="card">
+          <h3>瀏覽器繪製</h3>
+          <p>Three.js 依序畫：地圖與地界 → 鄰房、樹、電桿、電線 → 地下室與車道 → 新建築 → 日照陰影。WebODM 網格以 Draco WASM 解碼後依地理偏移精確放置。</p>
+          <div class="tags"><span class="tag t-browser">使用者電腦 Chrome · WebGL · WASM</span><span class="tag">three.js 0.187.0 · Draco</span></div>
+        </div></div>
+        <div class="step"><div class="num">8</div><div class="card">
+          <h3>驗收</h3>
+          <p>pytest 回歸測試（座標、方位、合約、電桿衝突）；Chrome 實測北向俯視、Union Rd 視角、WebODM 疊合與 console 錯誤數。</p>
+          <div class="tags"><span class="tag t-local">本機 Mac</span><span class="tag">pytest · Chrome</span></div>
+        </div></div>
+      </div>
+
+      <h2>座標系</h2>
+      <div class="table-wrap"><table>
+        <tr><th>層級</th><th>定義</th></tr>
+        <tr><td>地圖</td><td>WGS84 / UTM 56S（EPSG:32756），來自無人機 GPS，無地面控制點。NSW 地籍用 MGA56，混用前要做正式基準轉換。</td></tr>
+        <tr><td>地界局部</td><td>原點：Union Road 臨街、60 號側地界角；x 往 66 號（西）、y 往後院（南）。與 design_parameters.json 相同。</td></tr>
+        <tr><td>3D 世界</td><td>+X 真東、−Z 真北、+Y 上。建築群組旋轉真北偏角；正射圖與 WebODM 屬網格座標，再旋轉 −收斂角。</td></tr>
+        <tr><td>高程</td><td>WebODM 橢球高，不是 AHD，只用相對高度。</td></tr>
+      </table></div>
+
+      <h2>控制點與標的物</h2>
+      <div class="table-wrap" id="cp-table"></div>
+      <div class="table-wrap" id="pole-table" style="margin-top: 12px"></div>
+
+      <h2>雲端 AI 與本地算力分工</h2>
+      <div class="table-wrap"><table>
+        <tr><th>工作</th><th>誰做</th><th>說明</th></tr>
+        <tr><td>需求討論、流程規劃、寫程式與測試</td><td><span class="tag t-cloud">雲端 LLM 程式助理</span></td><td>Antigravity、OpenAI Codex、Claude Code 依對話先後接手；只產生程式與文件，不直接畫幾何</td></tr>
+        <tr><td>航拍重建</td><td><span class="tag t-hist">歷史本地工作站</span></td><td>WebODM 3.5.5、WSL2，運算紀錄在 <code>log.json</code>、<code>task_output.txt</code></td></tr>
+        <tr><td>座標擬合、點雲萃取、正射裁切</td><td><span class="tag t-local">本機 Mac</span></td><td><code>aiyo-site-model build</code>，約 10 秒</td></tr>
+        <tr><td>3D 場景、陰影、Draco 解碼、EV 動畫</td><td><span class="tag t-browser">使用者瀏覽器</span></td><td>每次開頁面在本機執行；不呼叫外部 CDN、地圖 API 或雲端 GPU</td></tr>
+      </table></div>
+
+      <h2>第三方軟體與 GitHub repo</h2>
+      <div class="table-wrap"><table>
+        <tr><th>用途</th><th>軟體</th><th>Repo</th></tr>
+        <tr><td>航拍重建</td><td>WebODM 3.5.5、ODM</td><td class="mono">OpenDroneMap/WebODM · OpenDroneMap/ODM</td></tr>
+        <tr><td>點雲統計、EPT</td><td>PDAL 2.4.3、Entwine</td><td class="mono">PDAL/PDAL · connormanning/entwine</td></tr>
+        <tr><td>2019 照片稀疏對位測試（M1）</td><td>PyCOLMAP 4.1.1</td><td class="mono">colmap/colmap</td></tr>
+        <tr><td>現況草模 R01／R02</td><td>Blender 5.3.0</td><td class="mono">projects.blender.org/blender</td></tr>
+        <tr><td>LAZ 解碼</td><td>laspy 2.7.0、lazrs 0.8.2</td><td class="mono">laspy/laspy · laz-rs/laz-rs</td></tr>
+        <tr><td>數值運算</td><td>NumPy、SciPy</td><td class="mono">numpy/numpy · scipy/scipy</td></tr>
+        <tr><td>GeoTIFF</td><td>tifffile、imagecodecs</td><td class="mono">cgohlke/tifffile · cgohlke/imagecodecs</td></tr>
+        <tr><td>影像</td><td>Pillow 11.3.0</td><td class="mono">python-pillow/Pillow</td></tr>
+        <tr><td>合約驗證</td><td>jsonschema 4.26.0</td><td class="mono">python-jsonschema/jsonschema</td></tr>
+        <tr><td>3D 繪製</td><td>three.js 0.187.0</td><td class="mono">mrdoob/three.js</td></tr>
+        <tr><td>網格壓縮</td><td>Draco decoder（three.js 內附）</td><td class="mono">google/draco</td></tr>
+        <tr><td>環境與測試</td><td>uv 0.13.7、pytest 8.4.2</td><td class="mono">astral-sh/uv · pytest-dev/pytest</td></tr>
+      </table></div>
+
+      <h2>程式位置</h2>
+      <div class="table-wrap"><table>
+        <tr><th>角色</th><th>路徑</th></tr>
+        <tr><td>通用地理對位與合約 schema</td><td class="mono">packages/All_Countries_Shared/src/aiyo_all_countries_shared/georeference/</td></tr>
+        <tr><td>Existing Site Model Service</td><td class="mono">services/AU/Australia_New_South_Wales_Existing_Site_Model_Service/</td></tr>
+        <tr><td>3D payload、合約讀取、電桿衝突檢查</td><td class="mono">services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/model3d.py</td></tr>
+        <tr><td>HTTP server 與路由</td><td class="mono">…/aiyo_au_nsw_cad_drawing/catalog.py</td></tr>
+        <tr><td>前端</td><td class="mono">apps/sheet_catalog/public/viewer3d.js · existing_site.js · parking.js · pipeline.html</td></tr>
+        <tr><td>本文件的 Markdown 版</td><td class="mono">services/AU/Australia_New_South_Wales_Existing_Site_Model_Service/docs/3d_interactive_build_pipeline.md</td></tr>
+      </table></div>
+
+      <h2>重跑指令</h2>
+      <pre>uv run --package aiyo-au-nsw-existing-site-model --extra pointcloud --extra ortho \
+  aiyo-site-model build local_workspace/AU_NSW_2750_64_Union_Rd_Penrith
+
+uv run --all-packages aiyo-draw serve --port 8765 --study local_workspace/AU_NSW_2750_64_Union_Rd_Penrith</pre>
+
+      <h2>尚未解決</h2>
+      <div class="hold"><ul id="holds"><li>載入中…</li></ul></div>
+    </main>
+
+    <script type="module">
+      const fmt = (v, d = 2) => Number(v).toFixed(d);
+      const el = (tag, text, cls) => {
+        const n = document.createElement(tag);
+        if (text !== undefined) n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+      };
+      function table(head, rows, numericCols = []) {
+        const t = el("table");
+        const tr = el("tr");
+        head.forEach((h) => tr.appendChild(el("th", h)));
+        t.appendChild(tr);
+        rows.forEach((r) => {
+          const row = el("tr");
+          r.forEach((c, i) => row.appendChild(el("td", String(c), numericCols.includes(i) ? "n" : "")));
+          t.appendChild(row);
+        });
+        return t;
+      }
+      try {
+        const [sm, m3] = await Promise.all([
+          fetch("/api/site-model").then((r) => (r.ok ? r.json() : null)),
+          fetch("/api/model3d").then((r) => r.json()),
+        ]);
+        const stats = document.getElementById("stats");
+        stats.replaceChildren();
+        if (!sm) {
+          stats.appendChild(el("div", "尚未建立 existing_site_model.json，請先執行 aiyo-site-model build。", "card"));
+        } else {
+          const f = sm.frame;
+          const lm = sm.landmarks;
+          const chk = sm.independent_check;
+          const items = [
+            [`${fmt(f.site_bearing_true_deg)}°`, "真北偏角（3D／2D／日照共用）"],
+            [`${fmt(f.rotation_grid_deg)}°`, "網格旋轉"],
+            [`${fmt(f.grid_convergence_deg)}°`, "子午線收斂角"],
+            [`${fmt(f.rms_m)} m`, `控制點 RMS（最大 ${fmt(f.max_residual_m)} m）`],
+            [chk ? `${fmt(Math.hypot(...chk.shift_to_primary_m))} m` : "—", "第二趟航拍平移"],
+            [`${lm.poles.length} / ${(lm.wires || []).length}`, "電桿 / 推估電線跨距"],
+            [`${lm.trees.filter((t) => !t.on_subject_lot).length}`, `保留樹木（地界內 ${lm.trees.filter((t) => t.on_subject_lot).length} 棵移除）`],
+            [`${fmt(f.site_centre_wgs84[0], 5)}, ${fmt(f.site_centre_wgs84[1], 5)}`, "地界中心 WGS84"],
+          ];
+          for (const [v, k] of items) {
+            const c = el("div", undefined, "card stat");
+            c.append(el("div", v, "v"), el("div", k, "k"));
+            stats.appendChild(c);
+          }
+          document.getElementById("cp-table").appendChild(
+            table(
+              ["控制點", "位置", "地界座標 (x, y)", "UTM (E, N)", "殘差"],
+              sm.control_points.map((c) => [c.id, c.label, c.local.join(", "), c.utm.map((v) => fmt(v, 2)).join(", "), `${fmt(c.residual_m, 3)} m`]),
+              [4],
+            ),
+          );
+          document.getElementById("pole-table").appendChild(
+            table(
+              ["電桿", "地界座標 (x, y)", "桿頂離地", "可信度", "來源"],
+              lm.poles.map((p) => [p.id, p.local.join(", "), `${p.top_m} m`, p.confidence, p.source]),
+              [2],
+            ),
+          );
+          document.getElementById("site-line").textContent =
+            `${m3.address}, ${m3.locality} · ${m3.lot} · 合約建立 ${sm.generated_at}`;
+        }
+        const holds = document.getElementById("holds");
+        holds.replaceChildren();
+        const all = [...new Set([...(m3.holds || []), ...((sm && sm.holds) || [])])];
+        all.forEach((h) => holds.appendChild(el("li", h)));
+      } catch (err) {
+        document.getElementById("stats").replaceChildren(el("div", `載入失敗：${err.message}`, "card"));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+name: Drawing visual diff
+
+on:
+  pull_request:
+    paths:
+      - "packages/All_Countries_Shared/src/aiyo_all_countries_shared/drawing/**"
+      - "services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/**"
+      - "apps/sheet_catalog/**"
+      - "scripts/ci/drawing_visual_diff.py"
+      - ".github/workflows/drawing-visual-diff.yml"
+  workflow_dispatch:
+    inputs:
+      sheets:
+        description: "Comma-separated sheet IDs or ALL"
+        required: false
+        default: "A-040,A-151,A-301,A-404"
+
+jobs:
+  drawing-visual-diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install workspace dependencies
+        run: uv sync --locked --all-packages
+
+      - name: Run drawing and import-boundary tests
+        run: >
+          uv run --all-packages python -m pytest
+          packages/All_Countries_Shared/tests
+          services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/tests
+
+      - name: Generate visual diff report
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+          INPUT_SHEETS: ${{ github.event.inputs.sheets || '' }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            uv run --all-packages python scripts/ci/drawing_visual_diff.py \
+              --base-ref "$BASE_REF" \
+              --out _build/visual_diff
+          elif [ -n "$INPUT_SHEETS" ]; then
+            uv run --all-packages python scripts/ci/drawing_visual_diff.py \
+              --sheets "$INPUT_SHEETS" \
+              --out _build/visual_diff
+          else
+            uv run --all-packages python scripts/ci/drawing_visual_diff.py \
+              --sheets A-040,A-151,A-301,A-404 \
+              --out _build/visual_diff
+          fi
+
+      - name: Append summary to job summary
+        if: always()
+        run: |
+          if [ -f _build/visual_diff/pr_summary.md ]; then
+            cat _build/visual_diff/pr_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload visual diff artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drawing-visual-diff
+          path: _build/visual_diff
+          retention-days: 14

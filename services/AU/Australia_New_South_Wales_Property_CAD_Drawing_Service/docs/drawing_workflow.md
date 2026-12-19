@@ -1,8 +1,8 @@
 ---
 doc_type: engineering_workflow
 service: aiyo-au-nsw-cad-drawing-service
-version: "1.0"
-updated_at: "2026-12-17"
+version: "1.1"
+updated_at: "2026-12-19"
 ---
 
 # AU NSW Property CAD & 3D Drawing Workflow
@@ -16,13 +16,15 @@ flowchart TD
     A["1. User Intake (intake/domain.py)<br/>Address, Parcel selection, Purpose"] --> B["2. Planning Controls & Feasibility (G0-G2)<br/>Zoning, Lot Area, HOB, FSR, Setbacks, Parking"]
     B --> C["design_parameters.json<br/>Per-floor footprint, height, elevation, mix"]
     C --> D["3. Massing Preview (G2 / 02A)<br/>preview/contract.py + sculta_cli.py"]
+    C --> K["Pre-G4 concept review only: no issue or detailed model"]
+    K --> L["SVG / PDF review + QA holds"]
     D --> E["Preview Artifacts<br/>3x PNG (top/front/iso) + 1x GLB"]
     E --> F{"4. Financial & Owner Gate (G3-G4)<br/>DCF Cashflow + Option Comparison"}
     F -- "Adjust parameters" --> C
     F -- "Owner Go" --> G["5. Detailed 3D Modelling (G5 / 03-04)<br/>Blender + Python (core, walls, openings, units)"]
     G --> H["6. Independent Verification (04)<br/>Reconcile GFA, FSR, unit count, clearances"]
     H -- "Discrepancy found" --> G
-    H -- "Verified" --> I["7. Sheet Extraction & Review (05-06)<br/>SVG -> PDF sheets (pdf.py) / DXF / GLB"]
+    H -- "Verified" --> I["7. Sheet Extraction & Review (05-06)<br/>SVG -> Chrome vector proof -> Open PDF Studio / DXF / GLB"]
     I --> J["Browser Review (Chrome)<br/>Verify scale, north, revision, dimensions"]
 ```
 
@@ -54,7 +56,7 @@ flowchart TD
 - **Independent Check**: Reopen the generated model and independently reconcile unit count, GFA, and FSR against the parameter table.
 
 ### Stage 6 — Drawing Extraction & Browser Review (`G5 / 05–06`)
-- **Formats**: `SVG` (canonical vector source) → `PDF` (printable sheets via `pdf.py`), `DXF` (CAD exchange), `GLB` (local 3D viewer).
+- **Formats**: `SVG` (canonical vector source) → `PDF` (actual-size print through Open PDF Studio), `DXF` (CAD exchange), `GLB` (local 3D viewer).
 - **Per-Study Output Layout**:
   - `Parameters/` — Frozen `design_parameters.json` and revision notes
   - `Sculta/` — Massing preview requests, PNGs, and GLB
@@ -67,4 +69,17 @@ flowchart TD
 
 - Shared intake model: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py)
 - Shared 3D massing contract & Sculta CLI adapter: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/massing_3d/`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/massing_3d/)
-- Shared PDF generator: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py)
+- G1 text reports only: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/pdf.py)
+
+
+## Desktop publication and revision control
+
+The default PDF application is Open PDF Studio Desktop. The auxiliary Sculta CLI stays at G2. Before G4, the concept branch works directly from an identified parameter revision, marks all sheets for internal review and cannot write issued drawings. Owner Go still gates detailed Blender work. Confirm survey, planning, coordinated model and named review independently before issue.
+
+1. Read the case profile and hash its evidence. The G+9 template rejects incompatible geometry. Preserve its source axes rather than silently applying the default east/north convention.
+2. Apply the AU drawing profile to the sheet register. AS 1100.301 sections 2–6 inform lines, levels, symbols, materials and grids. Appendix B supplies reference conventions. Appendix C provides examples only. Confirm actual line weights against AS 1100.101. The current subset and diagrammatic hatches require architectural review.
+3. Write canonical A1 SVG and an envelope-only DXF in local millimetres. Chrome prints a vector proof, Studio prints actual size and the binder adds internal links, bookmarks and A1 boxes. No scaling to fit. Preserve review redlines separately from design content.
+4. Check register, page identity, north indications, nominal 100 mm bars and link destinations. Inspect the bound file in Studio. A preflight warning stays in the report. Confirm dimensions in a second viewer before issue.
+5. Archive under CADs/Drawings/03_Review/Rnn and CADs/QA. Re-run with a new revision after changes. A changed evidence hash invalidates earlier reviews. No automatic issue path is enabled.
+
+Ports and the register schema live in All_Countries_Shared/drawing. Australia_Shared provides the AU standards subset. NSW owns the local processes. The service owns the G+9 composition. Keep address, lot, private evidence and deliverables inside local_workspace.

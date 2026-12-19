@@ -14,6 +14,8 @@ def allowed(owner: str) -> set[str]:
         return {SHARED, owner}
     region = owner.removeprefix('aiyo_').rsplit('_feasibility_report', 1)[0]
     region = region.rsplit('_development_application', 1)[0]
+    if owner == 'aiyo_au_nsw_cad_drawing':
+        return {SHARED, owner, 'aiyo_au_shared', 'aiyo_au_nsw_shared'}
     return {SHARED, f'aiyo_{region}_shared', owner}
 
 
