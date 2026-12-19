@@ -10,9 +10,11 @@ It sells **screening, not certainty**: from one address a client learns whether 
 
 The product vision, market segments and business models are in [docs/01_requirements/vision.md](docs/01_requirements/vision.md). What the product is, who it serves and what it may never claim is in [PRD-001](docs/01_requirements/product_requirements.md), sections 2 and 4.3.
 
-| Ground level: driveway, hold zone and car lift | Basement B1: lift to assigned bay |
+| Ground level: straight-in driveway to the car lift | Basement B1: lift to assigned bay |
 |---|---|
-| ![EV approaching the car lift over the georeferenced orthophoto](docs/images/aiyo-ev-lift-ground.jpg) | ![EV driving from the lift to its basement bay](docs/images/aiyo-ev-lift-b1.jpg) |
+| ![Section through the 3D viewer: an EV drives straight in from the street to the car lift, with the basement visible below](docs/images/aiyo-ev-lift-ground.jpg) | ![3D viewer top view of the B1 deck: the EV leaves the lift and follows its route to an assigned bay](docs/images/aiyo-ev-lift-b1.jpg) |
+
+Stills from the 3D viewer's presentation films (`/3d/film`), rendered by `tools/repository/showcase/render_ev_films.mjs`.
 
 ## What it does
 
