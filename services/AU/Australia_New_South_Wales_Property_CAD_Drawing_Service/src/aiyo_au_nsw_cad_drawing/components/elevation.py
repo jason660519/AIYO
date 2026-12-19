@@ -82,12 +82,14 @@ def draw_short_elevation(
     gh = m.levels[0]["height_m"] * k
     p.box(ox, base_y - gh, w, gh, DARK_BRICK, K, 0.55)
     if front:
-        p.box(ox + 0.04 * w, base_y - gh + 0.3 * k, 0.41 * w, gh - 0.3 * k, GLASS, K, 0.45)
+        deck = union_parking(m)
+        lift = deck["car_lift"]
+        g0 = 0.55 if deck["ground_driveway"]["side"] == "EAST" else 0.04
+        p.box(ox + g0 * w, base_y - gh + 0.3 * k, 0.41 * w, gh - 0.3 * k, GLASS, K, 0.45)
         for mi in range(1, 4):
-            mx = ox + (0.04 + mi * 0.1025) * w
+            mx = ox + (g0 + mi * 0.1025) * w
             p.line(mx, base_y - gh + 0.3 * k, mx, base_y, K, 0.35)
-        p.txt(ox + 0.25 * w, base_y - 0.9 * k, "LOBBY", 2.8, K, "middle", True)
-        lift = union_parking(m)["car_lift"]
+        p.txt(ox + (g0 + 0.21) * w, base_y - 0.9 * k, "LOBBY", 2.8, K, "middle", True)
         lx = ox + (lift["x"] - m.x)*k
         lw = lift["w"]*k
         p.box(lx, base_y-gh+.35*k, lw, gh-.35*k, "#343b3e", K, .5)

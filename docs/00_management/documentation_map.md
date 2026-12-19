@@ -68,9 +68,9 @@ Does it describe a single service's design?
 |---|---|---|
 | `00_management/` | `documentation_map.md` | This map. Contract, WBS and meeting minutes — not yet written |
 | `01_requirements/` | `product_requirements.md` | PRD-001 (Draft). Common flows — not yet written |
-| `02_design/` | empty | UI/UX and design — no Web or Mobile surface exists yet |
+| `02_design/` | `3d_interactive_site_handbook.md` | Generic 3D site model and interactive viewer pipeline |
 | `03_architecture/` | `system_architecture.md`, `api_specification/third_party_geodata_api/elevation_and_site_context_api.md`, `api_specification/third_party_drawing_tools/open_pdf_studio.json` | `ARCH-001` (Draft) and two API specs written; database design (`database/schemas/core_v1.sql`) initialized; deployment notes not yet written |
-| `04_quality/` | `quality_assurance.md`, `test_plan.md`, `service_test_report/` | Complete |
+| `04_quality/` | `quality_assurance.md`, `test_plan.md`, `service_test_report/`, `3d_pitfalls_register.md` | Complete |
 | `05_release/` | empty | No release has been cut yet |
 | `99_archive/` | empty | Nothing retired yet |
 
@@ -106,7 +106,7 @@ Ranked by what unblocks the most downstream work.
 | 5 | Meeting Minutes | `docs/00_management/meeting_minutes.md` | Decisions are recorded in chat and in developer logs that are never committed. Nothing durable records why a decision was made. |
 | 6 | Deployment and Operations | `docs/03_architecture/deployment_and_operations.md` | The workspace, the `uv` toolchain and the CI jobs exist; how the workspace is built and released is undocumented. |
 | 7 | Release checklist | `docs/05_release/release_checklist.md` | No release has been cut. This is the first document to write when one is. |
-| 8 | Design and UX | `docs/02_design/` | Deferred until a Web or Mobile surface exists. The folder stays empty on purpose. |
+| 8 | Design and UX | `docs/02_design/` | 3D interactive site handbook; other UI/UX docs deferred. |
 
 ## 3. Migration Order
 

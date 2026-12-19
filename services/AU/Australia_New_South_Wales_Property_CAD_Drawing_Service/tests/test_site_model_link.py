@@ -18,7 +18,7 @@ def _site_model(poles, lot):
     }
 
 
-def test_pole_in_front_of_driveway_is_a_hold():
+def test_pole_in_front_of_driveway_fails():
     model = get_fixture_context("sample_g9").model
     deck = union_parking(model)
     drive = deck["ground_driveway"]
@@ -30,7 +30,21 @@ def test_pole_in_front_of_driveway_is_a_hold():
     ]
     payload, holds = _site_model_payload(_site_model(poles, model.vertices), model.vertices, deck)
     assert payload["orthophoto"]["url"] == "/api/assets/ortho.jpg"
-    assert len(holds) == 1 and holds[0].startswith("POLE01") and "0.26 m" in holds[0]
+    assert len(holds) == 1 and holds[0].startswith("FAIL: POLE01") and "0.26 m" in holds[0]
+    assert [(c["id"], c["severity"]) for c in payload["conflicts"]] == [("POLE01", "FAIL")]
+
+
+def test_east_driveway_clears_the_measured_poles_and_flags_street_trees():
+    """64 Union poles from the point cloud: POLE01 blocked the old west entry; the east entry is clear."""
+    model = get_fixture_context("sample_g9").model
+    deck = union_parking(model)
+    poles = [{"id": "POLE01", "local": [13.96, -3.17]}, {"id": "POLE02", "local": [-19.14, -2.9]}]
+    sm = _site_model(poles, model.vertices)
+    payload, holds = _site_model_payload(sm, model.vertices, deck)
+    assert payload["conflicts"] == [] and not any(h.startswith("FAIL") for h in holds)
+    sm["landmarks"]["trees"] = [{"id": "T09", "kind": "street_tree", "local": [6.2, -2.5], "crown_r_m": 3.0}]
+    payload, _ = _site_model_payload(sm, model.vertices, deck)
+    assert [c["kind"] for c in payload["conflicts"]] == ["street tree"]
 
 
 def test_lot_polygon_drift_is_reported():

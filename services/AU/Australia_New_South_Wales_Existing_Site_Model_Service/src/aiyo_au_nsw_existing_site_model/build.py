@@ -9,9 +9,13 @@ from pathlib import Path
 
 from aiyo_all_countries_shared.georeference import read_webodm_georef, validate_existing_site_model
 
-from . import CONTROL_FILE, LANDMARK_CACHE, MODEL_FILE, ORTHO_TILE, OUTPUT_DIR
+from . import CONTROL_FILE, LANDMARK_CACHE, LOT_CACHE, MODEL_FILE, ORTHO_TILE, OUTPUT_DIR
 from .frame import SiteFrame, fit_site_frame
+from .lots import cadastre_check, resolve_lots, write_neighbour_files
 from .roofs import analyse_roof
+
+
+SHAPE_GAP_HOLD_M = 1.0
 
 
 def _r(v: float, nd: int = 3) -> float:
@@ -81,19 +85,64 @@ def _in_box(px: float, py: float, box: list[float], margin: float = 0.0) -> bool
     return box[0] - margin <= px <= box[2] + margin and box[1] - margin <= py <= box[3] + margin
 
 
-def _raster_sampler(raster: dict, frame: SiteFrame):
+def _raster_sampler(raster: dict, frame: SiteFrame, roof_only: bool = False):
     e0, n0 = raster["origin_utm"]
     cell, r0, c0, rows = raster["cell_m"], raster["r0"], raster["c0"], raster["hag"]
+    mask = raster.get("roof_mask") if roof_only else None
 
     def sample(px: float, py: float) -> float | None:
         e, n = frame.to_utm(px, py)
         r = int((n0 - n) / cell) - r0
         c = int((e - e0) / cell) - c0
         if 0 <= r < len(rows) and 0 <= c < len(rows[0]):
+            if mask is not None and not mask[r][c]:
+                return None
             return rows[r][c]
         return None
 
     return sample
+
+
+def _centroid(pts: list) -> tuple[float, float]:
+    """Area centroid; a vertex average is dragged toward densely sampled kerb arcs on corner lots."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        k = x0 * y1 - x1 * y0
+        a += k
+        cx += (x0 + x1) * k
+        cy += (y0 + y1) * k
+    return cx / (3 * a), cy / (3 * a)
+
+
+def _point_in_poly(px: float, py: float, pts: list) -> bool:
+    inside = False
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+def _clip_to_lot(hit: dict, frame: SiteFrame, poly: list, min_h: float = 2.5, step: float = 0.5) -> dict | None:
+    """Point-cloud roof components merge across fences; keep only the cells inside this cadastral lot."""
+    if not hit.get("raster"):
+        return None
+    sample = _raster_sampler(hit["raster"], frame, roof_only=True)
+    x0, y0, x1, y1 = hit["box"]
+    pts = []
+    for i in range(int((x1 - x0) / step) + 1):
+        for j in range(int((y1 - y0) / step) + 1):
+            px, py = x0 + i * step, y0 + j * step
+            if _point_in_poly(px, py, poly) and (h := sample(px, py)) is not None and h >= min_h:
+                pts.append((px, py, h))
+    if len(pts) * step * step < 20.0:
+        return None
+    hs = sorted(p[2] for p in pts)
+    return {
+        "box": [_r(min(p[0] for p in pts), 2), _r(min(p[1] for p in pts), 2), _r(max(p[0] for p in pts), 2), _r(max(p[1] for p in pts), 2)],
+        "area_m2": _r(len(pts) * step * step, 1),
+        "eave_m": _r(hs[int(len(hs) * 0.2)], 2),
+        "ridge_m": _r(hs[min(len(hs) - 1, int(len(hs) * 0.98))], 2),
+    }
 
 
 def rationalise(raw: dict, control: dict, frame: SiteFrame) -> dict:
@@ -118,14 +167,26 @@ def rationalise(raw: dict, control: dict, frame: SiteFrame) -> dict:
         )
     named = []
     for nb in control.get("neighbours", []):
-        hit = next((b for b in buildings if _in_box(*nb["probe_local"], b["box"])), None)
+        if not nb.get("probe_local"):
+            continue
+        poly = nb.get("lot_polygon_local")
+        candidates = [b for b in buildings if (poly or not b.get("named")) and _in_box(*nb["probe_local"], b["box"])]
+        hit, clipped = None, None
+        for b in candidates:
+            clipped = _clip_to_lot(b, frame, poly) if poly else None
+            if clipped or not poly:
+                hit = b
+                break
         if hit is None:
             continue
         hit["named"] = True
-        x0, y0, x1, y1 = hit["box"]
+        stats = clipped or {"box": hit["box"], "area_m2": hit["area_m2"], "eave_m": hit["eave_m"], "ridge_m": hit["ridge_m"]}
+        # Without a massing config nothing separates roof from overhanging canopy, so a tall spike is reported, not trusted.
+        tree_spike = not nb.get("massing") and stats["ridge_m"] - stats["eave_m"] > 4.5
+        x0, y0, x1, y1 = stats["box"]
         massing = None
         if nb.get("massing") and hit["raster"]:
-            massing = analyse_roof(_raster_sampler(hit["raster"], frame), hit["box"], nb["massing"])
+            massing = analyse_roof(_raster_sampler(hit["raster"], frame), stats["box"], nb["massing"])
             if hit["roof_rgb"]:
                 massing["roof_colour"] = "#%02x%02x%02x" % tuple(hit["roof_rgb"])
         named.append(
@@ -133,6 +194,7 @@ def rationalise(raw: dict, control: dict, frame: SiteFrame) -> dict:
                 "massing": massing,
                 "id": nb["id"],
                 "address": nb["address"],
+                "lot_id": nb.get("lot_id"),
                 "side": nb["side"],
                 "built_form": nb.get("built_form", ""),
                 "status": nb.get("status", "retain"),
@@ -140,11 +202,12 @@ def rationalise(raw: dict, control: dict, frame: SiteFrame) -> dict:
                 "utm": [_r(v) for v in frame.to_utm((x0 + x1) / 2, (y0 + y1) / 2)],
                 "footprint_local": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]],
                 "roof_extent_m": [_r(x1 - x0, 2), _r(y1 - y0, 2)],
-                "area_m2": hit["area_m2"],
-                "eave_m": hit["eave_m"],
-                "ridge_m": hit["ridge_m"],
+                "area_m2": stats["area_m2"],
+                "eave_m": stats["eave_m"],
+                "ridge_m": stats["ridge_m"],
                 "source": "pointcloud:" + raw["primary_label"],
-                "confidence": "detected",
+                "confidence": "estimated" if tree_spike else "detected",
+                "clipped_to_lot": clipped is not None,
                 "note": "Roof outline incl. eaves, porches and balconies; walls sit inside this box.",
             }
         )
@@ -231,7 +294,7 @@ def rationalise(raw: dict, control: dict, frame: SiteFrame) -> dict:
     return {"poles": poles, "trees": trees, "buildings": named + context, "wires": wires}
 
 
-def build_model(study: Path, *, pointcloud: bool = True, ortho: bool = True) -> dict:
+def build_model(study: Path, *, pointcloud: bool = True, ortho: bool = True, cadastre: bool = True, fetch=None) -> dict:
     study = study.resolve()
     out_dir = study / OUTPUT_DIR
     control = json.loads((out_dir / CONTROL_FILE).read_text(encoding="utf-8"))
@@ -246,7 +309,25 @@ def build_model(study: Path, *, pointcloud: bool = True, ortho: bool = True) -> 
         raw = json.loads(cache.read_text(encoding="utf-8"))
     else:
         raw = None
+    epsg = int(control["crs"]["epsg"])
+    lots, lot_holds = resolve_lots(control, frame, epsg, online=cadastre, fetch=fetch, cache=out_dir / LOT_CACHE)
+    for nb in control.get("neighbours", []):
+        if not nb.get("probe_local") and nb["id"] in lots:
+            poly = lots[nb["id"]]["polygon_local"]
+            nb["probe_local"] = list(_centroid(poly))
+        if nb["id"] in lots and nb.get("side") != "SUBJECT":
+            nb["lot_polygon_local"] = lots[nb["id"]]["polygon_local"]
     landmarks = rationalise(raw, control, frame) if raw else {"poles": [], "trees": [], "buildings": [], "wires": []}
+    for b in landmarks["buildings"]:
+        if b["id"] in lots:
+            b["lot_id"] = lots[b["id"]]["lot_id"]
+    neighbour_files = write_neighbour_files(out_dir, control, landmarks["buildings"], lots)
+    cad = cadastre_check(lots, frame)
+    if cad and cad["shape_gap_after_fit_m"] > SHAPE_GAP_HOLD_M:
+        lot_holds.append(
+            f"Lot shape differs from the NSW cadastre by {cad['shape_gap_after_fit_m']} m after fitting; "
+            "re-check the design_parameters lot polygon before boundary-sensitive design."
+        )
 
     webodm = None
     wcfg = control.get("webodm")
@@ -270,7 +351,7 @@ def build_model(study: Path, *, pointcloud: bool = True, ortho: bool = True) -> 
         tile = json.loads((out_dir / MODEL_FILE).read_text(encoding="utf-8")).get("orthophoto_tile")
 
     lat, lon = frame.centre_wgs84
-    holds = list(control.get("holds", []))
+    holds = list(control.get("holds", [])) + lot_holds
     shift = raw.get("check_shift") if raw else None
     payload = {
         "schema": "aiyo.existing_site_model",
@@ -313,6 +394,8 @@ def build_model(study: Path, *, pointcloud: bool = True, ortho: bool = True) -> 
             "note": "Second, independent WebODM flight registered onto the primary by height-above-ground correlation.",
         },
         "landmarks": landmarks,
+        "cadastre": cad,
+        "neighbour_files": neighbour_files,
         "sources": control.get("sources", []),
         "holds": holds,
     }

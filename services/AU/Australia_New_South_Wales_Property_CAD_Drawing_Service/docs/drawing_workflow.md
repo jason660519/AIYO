@@ -38,7 +38,7 @@ flowchart TD
 ### Stage 2 — Planning Controls & Parameterisation (`G1–G2`)
 - **Owner**: Feasibility & Planning Controls Engine (`services/AU/.../Feasibility_Report_Service` + `packages/Australia_New_South_Wales_Shared`).
 - **Outputs**: A single source-of-truth parameter file (`design_parameters.json`) containing site dimensions, setbacks, storey heights, basement levels, parking targets, and dwelling mix.
-- **Coordinate Convention**: Local metres (`x-east, y-north, z-up`), `G` starts at elevation `0.0 m`, upper storeys accumulate positively, basements subtract negatively.
+- **Coordinate Convention**: Lot-local metres, `z-up`. `x` runs along the street frontage from the `x0` boundary and `y` runs from the frontage toward the rear. The compass side of each axis is a per-case fact: read it from `compass.x0_side` / `compass.xmax_side` in the model payload, or from `site.origin` in `design_parameters.json`. Never assume `x` points east. For 64 Union Rd Penrith, `x0` is the EAST boundary (60 Union) and `x` grows WEST toward 66 Union, while `y` grows SOUTH. The true bearing comes from `existing_site_model.json` (`frame.site_bearing_true_deg`). `G` starts at elevation `0.0 m`, upper storeys accumulate positively, basements subtract negatively.
 
 ### Stage 3 — 3D Massing Preview via Sculta (`G2 / 02A`)
 - **Owner**: `packages/All_Countries_Shared` (`massing_3d/contract.py`, `massing_3d/sculta_cli.py`, `massing_3d/verify.py`).
@@ -76,7 +76,7 @@ flowchart TD
 
 The default PDF application is Open PDF Studio Desktop. The auxiliary Sculta CLI stays at G2. Before G4, the concept branch works directly from an identified parameter revision, marks all sheets for internal review and cannot write issued drawings. Owner Go still gates detailed Blender work. Confirm survey, planning, coordinated model and named review independently before issue.
 
-1. Read the case profile and hash its evidence. The G+9 template rejects incompatible geometry. Preserve its source axes rather than silently applying the default east/north convention.
+1. Read the case profile and hash its evidence. The G+9 template rejects incompatible geometry. Preserve its source axes; there is no default east/north convention.
 2. Apply the AU drawing profile to the sheet register. AS 1100.301 sections 2–6 inform lines, levels, symbols, materials and grids. Appendix B supplies reference conventions. Appendix C provides examples only. Confirm actual line weights against AS 1100.101. The current subset and diagrammatic hatches require architectural review.
 3. Write canonical A1 SVG and an envelope-only DXF in local millimetres. Chrome prints a vector proof, Studio prints actual size and the binder adds internal links, bookmarks and A1 boxes. No scaling to fit. Preserve review redlines separately from design content.
 4. Check register, page identity, north indications, nominal 100 mm bars and link destinations. Inspect the bound file in Studio. A preflight warning stays in the report. Confirm dimensions in a second viewer before issue.

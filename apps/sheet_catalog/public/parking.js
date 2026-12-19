@@ -93,11 +93,14 @@ export function createParking(group, deck, option, { box, mat, point, focus, cli
   const groundLabels = new THREE.Group();
   labels.add(groundLabels);
   if (active) {
+    const east = drive.side === "EAST";
+    const W = 17.2;
+    const mx = (x) => (east ? W - x : x);
     for (const [text, x, y, w] of [
-      ["66 UNION", 19.6, 3.1, 3.4],
-      ["64 UNION", 6.4, 1.6, 3.5],
-      ["LOBBY", 6.4, 8, 3.2],
-      [drive.west_gaps_m.paving.toFixed(2) + " m", 16.12, 2.1, 1.92],
+      [east ? "60 UNION" : "66 UNION", mx(19.6), 3.1, 3.4],
+      ["64 UNION", mx(6.4), 1.6, 3.5],
+      ["LOBBY", mx(6.4), 8, 3.2],
+      [drive.side_gaps_m.paving.toFixed(2) + " m", mx(16.12), 2.1, 1.92],
     ]) {
       const label = mark(text, x, y, 0.21, w, 0.9, "#173643", groundLabels);
       label.rotation.z = Math.PI;
@@ -110,7 +113,7 @@ export function createParking(group, deck, option, { box, mat, point, focus, cli
   }
   const roadY = drive.y;
   block(context, 24, 0.08, 7, "#364958", deck.excavation.x + deck.excavation.w / 2, roadY, -0.035);
-  mark(active ? "UNION ROAD" : "FRONT STREET", lift.cx - 7, roadY, 0.03, 6, 1.5, "#ffffff", context);
+  mark(active ? "UNION ROAD" : "FRONT STREET", lift.cx + (drive.side === "EAST" ? 7 : -7), roadY, 0.03, 6, 1.5, "#ffffff", context);
   for (const a of option.aisles || deck.aisles) {
     block(
       group,

@@ -2,6 +2,11 @@
 
 from itertools import combinations, pairwise
 
+# 2026-12-20 decision: POLE01 stands in front of the west (66 Union) entry, so the
+# driveway and car lift move to the east side (60 Union, left when facing the lot from Union Rd).
+DRIVEWAY_SIDE = "EAST"
+LOT_FRONTAGE_M = 17.2
+
 
 def rect(x, y, w, d):
     return {"x": round(x, 4), "y": round(y, 4), "w": w, "d": d}
@@ -88,7 +93,24 @@ def validate_deck(deck):
                     raise ValueError(f"Blocked route to {bay['id']} at {a} - {b}")
 
 
-def union_parking(model=None):
+def mirror_x(obj, width):
+    """Reflect deck geometry across the lot centreline; the layout was first drawn for the west side."""
+    if isinstance(obj, list):
+        if len(obj) == 2 and all(isinstance(v, (int, float)) for v in obj):
+            return [round(width - obj[0], 4), obj[1]]
+        return [mirror_x(v, width) for v in obj]
+    if not isinstance(obj, dict):
+        return obj
+    out = {k: mirror_x(v, width) for k, v in obj.items()}
+    if "x" in obj and "w" in obj:
+        out["x"] = round(width - obj["x"] - obj["w"], 4)
+    for key in ("cx", "center_x"):
+        if key in obj:
+            out[key] = round(width - obj[key], 4)
+    return out
+
+
+def union_parking(model=None, side=DRIVEWAY_SIDE):
     lift = centred(13.7, 8.9, 3.45, 6.26)
     lane_width = 2.7
     lane_x = lift["cx"] - lane_width / 2
@@ -186,6 +208,9 @@ def union_parking(model=None):
             "aisles": aisles
             + [dict(id="spine", center_x=spine, **centred(spine, 20.1, 2.08, 5.5))],
         }
+    if side == "EAST":
+        deck = mirror_x(deck, LOT_FRONTAGE_M)
+        deck["ground_driveway"]["side"] = "EAST"
     if model is not None and model.source.get("study_id") == "APT_9S":
         check_boundary(deck, model.vertices)
     validate_deck(deck)
@@ -197,14 +222,22 @@ def check_boundary(deck, vertices):
     front, west = vertices[:2]
     drive = deck["ground_driveway"]
     car = deck["vehicle"]
-    limits = {
-        "paving": max(r["x"] + r["w"] for r in (drive, drive["apron"])),
-        "car": max(x for x, y in drive["entry_path"]) + car["w"] / 2,
-        "jamb": max(j["x"] + j["w"] for j in deck["jambs"]),
-    }
-    drive["west_gaps_m"] = {name: round(west[0] - x, 3) for name, x in limits.items()}
-    if min(drive["west_gaps_m"].values()) < 0.3:
-        raise ValueError("West boundary buffer breached")
+    if drive["side"] == "EAST":
+        edges = {
+            "paving": min(r["x"] for r in (drive, drive["apron"])),
+            "car": min(x for x, y in drive["entry_path"]) - car["w"] / 2,
+            "jamb": min(j["x"] for j in deck["jambs"]),
+        }
+        drive["side_gaps_m"] = {name: round(x - front[0], 3) for name, x in edges.items()}
+    else:
+        edges = {
+            "paving": max(r["x"] + r["w"] for r in (drive, drive["apron"])),
+            "car": max(x for x, y in drive["entry_path"]) + car["w"] / 2,
+            "jamb": max(j["x"] + j["w"] for j in deck["jambs"]),
+        }
+        drive["side_gaps_m"] = {name: round(west[0] - x, 3) for name, x in edges.items()}
+    if min(drive["side_gaps_m"].values()) < 0.3:
+        raise ValueError(f"{drive['side'].title()} boundary buffer breached")
     entry = drive["entry_path"]
     footprints = [(deck["excavation"], False), (drive["apron"], False), (drive, True)]
     footprints.extend(

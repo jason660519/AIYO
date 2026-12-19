@@ -81,3 +81,54 @@ def test_webodm_offset(tmp_path):
     f.write_text("WGS84 UTM 56S\n286034 6262772\n")
     g = read_webodm_georef(f)
     assert (g.utm_zone, g.south, g.offset_e, g.offset_n) == (56, True, 286034.0, 6262772.0)
+
+
+@pytest.mark.parametrize(
+    ("text", "want"),
+    [
+        ("Lot 11 DP880723", "11//DP880723"),
+        ("11/-/DP880723", "11//DP880723"),
+        ("CP/-/SP21164", "//SP21164"),
+        ("Lot P DP152527", "P//DP152527"),
+        ("P//DP152527", "P//DP152527"),
+        ("1/2/DP758000", "1/2/DP758000"),
+    ],
+)
+def test_normalise_lot_id(text, want):
+    from aiyo_all_countries_shared.georeference.cadastre import normalise_lot_id
+
+    assert normalise_lot_id(text) == want
+
+
+def test_lot_at_parses_arcgis_and_passes_out_crs():
+    from aiyo_all_countries_shared.georeference.cadastre import lot_at
+
+    seen = []
+
+    def fetch(url):
+        seen.append(url)
+        return {"features": [{"attributes": {"lotidstring": "P//DP152527"}, "geometry": {"rings": [[[1, 2], [3, 4], [5, 6], [1, 2]]]}}]}
+
+    lot = lot_at(-33.75, 150.69, out_epsg=32756, fetch=fetch)
+    assert lot.lot_id == "P//DP152527" and lot.plan == "DP152527"
+    assert lot.polygon[1] == (3.0, 4.0) and lot.epsg == 32756
+    assert "outSR=32756" in seen[0] and "geometry=150.69%2C-33.75" in seen[0]
+    assert lot_at(0, 0, fetch=lambda url: {"features": []}) is None
+
+
+def test_development_option_rejects_lot_in_context_and_amalgamate():
+    from aiyo_all_countries_shared.georeference import validate_development_option
+
+    opt = {
+        "schema": "aiyo.development_option",
+        "version": "1.0.0",
+        "option_id": "JV_A",
+        "title": "Joint venture with 60",
+        "kind": "joint_venture",
+        "parameters": None,
+        "context": ["U66"],
+        "amalgamate": ["U60"],
+    }
+    validate_development_option(opt)
+    with pytest.raises(ValueError, match="U60"):
+        validate_development_option({**opt, "context": ["U66", "U60"]})

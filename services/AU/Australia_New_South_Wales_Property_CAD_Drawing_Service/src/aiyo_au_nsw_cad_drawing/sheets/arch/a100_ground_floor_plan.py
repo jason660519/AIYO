@@ -38,13 +38,16 @@ def render(ctx: SheetContext) -> Sheet79:
     p.box(gx + 2, gy + 48, 108, 56, DEEP_SOIL, T, 0.35, "3 1.5")
     p.txt(gx + 56, gy + 76, "REAR COMMUNAL / SERVICE CORRIDOR", 3.4, T, "middle", True)
     draw_core_detail(p, gx, gy + 106.8, 10.0)
-    p.box(gx + 2, gy + 185, 50, 80, P, T, 0.55)
-    p.txt(gx + 27, gy + 220, "RESIDENTIAL LOBBY", 3.6, T, "middle", True)
-    p.txt(gx + 27, gy + 227, "~25.0 m² • FFL +0.000", 3.0, K, "middle")
-    p.txt(gx + 27, gy + 255, "ACCESSIBLE ENTRY (1:20)", 2.9, T, "middle")
     deck = union_parking(ctx.model)
     lift = deck["car_lift"]
     drive = deck["ground_driveway"]
+    east = drive["side"] == "EAST"
+    # Lobby takes the frontage half the car lift does not use.
+    lobby_x = gx + 60 if east else gx + 2
+    p.box(lobby_x, gy + 185, 50, 80, P, T, 0.55)
+    p.txt(lobby_x + 25, gy + 220, "RESIDENTIAL LOBBY", 3.6, T, "middle", True)
+    p.txt(lobby_x + 25, gy + 227, "~25.0 m² • FFL +0.000", 3.0, K, "middle")
+    p.txt(lobby_x + 25, gy + 255, "ACCESSIBLE ENTRY (1:20)", 2.9, T, "middle")
     lx = gx + (lift["x"] - m.x) * 10
     ly = gy + gh - (lift["y"] + lift["d"] - m.y) * 10
     mid = lx + lift["w"] * 5
@@ -62,18 +65,32 @@ def render(ctx: SheetContext) -> Sheet79:
     p.txt(mid, ly + 78, "EV HOLD", 3, T, "middle", True)
     p.txt(lane + 13.5, ly + 131, "2.70 m", 2.7, K, "middle")
     p.txt(mid, ly + 145, "UNION ROAD", 3.4, T, "middle", True)
-    west = gx + (m.frontage_m - m.x) * 10
-    p.line(west, gy + 162, west, origin - 0.521 * 10, R, 0.6, "3 1")
-    p.dim(lane + drive["w"] * 10, origin - 12, west, origin - 12, "2,150")
-    p.dim(lx + 37, ly + 23, west, ly + 23, "1,525")
+    gaps = drive.get("side_gaps_m", {"paving": 2.15, "jamb": 1.525})
+    mm = lambda v: f"{round(v * 1000):,}"  # noqa: E731
+    if east:
+        bx, front_y = gx + (0 - m.x) * 10, origin
+        p.line(bx, gy + 162, bx, front_y, R, 0.6, "3 1")
+        p.dim(bx, origin - 12, lane, origin - 12, mm(gaps["paving"]))
+        p.dim(bx, ly + 23, lx - 2.5, ly + 23, mm(gaps["jamb"]))
+    else:
+        bx = gx + (m.frontage_m - m.x) * 10
+        p.line(bx, gy + 162, bx, origin - 0.521 * 10, R, 0.6, "3 1")
+        p.dim(lane + drive["w"] * 10, origin - 12, bx, origin - 12, mm(gaps["paving"]))
+        p.dim(lx + 37, ly + 23, bx, ly + 23, mm(gaps["jamb"]))
+    side_name = "east boundary (60 Union)" if east else "west boundary (66 Union)"
     p.note(
-        "WEST ENTRY / HOLD",
-        "3.00 m main wall setback. Paving 2.15 m inside west boundary. Lift jamb 1.525 m from boundary. Confirm survey, crossover, clearances and setback use.",
+        f"{drive['side']} ENTRY / HOLD",
+        f"3.00 m main wall setback. Paving {gaps['paving']:.2f} m inside {side_name}. Lift jamb {gaps['jamb']:.3f} m from boundary. "
+        "Entry moved east 2026-12-20: power pole POLE01 stands in front of the former west entry. Confirm survey, crossover, clearances and setback use.",
         R,
     )
     for cx_c in [gx + 2, gx + 54, gx + 105.5]:
         for cy_c in [gy + 2, gy + 104, gy + 158, gy + 260.5]:
-            x = lx - 8 if cy_c > gy + 250 and cx_c > gx + 100 else cx_c
+            x = cx_c
+            if cy_c > gy + 250 and east and cx_c < gx + 10:
+                x = lx + 37
+            elif cy_c > gy + 250 and not east and cx_c > gx + 100:
+                x = lx - 8
             p.box(x, cy_c, 4.5, 4.5, K)
     p.dim(gx, gy - 8, gx + gw, gy - 8, "11,200 mm (112.0 mm @ 1:100)")
     p.dim(gx - 10, gy, gx - 10, gy + gh, "26,718 mm")

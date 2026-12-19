@@ -39,6 +39,8 @@ const state = {
   webodmGroup: null,
   webodmUrl: null,
   existingLayers: new Map(EXISTING_LAYERS.map((l) => [l.id, l.on])),
+  show: new Map(),
+  showGroups: new Map(),
   existing: null,
   hoveredLevel: null,
   cameraAnim: null,
@@ -63,6 +65,8 @@ const els = {
   webodmYOffset: document.getElementById("webodm-y-offset"),
   existingBox: document.getElementById("existing-box"),
   existingLayers: document.getElementById("existing-layers"),
+  showBox: document.getElementById("show-box"),
+  showList: document.getElementById("show-list"),
   existingMeta: document.getElementById("existing-meta"),
   chkSection: document.getElementById("chk-section"),
   cutSlider: document.getElementById("cut-slider"),
@@ -262,6 +266,11 @@ function clearGroup(group) {
   group.clear();
 }
 
+function chainVisible(obj) {
+  for (let o = obj; o; o = o.parent) if (!o.visible) return false;
+  return true;
+}
+
 function addCallout(text, worldPos, systemId, variant = "", layer = null) {
   const div = document.createElement("div");
   div.className = "callout-pill" + (variant ? ` ${variant}` : "");
@@ -296,9 +305,10 @@ function buildParkingBays(group, deck, key) {
   document.querySelectorAll("[data-parking]").forEach((btn) => {
     btn.textContent = deck.options[btn.dataset.parking].count + " bays";
   });
-  const gaps = deck.ground_driveway.west_gaps_m;
+  const gaps = deck.ground_driveway.side_gaps_m;
+  const toward = deck.ground_driveway.side === "EAST" ? "60" : "66";
   document.getElementById("west-gaps").textContent = gaps
-    ? `To 66 boundary · Paving ${gaps.paving.toFixed(2)} m · EV ${gaps.car.toFixed(2)} m · Lift jamb ${gaps.jamb.toFixed(3)} m`
+    ? `To ${toward} boundary · Paving ${gaps.paving.toFixed(2)} m · EV ${gaps.car.toFixed(2)} m · Lift jamb ${gaps.jamb.toFixed(3)} m`
     : "";
   els.parkingMeta.textContent = deck.vehicle
     ? `${deck.ground_driveway.w.toFixed(2)} m straight entry · Lift only · ` + option.clearance
@@ -446,13 +456,18 @@ function buildSceneFromModel(data) {
   );
 
   if (b1_parking.vehicle) {
-    const [[, fy], [west, wy], [, rear]] = site.vertices;
-    const edge = makeBox(0.075, 0.05, rear - wy, makeClipMat({ color: "#d64e29", emissive: "#8c2309" }), {
-      title: "64 / 66 Union · West boundary",
+    const [[ex, fy], [west, wy], [, rear]] = site.vertices;
+    const eastEntry = b1_parking.ground_driveway.side === "EAST";
+    const eastRear = site.vertices[site.vertices.length - 1][1];
+    const edgeX = eastEntry ? ex : west;
+    const edgeY0 = eastEntry ? fy : wy;
+    const edgeY1 = eastEntry ? eastRear : rear;
+    const edge = makeBox(0.075, 0.05, edgeY1 - edgeY0, makeClipMat({ color: "#d64e29", emissive: "#8c2309" }), {
+      title: eastEntry ? "64 / 60 Union · East boundary (driveway side)" : "64 / 66 Union · West boundary (driveway side)",
       detail: "Indicative title line · Verify against survey",
       sheet_id: "A-040",
     });
-    edge.position.copy(sitePoint(west, (wy + rear) / 2, 0.1));
+    edge.position.copy(sitePoint(edgeX, (edgeY0 + edgeY1) / 2, 0.1));
     gSite.add(edge);
     const frontage = makeBox(
       Math.hypot(west, wy - fy),
@@ -463,9 +478,10 @@ function buildSceneFromModel(data) {
     frontage.rotation.y = Math.atan2(wy - fy, west);
     frontage.position.copy(sitePoint(west / 2, (wy + fy) / 2, 0.1));
     gSite.add(frontage);
+    // Entry forecourt finishes sit on the lobby half; mirror them when the driveway takes the east half.
     function finish(x, y, w, d, height, color) {
       const obj = makeBox(w, height, d, makeClipMat({ color }));
-      obj.position.copy(sitePoint(x, y, 0.03 + height / 2));
+      obj.position.copy(sitePoint(eastEntry ? site.frontage_m - x : x, y, 0.03 + height / 2));
       gSite.add(obj);
     }
     finish(6.4, 2.9, 4.1, 5.0, 0.04, "#e5daca");
@@ -478,9 +494,16 @@ function buildSceneFromModel(data) {
   }
 
   // Neighbour buildings: 60 Union (EAST = +X, 5x 2F Townhouses), 66 Union (WEST = -X, 3F Brick Apt + balconies)
+  state.showGroups.clear();
   for (const nb of neighbours) {
     // A point-cloud massing in the existing site model replaces the parametric box for that side.
-    const measured = data.site_model?.landmarks?.buildings?.some((b) => b.massing && b.side === nb.side);
+    const twin = data.site_model?.landmarks?.buildings?.find((b) => b.massing && b.side === nb.side);
+    const measured = Boolean(twin);
+    const gNb = new THREE.Group();
+    gNb.name = `neighbour_${nb.id}`;
+    gSite.add(gNb);
+    state.showGroups.set(`building:${twin ? twin.id : nb.id}`, gNb);
+    if (!twin) state.showGroups.set(`label:${nb.id}`, nb.label);
     const nbMat = makeClipMat({ color: nb.color, roughness: 0.82, metalness: 0.04 });
     const roofMat = makeClipMat({
       color: nb.id === "west" ? "#6d5046" : "#5e6d7a",
@@ -504,19 +527,19 @@ function buildSceneFromModel(data) {
         const gap = 0.25;
         const body = makeBox(nb.w, nb.eave_m, unitD - gap, nbMat, inspectMeta);
         body.position.copy(sitePoint(nb.x + nb.w / 2, uy + unitD / 2, nb.eave_m / 2));
-        gSite.add(body);
+        gNb.add(body);
 
         const roofH = Math.max(0.6, nb.ridge_m - nb.eave_m);
         const cap = makeBox(nb.w + 0.3, roofH * 0.55, unitD - gap + 0.2, roofMat, inspectMeta);
         cap.position.copy(sitePoint(nb.x + nb.w / 2, uy + unitD / 2, nb.eave_m + roofH * 0.28));
-        gSite.add(cap);
+        gNb.add(cap);
       }
     } else {
       // Solid 3F apartment block (66 Union Rd, DP880723)
       const body = makeBox(nb.w, nb.eave_m, nb.d, nbMat, inspectMeta);
       const nbCenter = sitePoint(nb.x + nb.w / 2, nb.y + nb.d / 2, nb.eave_m / 2);
       body.position.copy(nbCenter);
-      gSite.add(body);
+      gNb.add(body);
 
       const roofH = Math.max(0.6, nb.ridge_m - nb.eave_m);
       const roofGeo = new THREE.ConeGeometry(Math.hypot(nb.w, nb.d) * 0.5, roofH, 4);
@@ -526,7 +549,7 @@ function buildSceneFromModel(data) {
       roof.position.set(nbCenter.x, nb.eave_m + roofH / 2, nbCenter.z);
       roof.castShadow = true;
       roof.receiveShadow = true;
-      gSite.add(roof);
+      gNb.add(roof);
 
       // Projecting East-facing balconies on 66 Union Rd facing 64 Union Rd
       if (nb.balconies_side === "EAST") {
@@ -535,7 +558,7 @@ function buildSceneFromModel(data) {
           for (const by of [nb.y + 5.5, nb.y + nb.d - 6.5]) {
             const balc = makeBox(1.4, 0.26, 4.8, bMat, inspectMeta);
             balc.position.copy(sitePoint(nb.x - 0.7, by, 0.35 + fl * 3.1));
-            gSite.add(balc);
+            gNb.add(balc);
           }
         }
       }
@@ -546,7 +569,7 @@ function buildSceneFromModel(data) {
     const xProp = nb.id === "east" ? building.x : building.x + building.width;
     const xNb = nb.id === "east" ? nb.x + nb.w : nb.x;
     const barPts = [sitePoint(xProp, nb.y + 4.5, barY), sitePoint(xNb, nb.y + 4.5, barY)];
-    gSite.add(
+    gNb.add(
       new THREE.Line(
         new THREE.BufferGeometry().setFromPoints(barPts),
         new THREE.LineBasicMaterial({ color: "#0f766e" }),
@@ -555,7 +578,57 @@ function buildSceneFromModel(data) {
     const labelText = nb.balcony_clearance_m
       ? `${nb.label}: ${nb.wall_to_wall_m.toFixed(2)} m W-W (balc ${nb.balcony_clearance_m})`
       : `${nb.label}: ${nb.wall_to_wall_m.toFixed(2)} m W-W`;
-    addCallout(labelText, sitePoint(nb.x + nb.w / 2, nb.y + nb.d / 2, nb.ridge_m + 1), "site", "cloud");
+    addCallout(labelText, sitePoint(nb.x + nb.w / 2, nb.y + nb.d / 2, nb.ridge_m + 1), "site", "cloud", gNb);
+  }
+
+  // Concept landscape for the subject lot (shared auto-layout + state planting controls).
+  if (data.landscape) {
+    const gLand = new THREE.Group();
+    gLand.name = "landscape";
+    gSite.add(gLand);
+    state.showGroups.set("landscape", gLand);
+    const ls = data.landscape;
+    const deep = ls.zones.find((z) => z.kind === "deep_soil");
+    const checks = ls.checks.map((c) => `${c.id} ${c.status}`).join(" · ");
+    const zoneColour = { deep_soil: "#6f9f58", planting_strip: "#93b56f", planter_on_slab: "#a8b97e", hardscape: "#d4cdc1" };
+    for (const z of ls.zones) {
+      if (!zoneColour[z.kind]) continue;
+      const mat = makeClipMat({ color: zoneColour[z.kind], roughness: 0.95 });
+      const meta = { title: `Landscape · ${z.kind.replaceAll("_", " ")}`, detail: `${z.area_m2} m² · ${checks}`, sheet_id: "A-702" };
+      for (const [x, y, w, d] of z.rects) {
+        const slab = makeBox(w, 0.05, d, mat, meta);
+        slab.castShadow = false;
+        slab.position.copy(sitePoint(x + w / 2, y + d / 2, 0.075));
+        gLand.add(slab);
+      }
+    }
+    const trunkMat = makeClipMat({ color: "#6b4f3a", roughness: 0.9 });
+    const crownMat = makeClipMat({ color: "#5f9a43", roughness: 0.95, flatShading: true });
+    const shrubMat = makeClipMat({ color: "#4f7f3b", roughness: 0.95, flatShading: true });
+    for (const pl of ls.plants) {
+      const [px, py] = pl.local;
+      const meta = { title: `${pl.id} · ${pl.form.replace("_", " ")} (proposed)`, detail: `Mature ≈ ${pl.height_m} m high · crown ${pl.crown_d_m} m · soil ${pl.soil_depth_m} m deep`, sheet_id: "A-702" };
+      if (pl.category === "tree") {
+        const r = pl.crown_d_m / 2;
+        const trunkH = Math.max(1.6, pl.height_m - 1.6 * r);
+        const trunk = makeBox(0.3, trunkH, 0.3, trunkMat, meta);
+        trunk.position.copy(sitePoint(px, py, trunkH / 2));
+        const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), crownMat);
+        crown.castShadow = true;
+        crown.userData.inspect = meta;
+        pickables.push(crown);
+        crown.position.copy(sitePoint(px, py, pl.height_m - r));
+        gLand.add(trunk, crown);
+      } else {
+        const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(pl.crown_d_m / 2, 0), shrubMat);
+        bush.scale.y = 0.75;
+        bush.position.copy(sitePoint(px, py, pl.height_m / 2));
+        gLand.add(bush);
+      }
+    }
+    if (deep) {
+      addCallout(`Deep soil ${deep.area_m2} m² · ${ls.plants.filter((p) => p.category === "tree").length} trees`, sitePoint(site.frontage_m / 2, site.depth_m - 2.5, 4), "site", "cloud", gLand);
+    }
   }
 
   // 2. B1 EXCAVATION & EV PARKING
@@ -881,6 +954,12 @@ function buildSceneFromModel(data) {
   } else {
     els.existingBox.classList.add("hidden");
   }
+  renderShowUI();
+  const badge = document.querySelector(".concept-badge");
+  if (badge) {
+    badge.textContent = data.status || "CONCEPT REVIEW";
+    badge.classList.toggle("fail", data.status === "CONFLICT");
+  }
 
   // Update WebODM UI availability
   state.webodmUrl = data.assets?.webodm_glb || null;
@@ -911,7 +990,7 @@ function buildSceneFromModel(data) {
 function renderExistingUI(sm) {
   els.existingBox.classList.remove("hidden");
   els.existingLayers.replaceChildren();
-  for (const l of EXISTING_LAYERS) {
+  for (const l of EXISTING_LAYERS.filter((x) => x.panel !== "show")) {
     const row = document.createElement("label");
     row.className = "check-row";
     const input = document.createElement("input");
@@ -935,12 +1014,76 @@ function renderExistingUI(sm) {
     (chk ? ` · 2nd flight Δ ${Math.hypot(...chk.shift_to_primary_m).toFixed(2)} m` : "");
 }
 
+const PROPOSED_SYSTEMS = ["structure", "core", "slabs", "facade", "envelope"];
+
+function showItems() {
+  const sm = state.model?.site_model;
+  const buildings = [{ key: "proposed", label: `${state.model?.address?.split(",")[0] || "Subject site"} · proposed design` }];
+  for (const b of sm?.landmarks?.buildings || []) {
+    if (b.side === "CONTEXT" || b.side === "SUBJECT" || b.status === "demolish") continue;
+    const kind = b.massing ? b.built_form : "estimated massing";
+    buildings.push({ key: `building:${b.id}`, label: `${b.address.split(",")[0]}${kind ? ` · ${kind.split(",")[0]}` : ""}`, title: b.lot_id ? `Lot ${b.lot_id}` : "" });
+  }
+  for (const [key, val] of state.showGroups) {
+    if (key.startsWith("label:")) buildings.push({ key: `building:${key.slice(6)}`, label: val });
+  }
+  const trees = sm?.landmarks?.trees || [];
+  const count = (kind) => trees.filter((t) => t.kind === kind).length;
+  const planting = [
+    state.model?.landscape
+      ? { key: "landscape", label: `Subject site landscape (concept · ${state.model.landscape.plants.filter((p) => p.category === "tree").length} trees)` }
+      : { key: "landscape", label: "Subject site landscape (not designed yet)", disabled: true },
+    { key: "trees:street_tree", label: `Street trees (${count("street_tree")})` },
+    { key: "trees:neighbour_tree", label: `Neighbour trees (${count("neighbour_tree")})` },
+  ];
+  return { buildings, planting };
+}
+
+function renderShowUI() {
+  const { buildings, planting } = showItems();
+  els.showList.replaceChildren();
+  for (const [heading, items] of [["Buildings", buildings], ["Planting", planting]]) {
+    const h = document.createElement("div");
+    h.className = "show-heading";
+    h.textContent = heading;
+    els.showList.appendChild(h);
+    for (const it of items) {
+      if (!state.show.has(it.key)) state.show.set(it.key, !it.disabled);
+      const row = document.createElement("label");
+      row.className = "check-row" + (it.disabled ? " disabled" : "");
+      if (it.title) row.title = it.title;
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.dataset.key = it.key;
+      input.disabled = Boolean(it.disabled);
+      input.checked = Boolean(state.show.get(it.key));
+      input.addEventListener("change", () => {
+        state.show.set(it.key, input.checked);
+        applyVisibilityState();
+      });
+      const span = document.createElement("span");
+      span.textContent = it.label;
+      row.append(input, span);
+      els.showList.appendChild(row);
+    }
+  }
+  els.showBox.classList.remove("hidden");
+}
+
+function applyShow() {
+  const on = (key) => state.show.get(key) !== false;
+  for (const [key, g] of state.showGroups) if (g.isObject3D) g.visible = on(key);
+  for (const [key, g] of state.existing?.subgroups || []) g.visible = on(key);
+  if (!on("proposed")) for (const id of PROPOSED_SYSTEMS) systemGroups.get(id).visible = false;
+}
+
 function applyExistingLayers() {
   const on = (id) => Boolean(state.existingLayers.get(id));
   const groupOn = systemGroups.get("existing").visible;
   if (state.existing) {
     for (const [id, g] of state.existing.layers) g.visible = on(id);
   }
+  applyShow();
   geoAnchor.visible = Boolean(state.existing) && groupOn && on("ortho") && state.activePreset !== "b1";
   const orthoShown = geoAnchor.visible;
   systemGroups.get("site").traverse((obj) => {
@@ -1689,7 +1832,7 @@ function tick() {
   for (const c of callouts) {
     const sysVisible =
       systemGroups.get(c.systemId).visible &&
-      (!c.layer || c.layer.visible) &&
+      (!c.layer || chainVisible(c.layer)) &&
       (!parkingView() || (state.activePreset === "ground" && c.systemId === "existing"));
     worldRoot.localToWorld(projVec.copy(c.pos));
     const clipped = state.sectionEnabled && clipPlane.distanceToPoint(projVec) < 0;

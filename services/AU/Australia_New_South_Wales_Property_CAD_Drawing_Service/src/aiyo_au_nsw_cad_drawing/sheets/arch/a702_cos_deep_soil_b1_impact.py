@@ -47,8 +47,8 @@ def render(ctx: SheetContext) -> Sheet79:
             [(cx + x * 5, cy - y * 5) for x, y in drive["entry_path"]], R, 0.55, "2 1"
         )
         p.note(
-            "WEST ACCESS / HOLD",
-            "Main wall setback 3 m. Vehicle lift jamb 1.525 m from west boundary. Paving 2.15 m inside boundary. Confirm survey and setback use.",
+            f"{drive['side']} ACCESS / HOLD",
+            "Main wall setback 3 m. Vehicle lift jamb 1.525 m from east boundary (60 Union). Paving 2.15 m inside boundary. Entry moved east: POLE01 blocks the west crossover. Confirm survey and setback use.",
             R,
         )
     p.txt(

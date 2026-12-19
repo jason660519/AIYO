@@ -149,6 +149,8 @@ def detect_buildings(g: Grid, min_area_m2: float = 25.0) -> list[dict]:
                 "cell_m": CELL,
                 "origin_utm": [g.e0 - g.radius, g.n0 + g.radius],
                 "hag": np.round(g.hag[r0:r1, c0:c1], 1).tolist(),
+                # Roof cells of this component only; the padded window also holds overhanging canopy.
+                "roof_mask": (lab[r0:r1, c0:c1] == i).astype(int).tolist(),
             }
             if g.rgb is not None:
                 item["roof_rgb"] = [int(v) for v in np.median(g.rgb[sl][m], axis=0)]

@@ -6,9 +6,9 @@ import * as THREE from "three";
 export const LAYERS = [
   { id: "ortho", label: "Orthophoto basemap (WebODM 2018)", on: true },
   { id: "controls", label: "Lot corners & fit residuals", on: true },
-  { id: "neighbours", label: "Neighbour buildings (point-cloud massing)", on: true },
+  { id: "neighbours", label: "Neighbour buildings", on: true, panel: "show" },
   { id: "buildings", label: "Roof outlines (raw point cloud)", on: false },
-  { id: "trees", label: "Neighbour & street trees", on: true },
+  { id: "trees", label: "Trees", on: true, panel: "show" },
   { id: "poles", label: "Power poles", on: true },
   { id: "wires", label: "Overhead wires (estimated)", on: true },
 ];
@@ -112,8 +112,22 @@ export function buildExistingSite(sm, { group, geoAnchor, sitePoint, clipPlane, 
     );
   }
 
+  // One subgroup per lot so each neighbour can be shown or hidden on its own.
+  const subgroups = new Map();
+  const sub = (key, parent) => {
+    if (!subgroups.has(key)) {
+      const g = new THREE.Group();
+      g.name = key;
+      parent.add(g);
+      subgroups.set(key, g);
+    }
+    return subgroups.get(key);
+  };
   for (const b of sm.landmarks.buildings) {
-    if (b.massing) buildMassing(b, layers.get("neighbours"), { sitePoint, clip, pickables, label: (t, p) => label(t, p, "neighbours", "cloud") });
+    if (b.side === "CONTEXT" || b.side === "SUBJECT" || b.status === "demolish") continue;
+    const g = sub(`building:${b.id}`, layers.get("neighbours"));
+    const labelHere = (t, p) => addCallout(t, p, "existing", "cloud", g);
+    buildMassing(b.massing ? b : { ...b, massing: estimatedMassing(b) }, g, { sitePoint, clip, pickables, label: labelHere });
   }
 
   // Trees outside the subject lot are retained; lot trees go with the redevelopment.
@@ -138,7 +152,7 @@ export function buildExistingSite(sm, { group, geoAnchor, sitePoint, clipPlane, 
       };
       pickables.push(m);
     }
-    layers.get("trees").add(trunk, crown);
+    sub(`trees:${t.kind}`, layers.get("trees")).add(trunk, crown);
   }
 
   // Poles: base from vertical point continuity; estimated poles drawn translucent.
@@ -186,7 +200,43 @@ export function buildExistingSite(sm, { group, geoAnchor, sitePoint, clipPlane, 
     }
   }
 
-  return { layers, pickables };
+  // Driveway conflicts from the CAD service: a red ring and a FAIL tag at the object.
+  const failMat = new THREE.MeshBasicMaterial({ color: "#dc2626", transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+  for (const c of sm.conflicts || []) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.25, 40), failMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.copy(sitePoint(c.local[0], c.local[1], 0.12));
+    ring.userData.inspect = { title: `FAIL · ${c.id} ${c.kind}`, detail: c.message, sheet_id: "A-100" };
+    pickables.push(ring);
+    layers.get("poles").add(ring);
+    addCallout(`FAIL ${c.id} in driveway`, sitePoint(c.local[0], c.local[1], 10.5), "existing", "hold", layers.get("poles"));
+  }
+
+  return { layers, subgroups, pickables };
+}
+
+// Lots without a massing config: a plain hip roof on the roof box, capped so canopy spikes do not become roofs.
+function estimatedMassing(b) {
+  const [x0, y0, x1, y1] = b.footprint_local[0].concat(b.footprint_local[2]);
+  const eave = Math.max(2.6, Math.min(b.eave_m, 7));
+  const alongY = y1 - y0 >= x1 - x0;
+  const half = (alongY ? x1 - x0 : y1 - y0) / 2;
+  const rise = Math.min(Math.max(b.ridge_m - eave, 1.2), half * Math.tan(THREE.MathUtils.degToRad(25)));
+  return {
+    body_roof_box: [x0, y0, x1, y1],
+    eave_m: +eave.toFixed(1),
+    ridge_m: +(eave + rise).toFixed(1),
+    ridge_axis: alongY ? "y" : "x",
+    ridge_pos: alongY ? (x0 + x1) / 2 : (y0 + y1) / 2,
+    hip_inset_m: [half, half],
+    pitch_deg: +THREE.MathUtils.radToDeg(Math.atan(rise / half)).toFixed(0),
+    roof_form: "hip",
+    storeys: Math.max(1, Math.round(eave / 3)),
+    units: 1,
+    wall_colour: "#b8aa98",
+    low_parts: [],
+    estimated: true,
+  };
 }
 
 // Neighbour massing measured from the point cloud: walls, windows, hip/gable roof, party walls, low parts.
@@ -202,7 +252,7 @@ function buildMassing(b, group, { sitePoint, clip, pickables, label }) {
   const glassMat = clip({ color: "#27313b", roughness: 0.3, metalness: 0.2 });
   const inspect = {
     title: `${b.id} · ${b.address}`,
-    detail: `${b.built_form} · eave ${e} m / ridge ${r} m · ${m.roof_form} roof ${m.pitch_deg}° · ${b.source} (heights above WebODM ground, not AHD)`,
+    detail: `${b.lot_id ? `Lot ${b.lot_id} · ` : ""}${b.built_form || ""}${m.estimated ? " · estimated box from roof outline, not measured" : ""} · eave ${e} m / ridge ${r} m · ${m.roof_form} roof ${m.pitch_deg}° · ${b.source} (heights above WebODM ground, not AHD)`,
     sheet_id: "A-040",
   };
   const add = (mesh, pick = true) => {
@@ -303,5 +353,5 @@ function buildMassing(b, group, { sitePoint, clip, pickables, label }) {
     }
   }
 
-  label(`${b.id} eave ${e} m · ridge ${r} m · ${m.roof_form}`, sitePoint((bx0 + bx1) / 2, (by0 + by1) / 2, r + 1.2));
+  label(`${b.id} ${m.estimated ? "≈ estimated" : `eave ${e} m · ridge ${r} m · ${m.roof_form}`}`, sitePoint((bx0 + bx1) / 2, (by0 + by1) / 2, r + 1.2));
 }
