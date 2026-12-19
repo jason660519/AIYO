@@ -40,3 +40,17 @@ def test_pitfalls_register_guards_exist() -> None:
             path = ROOT / ALIASES[alias] / rel
             assert path.is_file(), f"{pid}: missing {path}"
             assert f"def {name}(" in path.read_text(encoding="utf-8"), f"{pid}: {name} not in {rel}"
+
+
+def test_package_data_files_are_not_gitignored() -> None:
+    """The root .gitignore is an allowlist; a schema outside schemas/ is silently left out of the repo."""
+    import shutil
+    import subprocess
+
+    import pytest
+
+    if not shutil.which("git") or not (ROOT / ".git").exists():
+        pytest.skip("not a git checkout")
+    data = [str(p.relative_to(ROOT)) for p in ROOT.glob("packages/*/src/**/*.json") if "__pycache__" not in p.parts]
+    ignored = subprocess.run(["git", "check-ignore", *data], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert not ignored, f"ignored by .gitignore allowlist: {ignored}"

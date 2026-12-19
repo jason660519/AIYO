@@ -13,7 +13,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-SCHEMA = Path(__file__).parent / "landscape.schema.json"
+SCHEMA = Path(__file__).parent / "schemas" / "landscape.schema.json"
 CELL = 0.25
 
 # Soil per tree size follows the NSW Apartment Design Guide Part 4P table; the forms themselves are generic.

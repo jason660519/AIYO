@@ -31,4 +31,4 @@ Paths are relative to the repo root. `CAD` = `services/AU/Australia_New_South_Wa
 | P17 | 2026-12-20 | One "building" spanning two rear houses (1+3 Vista, 3+5 Worth) | Point-cloud roof components merge across fences | `ESM/test_existing_site_model.py::test_merged_roof_component_is_split_per_cadastral_lot` | CLOSED |
 | P18 | 2026-12-20 | Corner lot (5 Worth) got no building | Vertex-average probe dragged off the house by the densely sampled kerb arc | `ESM/test_existing_site_model.py::test_corner_lot_probe_uses_area_centroid` | CLOSED |
 | P19 | 2026-12-20 | 3 Worth ridge reported 14.5 m | Overhanging tree canopy inside the lot raster; no vegetation mask on clipped cells | `ESM/test_existing_site_model.py::test_overhanging_canopy_is_not_a_roof` (clipping reads only the roof component mask; 3 Worth now 7.0 m) | CLOSED |
-
+| P20 | 2026-12-20 | `landscape.schema.json` existed locally but was never committed | Root `.gitignore` is an allowlist; JSON is only versioned under `schemas/` | `CAD/test_docs_guardrails.py::test_package_data_files_are_not_gitignored` | CLOSED |
