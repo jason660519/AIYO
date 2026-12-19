@@ -1,8 +1,14 @@
 # AIYO
 
+> **Address is all you need.**
+
+AIYO is said *āi-yō*, the Mandarin interjection 哎呦 — Jay Chou's trademark 哎呦！（厲害喔）— the small, pleased surprise at how far one address can take you.
+
 AIYO is a toolchain for early-stage property development feasibility. Starting from a street address, it builds a georeferenced model of the existing site, tests development options on it, and presents the result as CAD drawing sets and an interactive 3D viewer. The first jurisdiction is New South Wales, Australia; Taipei is in progress.
 
-Everything here is concept-stage design support. It is not for construction, and survey, planning and engineering holds are listed alongside every output.
+It sells **screening, not certainty**: from one address a client learns whether a site warrants further study and what to verify next, with every unknown named rather than hidden. Everything here is concept-stage design support. It is not legal, planning, tax or financial advice, and it is not for construction; survey, planning and engineering holds are listed alongside every output.
+
+The product vision, market segments and business models are in [docs/01_requirements/vision.md](docs/01_requirements/vision.md). What the product is, who it serves and what it may never claim is in [PRD-001](docs/01_requirements/product_requirements.md), sections 2 and 4.3.
 
 | Ground level: driveway, hold zone and car lift | Basement B1: lift to assigned bay |
 |---|---|
@@ -48,6 +54,8 @@ Case data such as drone surveys, point clouds and client folders lives in the gi
 
 ## Documentation
 
+- [Product vision and business models](docs/01_requirements/vision.md): the slogan, the market segments and how each is sold
+- [Product requirements](docs/01_requirements/product_requirements.md): what the product is, the gate model and the platform rules
 - [3D interactive site handbook](docs/02_design/3d_interactive_site_handbook.md): stages, coordinate systems, data sources and conflict checks
 - [3D pitfalls register](docs/04_quality/3d_pitfalls_register.md): past mistakes, each tied to an automated guard
 - [System architecture](docs/03_architecture/system_architecture.md)
