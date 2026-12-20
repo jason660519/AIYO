@@ -3,8 +3,8 @@ doc_type: product_vision
 id: VISION-001
 title: AIYO Property Product Vision and Business Models
 status: Draft
-version: "1.0"
-updated_at: "2026-12-20"
+version: "1.1"
+updated_at: "2026-12-21"
 related: "product_requirements.md"
 ---
 
@@ -61,3 +61,7 @@ The same engine reaches the adjacent segments below. Names in brackets are the o
 ## 5. Guardrails that bind every model above
 
 No business model may state or imply an approval, a confirmed dwelling count or design, an exact cost or return, a sealed design, or private landowner details; none may negotiate, sign or lodge on the client's behalf. The screen is screening, and a reasoned stop is a result. [PRD-001](product_requirements.md) section 2.2 governs here.
+
+## 6. Continuity across revisions
+
+**Address is all you need.** The address starts the enquiry. A confirmed parcel set and a study identifier then keep different options and revisions apart. [AI Building Lifecycle Platform](building_lifecycle.md) is the AIYO service proposed to carry that evidence forward. The first sellable unit remains the G1 screen. A customer may stop there.

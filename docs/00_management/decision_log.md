@@ -3,16 +3,16 @@ doc_type: decision_log
 id: DEC-LOG-001
 title: AIYO Owner Decision Log
 status: Living
-version: "1.1"
+version: "1.2"
 created_at: "2026-12-20T17:30+11:00"
-updated_at: "2026-12-21T05:15+11:00"
+updated_at: "2026-12-21"
 author: "Claude (Anthropic, claude-opus-5-5) via Claude Code project thread, for the owner"
 related: "documentation_map.md"
 ---
 
 # DEC-LOG-001 · Owner Decision Log
 
-This log records decisions the product owner made, why they were made, and where they took effect. It is the durable record that DOC-MAP-001 §2.3 item 5 asked for: developer logs under `dev-logs/` are local-only and are never committed, so they cannot be the only place a decision lives.
+This log records decisions the product owner made, why they were made, and where they took effect. It is the durable record that DOC-MAP-001 §2.3 item 5 asked for: working journals and handoffs are versioned privately in the engine repository. Record public decisions here without copying the journals.
 
 Rules for this file:
 
@@ -63,6 +63,9 @@ Covers decisions made between 2026-12-20 17:30 and 2026-12-21 05:00 AEDT.
 | D-2026-12-21-08 | Selling versus joint venture: the analysis favours selling. Next step proposed: two written agent appraisals and an owner search for the adjoining Vista Street lots. The land value assumed in studies is under review against sales evidence. | Analysis result; the owner has not decided. | Pending owner | Case `Option_Joint_Venture/04_Cloud_AI_Reports/` |
 | D-2026-12-21-09 | Each repository serves one audience: this public repository for partner engineers, the private `aiyo-engine` for the CEO view, `jason_resume` for recruiters. READMEs are written for that reader. | One clear message per audience. | Accepted | PRs #14, #15; `aiyo-engine` #2; `jason_resume` #1 |
 | D-2026-12-21-10 | The product has its own website repository, `aiyo-site`, on Vercel (https://aiyo-site.vercel.app), auto-deployed from `main`. It shows no financial figures. This README's product and contact links point to it; the resume case study page remains a case study. Online payment (Supabase + Stripe per ADR-002) is phase 2. | Clients and investors need their own entry point, separate from the resume. | Accepted | PR #15; `aiyo-site` |
+| D-2026-12-21-11 | Place AI Building Lifecycle Platform within AIYO as one service. | Carry evidence across revisions while keeping the address-based screen independently useful. | Accepted | [Service scope](../01_requirements/building_lifecycle.md) |
+| D-2026-12-21-12 | Pilot revision tracking between design and development application review in New South Wales. | A changed model can leave an apparently complete application pack out of date. | Pending owner | [Pilot criteria](../01_requirements/building_lifecycle.md#pilot-acceptance) |
+| D-2026-12-21-13 | Version development logs and handoffs in the private engine repository. | Keep context available across tasks without publishing private evidence. | Accepted | [Documentation map](documentation_map.md) |
 
 ### Working rules added on 2026-12-21
 
