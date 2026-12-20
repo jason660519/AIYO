@@ -70,7 +70,7 @@ AIYO is built by a small core team with specialist partners. If you are a survey
 | Professional review | Planning, survey and structural review of concept outputs | [Product requirements](docs/01_requirements/product_requirements.md) |
 | Data and platform | Storage, entitlements and job orchestration | [Database schema](database/schemas/core_v1.sql), [ADR-002](docs/03_architecture/adr_002_data_storage_paywall_open_core.md) |
 
-**How to engage.** Open an issue here for questions about the docs, schemas or API specifications, or use the [contact page](https://jason-resume-brown.vercel.app/property-feasibility-analysis.html) to discuss an engagement. Pull requests to this repository follow [CONTRIBUTING.md](CONTRIBUTING.md): feature branches, Conventional Commits and English-only documents.
+**How to engage.** Open an issue here for questions about the docs, schemas or API specifications, or get in touch through the [AIYO website](https://aiyo-site.vercel.app) to discuss an engagement. Pull requests to this repository follow [CONTRIBUTING.md](CONTRIBUTING.md): feature branches, Conventional Commits and English-only documents.
 
 ## Repository layout
 
@@ -97,4 +97,4 @@ AIYO is pronounced *āi-yō*, after the Mandarin interjection 哎呦: the small,
 
 ## Contact
 
-AIYO is looking for development partners, investors and first clients. For a feasibility study on a site, or to discuss a partnership, see the [case study and contact page](https://jason-resume-brown.vercel.app/property-feasibility-analysis.html).
+AIYO is looking for development partners, investors and first clients. For a feasibility study on a site, or to discuss a partnership, visit the [AIYO website](https://aiyo-site.vercel.app). The 64 Union Road, Penrith work is written up as a [case study](https://jason-resume-brown.vercel.app/property-feasibility-analysis.html).
