@@ -561,3 +561,10 @@ body {
     grid-template-columns: 300px minmax(0, 1fr);
   }
 }
+
+.option-name {
+  padding: 6px 16px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cfe3e6;
+}

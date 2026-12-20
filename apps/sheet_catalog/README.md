@@ -28,7 +28,17 @@ Open:
 - `http://127.0.0.1:8765/` — 2D CAD Sheet Catalog (79 sheets)
 - `http://127.0.0.1:8765/3d` — Interactive 3D Building Showcase (system isolation, real-time section cuts, June 21 Penrith solar shadows, B1 15/18-bay toggle, bidirectional 2D sheet jump links, GLB export, and optional WebODM drone mesh overlay)
 
-With `--study`, every option whose `design_parameters.json` has `design.ground_parking` (a ground-level EV court, no basement) is listed as `option:<option_id>`, for example `/3d?fixture=option:STH_G8_NB`. The 79 sheets are drawn for the G+9 scheme and are not offered for options.
+With `--study`, every `option.json` under `03_Development_Options/` is listed by its address, code and description. The G+9 scheme is `study` and the others are `option:<option_id>`.
+
+- `/?fixture=option:STH_G8_NB` lists only that option's latest generated drawings. An option with none shows "No drawings generated for this option yet".
+- `/3d?fixture=option:STH_G8_NB` works for options whose `design_parameters.json` has `design.ground_parking` (a ground-level EV court, no basement).
+- The 79 sheets are drawn for the G+9 scheme and are never shown for another option.
+
+Generate an option's six A3 concept sheets, register and PDF (the PDF needs Chrome):
+
+```bash
+uv run aiyo-draw option-sheets --study "local_workspace/AU_NSW_2750_64_Union_Rd_Penrith" --option STH_G8_NB --revision R02
+```
 
 Or via the standalone launcher:
 
@@ -53,7 +63,7 @@ node tools/repository/showcase/render_ev_films.mjs --out <output folder>
 ## API Endpoints
 
 - `GET /api/health` — liveness check, discovered sheet count, and `has_3d` flag
-- `GET /api/sheets` — full catalog metadata, categories, and available fixtures
+- `GET /api/sheets?fixture=<id>` — fixtures, and the sheets of the chosen one
 - `GET /api/sheets/<sheet_id>.svg?fixture=sample_g9|generic_g5|study` — live SVG render
 - `GET /api/export/bundle?sheets=A-040,A-151&fixture=sample_g9` — ZIP bundle of selected semantic-named SVGs plus `sheet_register.json`
 - `GET /api/model3d?fixture=sample_g9|generic_g5|study` — parametric 3D scene JSON (levels, setbacks, dual-stair core, B1 parking options, point-cloud neighbours, governance metrics, and optional GLB asset URLs)

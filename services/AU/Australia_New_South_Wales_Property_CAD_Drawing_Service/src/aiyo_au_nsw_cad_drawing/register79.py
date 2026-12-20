@@ -11,6 +11,8 @@ from textwrap import wrap
 from aiyo_all_countries_shared.drawing import Viewport
 from aiyo_au_shared.as1100 import LINES
 
+from .naming import short_address
+
 # Palette (matches AIYO house style + Blender R02 facade)
 K = "#142f39"  # primary dark ink
 M = "#526d74"  # secondary muted ink
@@ -196,13 +198,14 @@ class Sheet79:
             T,
             b=True,
         )
-        self.txt(26, 39, f"{profile['address']} — G+9 Apartment", 9.5, K, b=True)
+        code = profile.get("option_code", "")
+        self.txt(26, 39, f"{short_address(profile)} · {code}" if code else f"{profile['address']} — G+9 Apartment", 9.5, K, b=True)
         self.txt(628, 36, title, 7.6, K, "end", True)
         self.line(12, 46, 829, 46, K, 0.5)
         self.line(640, 12, 640, 582, K, 0.5)
         self.line(12, 542, 829, 542, K, 0.5)
         # Top right status block
-        self.txt(653, 25, f"APT_G9  /  B1 EV + A2 STACK  /  {rev}", 3.7, M, b=True)
+        self.txt(653, 25, f"{profile.get('option_title') or 'APT_G9  /  B1 EV + A2 STACK'}  /  {rev}", 3.7, M, b=True)
         self.txt(653, 39, "CONCEPT REVIEW", 7.8, R, b=True)
         # Footer band
         self.txt(

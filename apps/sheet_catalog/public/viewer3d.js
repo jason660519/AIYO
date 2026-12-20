@@ -52,7 +52,6 @@ const state = {
 const els = {
   canvas: document.getElementById("viewport3d"),
   calloutLayer: document.getElementById("callout-layer"),
-  siteTitle: document.getElementById("site-title"),
   fixtureSelect: document.getElementById("fixture-select"),
   isoBanner: document.getElementById("isolation-banner"),
   isoName: document.getElementById("iso-name"),
@@ -1004,8 +1003,9 @@ function buildSceneFromModel(data) {
   }
 
   // Update HUD text, levels, metrics
-  els.siteTitle.textContent = data.address;
-  document.getElementById("link-2d").href = `/?fixture=${state.activeFixture}`;
+  document.title = `${data.label} — 3D View`;
+  document.getElementById("count-2d").textContent = state.fixtures.find((f) => f.id === state.activeFixture)?.sheet_count ?? 0;
+  document.getElementById("link-2d").href = `/?fixture=${encodeURIComponent(state.activeFixture)}`;
   renderLevelsList(levels);
   renderMetricsList(data.metrics);
   applyVisibilityState();
@@ -1777,12 +1777,12 @@ async function init() {
   try {
     const catRes = await fetch("/api/sheets");
     const cat = await catRes.json();
-    state.fixtures = cat.fixtures || [];
+    state.fixtures = (cat.fixtures || []).filter((f) => f.has_3d);
     els.fixtureSelect.replaceChildren();
     for (const fx of state.fixtures) {
       const opt = document.createElement("option");
       opt.value = fx.id;
-      opt.textContent = fx.label;
+      opt.textContent = fx.group === "Demo" ? `Demo: ${fx.label}` : fx.label;
       els.fixtureSelect.appendChild(opt);
     }
     const studyFx = state.fixtures.find((f) => f.id === "study");

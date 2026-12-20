@@ -78,7 +78,7 @@ Use the right top-level directory for your contribution so data, documentation, 
 | `regulations/` | Country/jurisdiction building & planning regulation references (PDFs, Markdown guides, summaries; e.g., `regulations/AU/NSW/`, `regulations/TW/TPE/`) | Architects, planners, domain researchers |
 | `packages/` | Shared executable code libraries (`src/`, `tests/`, `pyproject.toml` / `package.json`) imported by multiple services — **do not drop raw PDFs or standalone docs here** (see [`packages/README.md`](packages/README.md)) | Engineers |
 | `services/` | Domain-specific services (each with its own `src/`, `docs/` for engineering SDDs, and `knowledge/` for proprietary domain baselines) | Engineers & domain leads |
-| `scripts/` | Lightweight automation scripts (`ci/`, `case-studies/`, `dev/`, `release/`) — see [`scripts/README.md`](scripts/README.md) | Engineers |
+| `scripts/` | Lightweight automation scripts (`ci/`, `scheduled/`, `case-studies/`, `dev/`, `release/`) — see [`scripts/README.md`](scripts/README.md) | Engineers |
 | `tools/` | Standalone multi-file developer utilities with their own docs or dependencies | Engineers |
 | `terminology/` | Country/domain-specific building and planning glossaries (e.g., `terminology/AU/`, `terminology/TW/`) | Planners, architects, domain leads |
 | `.agents/skills/` | Cross-agent workflow SOPs (`SKILL.md`) for AI coding assistants | Engineers & AI ops |
@@ -139,6 +139,25 @@ Use lowercase `kebab-case` with the `aiyo-` prefix:
   ```
   - Standard `DocType` codes: `PRD`, `SPEC`, `API`, `UI`, `QA`, `MOM`, `DEVLOG`.
   - Example: `AIYO_PRD_MemberRegistrationFlow_20261217_v1.0.pdf`, `AIYO_API_PaymentWebhookSpec_20261217_v2.1.pdf`.
+
+### Development Options & Drawings
+
+An option is named the same way on screens, drawings and reports:
+
+```text
+<short address> · <option code> · <description>
+64 Union Rd, Penrith · STH-G8-NB · Shop top housing G+8, no basement
+```
+
+- **Option code**: `<type>-<storeys above ground>-<basement>`, set as `code` in the option's `option.json`. Types: `APT` apartment, `STH` shop top housing, `BH` boarding house, `COL` co-living, `CCC` childcare, `JV` joint venture. Basement: `B1`, `B2` or `NB` for none; leave it out while undecided.
+- **Drawing file**: an underscore separates fields and a hyphen joins words inside a field.
+
+```text
+<address>_<option code>_<sheet number>_<sheet title>_<revision>.<ext>
+64-Union-Rd-Penrith_STH-G8-NB_A-100_Ground-Floor-and-Site-Plan_R01.svg
+```
+
+Build names with `aiyo_au_nsw_cad_drawing.naming`; do not format them by hand. Sets issued before this rule keep their file names, because their QA reports record them.
 
 ### Financial Model Templates (`packages/All_Countries_Shared/templates/financial_models/`)
 
