@@ -90,7 +90,7 @@ Each step is a separate pull request with tests. Steps 1–3 come first because 
 
 ## 5. Open questions
 
-1. **Where the engine code is hosted.** The engine is the core asset, but the repository is public today. Whether L0–L3 (or parts of them, such as the jurisdiction packs or solvers) move to a private repository or package is undecided. Data storage and paid-download design are tracked separately.
+1. **Where the engine code is hosted.** Decided in [ADR-002](./adr_002_data_storage_paywall_open_core.md): open-core. L0–L3 move to a private repository; the public repository keeps the showcase, docs, schemas and viewer. ADR-002 also covers data storage and paid downloads.
 2. **Standard pack format.** YAML or JSON with a JSON Schema; decide in step 3.
 3. **IFC output.** Wanted for interoperability with architects' tools; not scheduled.
 4. **Licences.** Any third-party geometry kernel or solver must pass licence review first (see the GPL review item for Sculta).
