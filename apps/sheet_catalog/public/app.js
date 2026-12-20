@@ -396,9 +396,9 @@ async function init() {
     const payload = await res.json();
     state.sheets = payload.sheets;
     state.categories = payload.categories;
-    state.fixtures = payload.fixtures;
+    state.fixtures = payload.fixtures.filter((f) => f.sheets !== false);
     const requestedFixture = new URLSearchParams(window.location.search).get("fixture");
-    state.activeFixture = payload.fixtures.find(f => f.id === requestedFixture)?.id ?? payload.fixtures[0]?.id ?? "sample_g9";
+    state.activeFixture = state.fixtures.find(f => f.id === requestedFixture)?.id ?? state.fixtures[0]?.id ?? "sample_g9";
 
     els.fixtureSelect.replaceChildren();
     for (const fx of state.fixtures) {

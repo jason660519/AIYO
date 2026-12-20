@@ -28,6 +28,8 @@ Open:
 - `http://127.0.0.1:8765/` — 2D CAD Sheet Catalog (79 sheets)
 - `http://127.0.0.1:8765/3d` — Interactive 3D Building Showcase (system isolation, real-time section cuts, June 21 Penrith solar shadows, B1 15/18-bay toggle, bidirectional 2D sheet jump links, GLB export, and optional WebODM drone mesh overlay)
 
+With `--study`, every option whose `design_parameters.json` has `design.ground_parking` (a ground-level EV court, no basement) is listed as `option:<option_id>`, for example `/3d?fixture=option:STH_G8_NB`. The 79 sheets are drawn for the G+9 scheme and are not offered for options.
+
 Or via the standalone launcher:
 
 ```bash
