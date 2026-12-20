@@ -17,6 +17,7 @@ from aiyo_all_countries_shared.drawing import (
 
 from .full79 import PLUGIN_PACKAGE
 from .model import BuildingModel
+from .options import discover_options, read_option
 from .register79 import SHEET_META, sheet_slug
 
 VALID_DISCIPLINES = ("arch", "struct", "civil", "fire", "mech", "land")
@@ -80,6 +81,8 @@ def sample_context(rev: str = "R00") -> SheetContext:
         },
         {
             "address": "64 Union Road (Sample Fixture)",
+            "option_code": "DEMO-G9",
+            "option_title": "Sample apartment G+9",
             "street": "Union Road",
             "locality": "Penrith NSW 2750",
             "lot": "Lot P DP 152527",
@@ -109,6 +112,9 @@ def _context_from_study(study: Path, rev: str) -> SheetContext:
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     model = BuildingModel(json.loads(source.read_text(encoding="utf-8")))
     model.profile = profile
+    if "study" in discover_options(study):
+        option = read_option(study, "study")[1]
+        profile |= {"option_code": option.get("code", ""), "option_title": option["title"]}
     site_model = root / "02_Site_Intelligence" / "existing_site_model" / "existing_site_model.json"
     if site_model.is_file():
         frame = json.loads(site_model.read_text(encoding="utf-8"))["frame"]
@@ -277,6 +283,12 @@ def render(ctx: SheetContext) -> _SimpleSheet:
     return out_path
 
 
+def _revision(value: str) -> str:
+    if not re.fullmatch("R[0-9]{2}", value):
+        raise argparse.ArgumentTypeError("use Rnn, such as R01")
+    return value
+
+
 def run_dev_cli(argv: list[str]) -> int:
     """Dispatch ``list-sheets``, ``preview``, or ``new-sheet`` CLI subcommands."""
     cmd = argv[0]
@@ -345,6 +357,21 @@ def run_dev_cli(argv: list[str]) -> int:
             rev=args.revision,
             study=args.study,
         )
+        return 0
+
+    if cmd == "option-sheets":
+        from aiyo_au_nsw_shared.functions.open_pdf_studio import Chrome
+
+        from .option_sheets import write_option_sheets
+
+        parser = argparse.ArgumentParser(prog="aiyo-draw option-sheets")
+        parser.add_argument("--study", type=Path, required=True)
+        parser.add_argument("--option", required=True, help="option_id from option.json")
+        parser.add_argument("--revision", required=True, type=_revision)
+        parser.add_argument("--no-pdf", action="store_true", help="skip the PDF, which needs Chrome")
+        args = parser.parse_args(rest)
+        renderer = None if args.no_pdf else Chrome(paper_mm=(420, 297))
+        print(write_option_sheets(args.study, args.option, args.revision, renderer))
         return 0
 
     raise DrawingError(f"Unknown dev command: {cmd}")

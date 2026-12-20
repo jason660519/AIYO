@@ -11,7 +11,7 @@ from aiyo_all_countries_shared.georeference import validate_existing_site_model
 from aiyo_all_countries_shared.landscape import LayoutInput, Rect, auto_layout, validate_landscape
 from aiyo_au_nsw_shared.functions.landscape_controls import adg_deep_soil_min_dim, check_landscape
 
-from .options import PREFIX, option_court
+from .options import PREFIX, discover_options, label, option_court, read_option
 from .parking import union_parking
 from .site_frame import penrith_june21_sun_vector, site_rotation
 
@@ -726,6 +726,9 @@ def build_model3d_payload(
         "fixture_id": fixture_id,
         "revision": rev,
         "status": "CONFLICT" if site_model and site_model["conflicts"] else "CONCEPT REVIEW",
+        "label": label(study, read_option(study, fixture_id)[1])
+        if fixture_id in discover_options(study)
+        else str(profile.get("address", "")),
         "address": str(profile.get("address", "")),
         "locality": str(profile.get("locality", "")),
         "lot": str(profile.get("lot", "")),

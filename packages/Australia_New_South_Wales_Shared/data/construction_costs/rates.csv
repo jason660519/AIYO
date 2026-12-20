@@ -1,0 +1,41 @@
+rate_id,item,region,unit,low,high,price_basis,escalate,source_id,locator,notes
+BLD-RES-10-S,"Apartments up to 10 storeys with lift, 60-70 m2 units",Sydney,m2 GFA,4200,5700,2025-Q4,yes,RLB-2026,p.16,"Excludes GST, land, fees, car parking, site works and drainage"
+BLD-RES-10-L,"Apartments up to 10 storeys with lift, 90-120 m2 units",Sydney,m2 GFA,4000,5800,2025-Q4,yes,RLB-2026,p.16,Same exclusions
+BLD-SHOP,Small shops and showrooms,Sydney,m2 GFA,2150,3000,2025-Q4,yes,RLB-2026,p.16,Shell; tenant fit-out excluded
+BLD-BASEMENT,"Basement car park, other than CBD",Sydney,m2 GFA,1580,2450,2025-Q4,yes,RLB-2026,p.16,
+BLD-BALCONY,Apartment balconies,Sydney,m2,1000,1000,2025-Q1,yes,ATLAS-2025,p.9,
+SVC-HYD-10-S,"Hydraulic services, up to 10 storeys, 60-70 m2 units",Sydney,m2 GFA,251,310,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-FIRE-10-S,"Fire protection, up to 10 storeys, 60-70 m2 units",Sydney,m2 GFA,20,84,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-MECH-10-S,"Mechanical services, up to 10 storeys, 60-70 m2 units",Sydney,m2 GFA,245,330,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-LIFT-10-S,"Vertical transport, up to 10 storeys, 60-70 m2 units",Sydney,m2 GFA,174,220,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-BMS-10-S,"Building management, up to 10 storeys, 60-70 m2 units",Sydney,m2 GFA,18,46,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-ELEC-10-S,"Electrical services, up to 10 storeys, 60-70 m2 units",Sydney,m2 GFA,215,303,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-HYD-10-L,"Hydraulic services, up to 10 storeys, 90-120 m2 units",Sydney,m2 GFA,238,285,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-FIRE-10-L,"Fire protection, up to 10 storeys, 90-120 m2 units",Sydney,m2 GFA,20,84,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-MECH-10-L,"Mechanical services, up to 10 storeys, 90-120 m2 units",Sydney,m2 GFA,242,338,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-LIFT-10-L,"Vertical transport, up to 10 storeys, 90-120 m2 units",Sydney,m2 GFA,157,206,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-BMS-10-L,"Building management, up to 10 storeys, 90-120 m2 units",Sydney,m2 GFA,18,46,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-ELEC-10-L,"Electrical services, up to 10 storeys, 90-120 m2 units",Sydney,m2 GFA,198,303,2025-Q4,yes,RLB-2026,p.31,Part of the building rate
+SVC-FIRE-20-S,"Fire protection, 10 to 20 storeys, 60-70 m2 units",Sydney,m2 GFA,78,104,2025-Q4,yes,RLB-2026,p.31,Used for buildings over 25 m effective height
+SVC-FIRE-20-L,"Fire protection, 10 to 20 storeys, 90-120 m2 units",Sydney,m2 GFA,70,88,2025-Q4,yes,RLB-2026,p.31,Used for buildings over 25 m effective height
+EXT-LANDSCAPE,"Dense landscaping around buildings with shrubs, topsoil and grassing",Sydney,m2,210,280,2025-Q4,yes,RLB-2026,p.32,
+EXT-PAVING-CAR,"On-ground car park paving with drainage and kerb, 30 m2 per space",Sydney,car space,6600,9500,2025-Q4,yes,RLB-2026,p.32,
+DEM-BRICK-HOUSE,"Demolition, single or double storey brick house with tiled roof",Sydney,m2,175,280,2025-Q4,yes,RLB-2026,p.33,"Excludes asbestos, after-hours work and restricted sites"
+EV-BOX,"EV charging infrastructure box, up to six cars",Australia,each,5000,7000,not stated,no,SOLARQUOTES-EV,Apartments page,Page refuses automated access; figure read from a search extract
+EV-CONNECTION,"EV charger and connection, per car",Australia,each,2000,3000,not stated,no,SOLARQUOTES-EV,Apartments page,Page refuses automated access; figure read from a search extract
+PCT-CONTINGENCY,Construction contingency,Sydney,% of construction,5,5,2025-Q1,no,ATLAS-2025,p.9,
+PCT-PROF-FEES,Professional and application fees,Sydney,% of construction,9,9,2025-Q1,no,ATLAS-2025,p.9,
+PCT-DEV-MGMT,Development management fee,Sydney,% of construction,1,1,2025-Q1,no,ATLAS-2025,p.9,
+PCT-SALES-RES,"Sales commission, residential",Sydney,% of gross sales,2.5,2.5,2025-Q1,no,ATLAS-2025,p.9,
+PCT-SALES-NONRES,"Sales commission, non-residential",Sydney,% of gross sales,2,2,2025-Q1,no,ATLAS-2025,p.9,
+PCT-MARKETING,Marketing,Sydney,% of gross sales,0.5,0.5,2025-Q1,no,ATLAS-2025,p.9,
+LEGAL-UNIT,Legal cost on sales,Sydney,dwelling,1500,1500,2025-Q1,no,ATLAS-2025,p.9,
+FIN-INTEREST,"Development finance rate, per year",NSW,%,7,9.9,2023 to 2025,no,ATLAS-2025;CIE-2025,Atlas p.9; CIE Table 2.1,Low from Atlas 2025 and high from CIE for 2023
+PCT-LSL,NSW long service levy,NSW,% of cost incl. GST,0.25,0.25,2026-Q4,no,LSL-NSW,Levy rate,Applies to works of $250000 or more
+DA-FEE-BASE,DA fee base for estimated cost over $10 million,NSW,each,22009,22009,2026-27,no,DPHI-FEES-2026,Item 2.1,
+DA-FEE-RATE,DA fee per $1000 over $10 million,NSW,$1000,1.19,1.19,2026-27,no,DPHI-FEES-2026,Item 2.1,
+S711-DISTRICT-OS,"s7.11 district open space, multi-unit and shop top",Penrith,dwelling,5092,5092,2026-Q4,no,PCC-RATES-2026,p.2,"Plus 1% administration"
+S711-LOCAL-OS,"s7.11 local open space, multi-unit and shop top",Penrith,dwelling,1842,1842,2026-Q4,no,PCC-RATES-2026,p.2,"Plus 1% administration"
+S711-CULTURAL,"s7.11 cultural facilities, multi-unit and shop top",Penrith,dwelling,615,615,2026-Q4,no,PCC-RATES-2026,p.2,
+HPC-RES,"Housing and Productivity Contribution, medium or high density",Greater Sydney,new dwelling,10000,10000,2026-07,no,HPC-ORDER-2024,Schedule 1,Affordable housing managed by a registered CHP is exempt
+HPC-COM,"Housing and Productivity Contribution, commercial",Greater Sydney,m2 new GFA,30,30,2026-07,no,HPC-ORDER-2024,Schedule 1,

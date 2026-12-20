@@ -36,7 +36,7 @@ def test_catalog_payload_lists_79_sheets_and_both_fixtures() -> None:
     for sheet in payload["sheets"]:
         assert sheet["sheet_id"]
         assert sheet["title_en"]
-        assert sheet["title_zh"]
+        assert "title_zh" not in sheet  # deliverables are in English
         assert sheet["category"] in payload["categories"]
         assert sheet["filename"].endswith(".svg")
 
@@ -159,13 +159,13 @@ def test_render_sheet_svg_sample_and_generic_fixture() -> None:
     svg_site, fname_site = render_sheet_svg("A-040", "sample_g9")
     root_site = ET.fromstring(svg_site)
     assert root_site.attrib["viewBox"] == "0 0 841 594"
-    assert fname_site.startswith("A-040_") and fname_site.endswith(".svg")
+    assert fname_site == "64-Union-Rd-Sample-Fixture-Penrith_DEMO-G9_A-040_Proposed-Site-Plan-and-Setbacks_R00.svg"
     assert "CONCEPT REVIEW" in svg_site
 
     svg_g5, fname_g5 = render_sheet_svg("A-151", "generic_g5")
     root_g5 = ET.fromstring(svg_g5)
     assert root_g5.attrib["viewBox"] == "0 0 841 594"
-    assert fname_g5.startswith("A-151_") and fname_g5.endswith(".svg")
+    assert "_DEMO-G5_A-151_" in fname_g5 and fname_g5.endswith(".svg")
 
 
 def test_render_sheet_svg_unknown_sheet_raises_key_error() -> None:
@@ -177,8 +177,8 @@ def test_build_bundle_zip_contains_svgs_and_register() -> None:
     data = build_bundle_zip(["A-040", "A-151"], fixture_id="sample_g9")
     with zipfile.ZipFile(io.BytesIO(data), "r") as zf:
         names = zf.namelist()
-        assert any(n.startswith("A-040_") and n.endswith(".svg") for n in names)
-        assert any(n.startswith("A-151_") and n.endswith(".svg") for n in names)
+        assert any("_A-040_" in n and n.endswith(".svg") for n in names)
+        assert any("_A-151_" in n and n.endswith(".svg") for n in names)
         assert "sheet_register.json" in names
         reg = json.loads(zf.read("sheet_register.json").decode("utf-8"))
         assert reg["count"] == 2

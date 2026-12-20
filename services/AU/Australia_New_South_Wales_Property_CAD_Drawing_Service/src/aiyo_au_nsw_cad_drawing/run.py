@@ -26,18 +26,17 @@ from .check import PDFCheck, bind, check_dimensions, check_refs
 from .exchange import dxf
 from .full79 import build_full79
 from .model import Stack
+from .naming import drawing_stem, sheet_filename
 from .register79 import sheet_slug
 from .sheets import build
 
 
+G9_CODE = "APT-G9-B1"  # the 79-sheet register is drawn for this scheme only
+
+
 def _study_prefix(profile: dict) -> str:
-    """Build a human-readable ASCII prefix for 79-sheet review artifacts."""
-    raw = str(profile.get("address", "Study"))
-    raw = re.sub(r"\bRoad\b", "Rd", raw, flags=re.IGNORECASE)
-    raw = re.sub(r"\bStreet\b", "St", raw, flags=re.IGNORECASE)
-    raw = re.sub(r"\bAvenue\b", "Ave", raw, flags=re.IGNORECASE)
-    slug = re.sub(r"[^A-Za-z0-9]+", "_", raw).strip("_") or "Study"
-    return f"{slug}_G9_Apartment"
+    """Address and option fields that open every 79-sheet file name."""
+    return drawing_stem(profile, profile.get("option_code") or G9_CODE)
 
 
 def digest(path):
@@ -130,7 +129,7 @@ def draw(
         paths = []
         for p in pages:
             svg_name = (
-                f"{p.view.sheet}_{sheet_slug(p.view.sheet)}_{rev}.svg"
+                sheet_filename(profile, profile.get("option_code") or G9_CODE, p.view.sheet, sheet_slug(p.view.sheet), rev)
                 if register_size == 79
                 else f"APT_G9_{p.view.sheet}_{rev}.svg"
             )
@@ -231,7 +230,7 @@ def draw(
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("list-sheets", "preview", "new-sheet", "serve"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("list-sheets", "preview", "new-sheet", "serve", "option-sheets"):
         from .cli_dev import run_dev_cli
 
         raise SystemExit(run_dev_cli(sys.argv[1:]))

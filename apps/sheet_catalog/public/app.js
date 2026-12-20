@@ -30,7 +30,6 @@ const els = {
   sheetList: document.getElementById("sheet-list"),
   activeSheetId: document.getElementById("active-sheet-id"),
   activeTitleEn: document.getElementById("active-title-en"),
-  activeTitleZh: document.getElementById("active-title-zh"),
   activeScalePill: document.getElementById("active-scale-pill"),
   renderTimePill: document.getElementById("render-time-pill"),
   activeRegTags: document.getElementById("active-reg-tags"),
@@ -69,7 +68,6 @@ function getFilteredSheets() {
     const haystack = [
       sheet.sheet_id,
       sheet.title_en,
-      sheet.title_zh,
       sheet.category,
       sheet.discipline,
       ...sheet.regulations,
@@ -80,16 +78,23 @@ function getFilteredSheets() {
   });
 }
 
+const NO_DRAWINGS = "No drawings generated for this option yet";
+
 function updateFixtureStatus() {
   const fx = state.fixtures.find((item) => item.id === state.activeFixture);
   if (!fx) {
     els.statusFixture.textContent = "—";
     return;
   }
-  document.querySelector('a[href^="/3d"]').href = `/3d?fixture=${encodeURIComponent(fx.id)}`;
-  const s = fx.summary;
-  els.statusFixture.textContent =
-    `${s.address} · Site ${s.site_area_m2} m² · ${s.footprint} · ${s.levels} lvls · ${s.units} units · H ${s.height_m} m`;
+  const link = document.querySelector('a[href^="/3d"]');
+  link.href = `/3d?fixture=${encodeURIComponent(fx.id)}`;
+  link.style.display = fx.has_3d ? "" : "none";
+  document.title = `${fx.label} — Drawings`;
+  document.getElementById("option-name").textContent = fx.label;
+  const f = fx.summary;
+  els.statusFixture.textContent = f
+    ? `${fx.label} · Site ${f.site_area_m2} m² · ${f.levels} levels · ${f.units} homes · H ${f.height_m} m`
+    : fx.label;
 }
 
 function renderCategories() {
@@ -123,7 +128,7 @@ function renderSheetList() {
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-list";
-    empty.textContent = "No matching sheets.";
+    empty.textContent = state.sheets.length ? "No matching sheets." : NO_DRAWINGS;
     els.sheetList.appendChild(empty);
     return;
   }
@@ -168,11 +173,7 @@ function renderSheetList() {
     enDiv.className = "sheet-card-en";
     enDiv.textContent = sheet.title_en;
 
-    const zhDiv = document.createElement("div");
-    zhDiv.className = "sheet-card-zh";
-    zhDiv.textContent = sheet.title_zh;
-
-    body.append(top, enDiv, zhDiv);
+    body.append(top, enDiv);
     row.append(checkbox, body);
     row.addEventListener("click", () => {
       loadSheet(sheet.sheet_id);
@@ -212,7 +213,6 @@ function setZoom(nextZoom) {
 function updateActiveHeader(sheet, elapsedMs) {
   els.activeSheetId.textContent = sheet.sheet_id;
   els.activeTitleEn.textContent = sheet.title_en;
-  els.activeTitleZh.textContent = sheet.title_zh;
   els.activeScalePill.textContent = sheet.scale_label;
   els.renderTimePill.textContent = elapsedMs != null ? `${Math.round(elapsedMs)} ms` : "—";
   els.activeRegTags.replaceChildren();
@@ -241,6 +241,9 @@ async function loadSheet(sheetId) {
       throw new Error(`HTTP ${res.status}`);
     }
     const svgText = await res.text();
+    if (state.activeSheetId !== sheetId || !state.sheets.includes(sheet)) {
+      return;
+    }
     const parser = new DOMParser();
     const doc = parser.parseFromString(svgText, "image/svg+xml");
     const parseErr = doc.querySelector("parsererror");
@@ -263,10 +266,8 @@ async function loadSheet(sheetId) {
 function wireEvents() {
   els.fixtureSelect.addEventListener("change", () => {
     state.activeFixture = els.fixtureSelect.value;
-    updateFixtureStatus();
-    if (state.activeSheetId) {
-      loadSheet(state.activeSheetId);
-    }
+    history.replaceState(null, "", `/?fixture=${encodeURIComponent(state.activeFixture)}`);
+    loadFixture(state.activeSheetId).catch((err) => showMessage(`Failed to load drawings: ${err.message}`, true));
   });
 
   els.searchInput.addEventListener("input", () => {
@@ -386,43 +387,68 @@ function wireEvents() {
   });
 }
 
-async function init() {
-  wireEvents();
-  try {
-    const res = await fetch("/api/sheets");
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-    const payload = await res.json();
-    state.sheets = payload.sheets;
-    state.categories = payload.categories;
-    state.fixtures = payload.fixtures.filter((f) => f.sheets !== false);
-    const requestedFixture = new URLSearchParams(window.location.search).get("fixture");
-    state.activeFixture = state.fixtures.find(f => f.id === requestedFixture)?.id ?? state.fixtures[0]?.id ?? "sample_g9";
-
-    els.fixtureSelect.replaceChildren();
-    for (const fx of state.fixtures) {
+function fillFixtureSelect() {
+  els.fixtureSelect.replaceChildren();
+  for (const name of [...new Set(state.fixtures.map((f) => f.group))]) {
+    const group = document.createElement("optgroup");
+    group.label = name;
+    for (const fx of state.fixtures.filter((f) => f.group === name)) {
       const opt = document.createElement("option");
       opt.value = fx.id;
-      opt.textContent = fx.label;
-      els.fixtureSelect.appendChild(opt);
+      opt.textContent = `${fx.label} (${fx.sheet_count ? `${fx.sheet_count} drawings` : "no drawings yet"})`;
+      group.appendChild(opt);
     }
-    els.fixtureSelect.value = state.activeFixture;
-    updateFixtureStatus();
-    renderCategories();
-    updateSelectionUI();
+    els.fixtureSelect.appendChild(group);
+  }
+}
 
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get("sheet");
-    const initial =
-      state.sheets.find((s) => s.sheet_id === requested)?.sheet_id ??
-      state.sheets[0]?.sheet_id;
-    renderSheetList();
-    if (initial) {
-      await loadSheet(initial);
-    } else {
-      showMessage("No registered sheet plugins found.", true);
-    }
+// The list always belongs to the selected option. It never falls back to another scheme's sheets.
+async function loadFixture(wantedSheet) {
+  const asked = state.activeFixture;
+  const res = await fetch(`/api/sheets${asked ? `?fixture=${encodeURIComponent(asked)}` : ""}`);
+  const payload = await res.json();
+  if (!res.ok) {
+    throw new Error(payload.error || `HTTP ${res.status}`);
+  }
+  if (state.activeFixture !== asked) {
+    return;
+  }
+  state.fixtures = payload.fixtures;
+  state.activeFixture = payload.fixture;
+  state.sheets = payload.sheets;
+  state.categories = payload.categories;
+  state.activeCategory = "All";
+  state.activeSheetId = null;
+  state.selected.clear();
+  document.getElementById("status-paper").textContent = payload.paper;
+  fillFixtureSelect();
+  els.fixtureSelect.value = state.activeFixture;
+  updateFixtureStatus();
+  renderCategories();
+  updateSelectionUI();
+  renderSheetList();
+  const first = state.sheets.find((s) => s.sheet_id === wantedSheet) ?? state.sheets[0];
+  if (first) {
+    await loadSheet(first.sheet_id);
+    return;
+  }
+  els.svgWrapper.replaceChildren();
+  state.activeSvgText = null;
+  els.btnDownloadSvg.disabled = true;
+  els.activeSheetId.textContent = "—";
+  els.activeTitleEn.textContent = "No drawings";
+  els.activeScalePill.textContent = "—";
+  els.renderTimePill.textContent = "—";
+  els.activeRegTags.replaceChildren();
+  showMessage(NO_DRAWINGS);
+}
+
+async function init() {
+  wireEvents();
+  const params = new URLSearchParams(window.location.search);
+  state.activeFixture = params.get("fixture");
+  try {
+    await loadFixture(params.get("sheet"));
   } catch (err) {
     showMessage(`Failed to load catalog: ${err.message}`, true);
   }

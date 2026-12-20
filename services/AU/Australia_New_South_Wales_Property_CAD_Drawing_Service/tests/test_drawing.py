@@ -288,7 +288,7 @@ def test_semantic_filenames():
     assert len(slugs) == 79
     assert len(set(slugs)) == 79
     assert all(re.fullmatch(r"[A-Za-z0-9_]+", s) and 1 <= len(s) <= 52 for s in slugs)
-    assert _study_prefix({"address": "64 Union Road"}) == "64_Union_Rd_G9_Apartment"
+    assert _study_prefix({"address": "64 Union Road"}) == "64-Union-Rd_APT-G9-B1"
 
 
 def test_plugin_discovery_and_dev_cli(tmp_path):

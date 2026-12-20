@@ -1,0 +1,9 @@
+{
+  "series_id": "A2333676X",
+  "series": "ABS 6427.0 Table 17, 3019 Other residential building construction, New South Wales",
+  "page": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/producer-price-indexes-australia/latest-release",
+  "index": {"2025-03": 156.1, "2025-12": 160.0, "2026-09": 164.2},
+  "applied_quarter": "2026-09",
+  "threshold_pct": 2.0,
+  "checked_on": "2026-12-20"
+}

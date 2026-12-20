@@ -65,6 +65,16 @@ flowchart TD
   - `QA/` — Automated checks, reconciliation logs, and review sign-offs
 - **Review Gate**: Inspect sheets in Chrome at print scale against known dimensions, north orientation, and revision stamp before issue.
 
+## Which Drawings an Option Gets
+
+| Option | Drawings | Command |
+| --- | --- | --- |
+| G+9 apartment (`APT-G9-B1`) | 79-sheet register, `register79.py` and `sheets/arch/` | `aiyo-draw "$STUDY" --revision Rnn --register 79` |
+| Option with a ground-level EV court and no basement | Six A3 concept sheets, `option_sheets.py` | `aiyo-draw option-sheets --study "$STUDY" --option <option_id> --revision Rnn` |
+| Any other option | None yet; the web catalogue says so | - |
+
+The register's sheets hold G+9 text and geometry, so they must not be used for another option. Names follow the [option and drawing rule](../../../../CONTRIBUTING.md#development-options--drawings).
+
 ## Related Modules
 
 - Shared intake model: [`packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py`](../../../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/intake/domain.py)

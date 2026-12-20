@@ -9,14 +9,17 @@ from aiyo_all_countries_shared.drawing import DrawingError, Publication
 
 class Chrome:
     def __init__(
-        self, binary="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        self,
+        binary="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        paper_mm=(841, 594),
     ):
         self.binary = binary
+        self.paper_mm = paper_mm
 
     def render(self, sources, output):
         html = output.with_suffix(".html")
         html.write_text(
-            '<meta charset="utf-8"><style>@page{size:841mm 594mm;margin:0}body{margin:0}svg{display:block;break-before:page}svg:first-child{break-before:auto}</style><body>'
+            f'<meta charset="utf-8"><style>@page{{size:{self.paper_mm[0]}mm {self.paper_mm[1]}mm;margin:0}}' + 'body{margin:0}svg{display:block;break-before:page}svg:first-child{break-before:auto}</style><body>'
             + "".join(p.read_text() for p in sources)
         )
         try:

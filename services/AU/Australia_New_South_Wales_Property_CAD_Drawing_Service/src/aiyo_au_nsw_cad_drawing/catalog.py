@@ -17,7 +17,8 @@ from aiyo_all_countries_shared.drawing import REGISTRY, DrawingError, SheetConte
 from .cli_dev import _context_from_study, sample_context
 from .full79 import PLUGIN_PACKAGE
 from .model import BuildingModel
-from .options import PREFIX, discover_options, option_context
+from .naming import option_label, sheet_filename
+from .options import PREFIX, discover_options, has_3d, label, option_context, read_option, sheet_register
 from .model3d import build_model3d_payload, load_site_model, resolve_study_assets
 from .register79 import SHEET_META, sheet_slug
 
@@ -64,13 +65,13 @@ def _sheet_category(sheet_id: str) -> str:
     return "Civil & Services"
 
 
-def _sheet_filename(sheet_id: str, title_en: str, rev: str) -> tuple[str, str]:
+def _sheet_filename(sheet_id: str, title_en: str, rev: str, profile: dict) -> tuple[str, str]:
     slug = (
         sheet_slug(sheet_id)
         if sheet_id in SHEET_META
         else re.sub(r"[^A-Za-z0-9]+", "_", title_en).strip("_")[:52] or "Sheet"
     )
-    return slug, f"{sheet_id}_{slug}_{rev}.svg"
+    return slug, sheet_filename(profile, profile.get("option_code", ""), sheet_id, slug, rev)
 
 
 def generic_g5_context(rev: str = "R00") -> SheetContext:
@@ -110,6 +111,8 @@ def generic_g5_context(rev: str = "R00") -> SheetContext:
         },
         {
             "address": "Generic G+5 Test Site (20 x 40 m)",
+            "option_code": "DEMO-G5",
+            "option_title": "Generic apartment G+5",
             "street": "Sample Avenue",
             "locality": "Sydney NSW 2000",
             "lot": "Lot 1 DP 999999",
@@ -165,31 +168,85 @@ def _ensure_discovered() -> None:
     REGISTRY.discover(PLUGIN_PACKAGE)
 
 
-def build_catalog_payload(rev: str = "R00", study: Path | None = None) -> dict:
-    """Return JSON-serializable catalog metadata for all registered sheets."""
+def _demo(fixture_id: str, ctx: SheetContext, count: int) -> dict:
+    p = ctx.model.profile
+    name = option_label(p, p["option_code"], p["option_title"])
+    return {"id": fixture_id, "group": "Demo", "sheet_count": count, "has_3d": True, **_fixture_summary(name, ctx)}
+
+
+def _case_fixtures(study: Path, rev: str, count: int) -> list[dict]:
+    """The study's options, G+9 first. An option without drawings or a model is still listed, and says so."""
+    options = discover_options(study)
+    rows = []
+    if "study" not in options:
+        ctx = _context_from_study(study, rev)
+        rows.append({"id": "study", "group": "Case options", "sheet_count": count, "has_3d": True,
+                     **_fixture_summary(option_label(ctx.model.profile, "", study.name), ctx)})
+    for fixture_id in sorted(options, key=lambda i: (i != "study", i)):
+        path, option = read_option(study, fixture_id)
+        name = label(study, option)
+        row = {"id": fixture_id, "group": "Case options", "label": name, "summary": None}
+        if fixture_id == "study":
+            row |= {"sheet_count": count, "has_3d": True, **_fixture_summary(name, _context_from_study(study, rev))}
+        else:
+            drawn = sheet_register(path)
+            row |= {"sheet_count": len(drawn[1]["sheets"]) if drawn else 0, "has_3d": has_3d(path, option)}
+            if row["has_3d"]:
+                row |= _fixture_summary(name, option_context(study, fixture_id, rev))
+        rows.append(row)
+    return rows
+
+
+def _option_sheets(study: Path, fixture_id: str) -> tuple[list[dict], str, str]:
+    path, _ = read_option(study, fixture_id)
+    drawn = sheet_register(path)
+    if drawn is None:
+        return [], "", ""
+    register = drawn[1]
+    rows = [
+        {
+            "sheet_id": s["sheet_id"],
+            "discipline": "arch",
+            "jurisdiction": "au-nsw",
+            "scale": s["scale"],
+            "scale_label": f"1:{s['scale']}" if s["scale"] else "NTS",
+            "title_en": s["title_en"],
+            "category": s["category"],
+            "regulations": [],
+            "author": "",
+            "slug": Path(s["file"]).stem,
+            "filename": Path(s["file"]).name,
+        }
+        for s in register["sheets"]
+    ]
+    return rows, register["revision"], register["paper"]
+
+
+def build_catalog_payload(rev: str = "R00", study: Path | None = None, fixture_id: str | None = None) -> dict:
+    """Return the fixtures and the sheets of one of them. An option lists only its own drawings."""
     with _RENDER_LOCK:
         _ensure_discovered()
         plugins = REGISTRY.list_plugins()
 
-    fixtures = [
-        {"id": "sample_g9", **_fixture_summary("64 Union Rd Sample — G+9", sample_context(rev))},
-        {
-            "id": "generic_g5",
-            **_fixture_summary("Generic Case-Agnostic — G+5 (20×40 m)", generic_g5_context(rev)),
-        },
-    ]
-    if study is not None:
-        fixtures.append(
-            {
-                "id": "study",
-                **_fixture_summary(f"Local Study — {study.name}", _context_from_study(study, rev)),
-            }
-        )
-
-        for option_id in discover_options(study):
-            ctx = option_context(study, option_id, rev)
-            # The 79-sheet register is drawn for the G+9 scheme, so an option has no sheets of its own here.
-            fixtures.append({"id": option_id, "sheets": False, **_fixture_summary(f"Option — {ctx.model.profile['option_title']}", ctx)})
+    demos = [_demo("sample_g9", sample_context(rev), len(plugins)), _demo("generic_g5", generic_g5_context(rev), len(plugins))]
+    fixtures = (_case_fixtures(study, rev, len(plugins)) if study is not None else []) + demos
+    fixture_id = fixture_id or fixtures[0]["id"]
+    if fixture_id not in {f["id"] for f in fixtures}:
+        raise KeyError(f"Unknown fixture '{fixture_id}'")
+    if fixture_id.startswith(PREFIX):
+        rows, drawn_rev, paper = _option_sheets(study, fixture_id)
+        present = {r["category"] for r in rows}
+        return {
+            "fixture": fixture_id,
+            "count": len(rows),
+            "revision": drawn_rev,
+            "paper": paper,
+            "has_3d": True,
+            "fixtures": fixtures,
+            "categories": [c for c in CATEGORY_ORDER if c in present],
+            "sheets": rows,
+        }
+    profile = get_fixture_context(fixture_id, rev=rev, study=study).model.profile or {}
 
     sheets = []
     present_cats: set[str] = set()
@@ -197,7 +254,7 @@ def build_catalog_payload(rev: str = "R00", study: Path | None = None) -> dict:
         meta = p.meta
         cat = _sheet_category(meta.sheet_id)
         present_cats.add(cat)
-        slug, filename = _sheet_filename(meta.sheet_id, meta.title_en, rev)
+        slug, filename = _sheet_filename(meta.sheet_id, meta.title_en, rev, profile)
         sheets.append(
             {
                 "sheet_id": meta.sheet_id,
@@ -206,7 +263,6 @@ def build_catalog_payload(rev: str = "R00", study: Path | None = None) -> dict:
                 "scale": meta.scale,
                 "scale_label": f"1:{meta.scale}" if meta.scale else "NTS",
                 "title_en": meta.title_en,
-                "title_zh": meta.title_zh,
                 "category": cat,
                 "regulations": list(meta.regulations),
                 "author": meta.author,
@@ -217,8 +273,10 @@ def build_catalog_payload(rev: str = "R00", study: Path | None = None) -> dict:
 
     categories = [cat for cat in CATEGORY_ORDER if cat in present_cats]
     return {
+        "fixture": fixture_id,
         "count": len(sheets),
         "revision": rev,
+        "paper": "A1 landscape (841 × 594 mm)",
         "has_3d": True,
         "fixtures": fixtures,
         "categories": categories,
@@ -234,7 +292,14 @@ def render_sheet_svg(
 ) -> tuple[str, str]:
     """Render one registered sheet to SVG text and return ``(svg_text, filename)``."""
     if fixture_id.startswith(PREFIX):
-        raise KeyError("The sheet register does not cover development options; open them in /3d")
+        drawn = sheet_register(read_option(study, fixture_id)[0]) if study is not None else None
+        row = next((s for s in drawn[1]["sheets"] if s["sheet_id"] == sheet_id), None) if drawn else None
+        if row is None:
+            raise KeyError(f"No drawing {sheet_id} for '{fixture_id}'")
+        path = (drawn[0] / row["file"]).resolve()
+        if not path.is_relative_to(drawn[0].resolve()):
+            raise KeyError(f"Invalid drawing path for {sheet_id}")
+        return path.read_text(encoding="utf-8"), path.name
     ctx = get_fixture_context(fixture_id, rev=rev, study=study)
     with _RENDER_LOCK:
         _ensure_discovered()
@@ -243,7 +308,7 @@ def render_sheet_svg(
         except DrawingError as exc:
             raise KeyError(str(exc)) from exc
         page = plugin.render(ctx)
-        _, filename = _sheet_filename(plugin.meta.sheet_id, plugin.meta.title_en, rev)
+        _, filename = _sheet_filename(plugin.meta.sheet_id, plugin.meta.title_en, rev, ctx.model.profile or {})
         with TemporaryDirectory() as tmp:
             svg_path = Path(tmp) / filename
             page.save(svg_path)
@@ -262,32 +327,26 @@ def build_bundle_zip(
     if not cleaned:
         raise ValueError("Select at least one sheet ID to export.")
 
-    ctx = get_fixture_context(fixture_id, rev=rev, study=study)
+    catalog = build_catalog_payload(rev, study, fixture_id)
+    titles = {s["sheet_id"]: s for s in catalog["sheets"]}
+    name = next(f["label"] for f in catalog["fixtures"] if f["id"] == fixture_id)
     register_entries = []
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
         for sid in cleaned:
             svg_text, filename = render_sheet_svg(sid, fixture_id=fixture_id, rev=rev, study=study)
             zf.writestr(filename, svg_text.encode("utf-8"))
-            with _RENDER_LOCK:
-                plugin = REGISTRY.get(sid)
             register_entries.append(
-                {
-                    "sheet_id": plugin.meta.sheet_id,
-                    "title_en": plugin.meta.title_en,
-                    "title_zh": plugin.meta.title_zh,
-                    "scale": plugin.meta.scale,
-                    "filename": filename,
-                }
+                {"sheet_id": sid, "title_en": titles[sid]["title_en"], "scale": titles[sid]["scale"], "filename": filename}
             )
         zf.writestr(
             "sheet_register.json",
             json.dumps(
                 {
                     "fixture": fixture_id,
-                    "revision": rev,
+                    "revision": catalog["revision"],
                     "status": "CONCEPT REVIEW",
-                    "address": (ctx.model.profile or {}).get("address", ""),
+                    "option": name,
                     "count": len(register_entries),
                     "sheets": register_entries,
                 },
@@ -380,7 +439,12 @@ def create_server(
                 return
 
             if path == "/api/sheets":
-                self._send_json(build_catalog_payload(rev=rev, study=study))
+                try:
+                    payload = build_catalog_payload(rev, study, query.get("fixture", [None])[0])
+                except KeyError as exc:
+                    self._send_json({"error": str(exc)}, status=404)
+                    return
+                self._send_json(payload)
                 return
 
             if path == "/api/model3d":
@@ -446,11 +510,12 @@ def create_server(
             if path.startswith("/api/sheets/") and path.endswith(".svg"):
                 sheet_id = unquote(path.removeprefix("/api/sheets/").removesuffix(".svg")).strip()
                 fixture_id = query.get("fixture", ["sample_g9"])[0]
-                try:
-                    get_fixture_context(fixture_id, rev=rev, study=study)
-                except KeyError as exc:
-                    self._send_json({"error": str(exc)}, status=400)
-                    return
+                if not fixture_id.startswith(PREFIX):
+                    try:
+                        get_fixture_context(fixture_id, rev=rev, study=study)
+                    except KeyError as exc:
+                        self._send_json({"error": str(exc)}, status=400)
+                        return
                 try:
                     svg_text, filename = render_sheet_svg(
                         sheet_id, fixture_id=fixture_id, rev=rev, study=study
