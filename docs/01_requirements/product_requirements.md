@@ -3,8 +3,8 @@ doc_type: product_requirements
 id: PRD-001
 title: AIYO Property Product Requirements
 status: Draft
-version: "1.0"
-updated_at: "2026-12-18"
+version: "1.1"
+updated_at: "2026-12-21"
 related: "../00_management/documentation_map.md"
 ---
 
@@ -62,6 +62,7 @@ Status uses the three independent dimensions defined in [CONTRIBUTING.md](../../
 | [AU NSW Property CAD Drawing Service](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/README.md) | Unknown | Unknown | Draft | The README states scaffold; the core preview lives in the shared package |
 | Taiwan, Taipei City: [feasibility](https://github.com/jason660519/aiyo-engine/blob/main/services/TW/Taiwan_Taipei_City_Property_Feasibility_Report_Service/README.md), [CAD drawing](https://github.com/jason660519/aiyo-engine/blob/main/services/TW/Taiwan_Taipei_City_Property_CAD_Drawing_Service/README.md), [development application](https://github.com/jason660519/aiyo-engine/blob/main/services/TW/Taiwan_Taipei_City_Property_Development_Application_Service/README.md) | Proposed | Undecided | Draft | README status table; each folder holds its README only |
 | [US Structural Design Service](https://github.com/jason660519/aiyo-engine/blob/main/services/US/structural_design_service/README.md) | Proposed | Undecided | Draft | README status table; a reference library with no code |
+| [AI Building Lifecycle Platform](building_lifecycle.md) | Proposed | Under Consideration | Draft | Service placement agreed. Pilot scope and delivery remain open. |
 
 Shared code the services import:
 
