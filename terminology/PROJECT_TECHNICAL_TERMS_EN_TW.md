@@ -190,7 +190,7 @@ Vocabulary for the project itself: the hierarchy from project to case study, the
 - **Abbreviation** — none
 - **Meaning** — The identifier of one output version. Reruns do not duplicate work, and the repository uses a sha256 revision convention.
 - **意義** — 單一輸出版本的識別碼；重跑不會重複產出，儲存庫採 sha256 版次慣例。
-- **Source** — [da_document_generation_architecture.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/docs/da_document_generation_architecture.md) requirement N1
+- **Source** — [da_document_generation_architecture.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/docs/da_document_generation_architecture.md) requirement N1
 - **Scope / Status** — Project · Draft
 
 <a id="database"></a><a id="database-zh"></a>
@@ -200,7 +200,7 @@ Vocabulary for the project itself: the hierarchy from project to case study, the
 - **Abbreviation** — none
 - **Meaning** — A local index such as SQLite, added when cross-study queries recur. It is rebuilt from the sources, written only by the integrator, and never written concurrently.
 - **意義** — 跨案查詢反覆出現時才建立的本機索引（如 SQLite）；由來源重建、僅由整合者寫入，且不得並行寫入。
-- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) section 6
+- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) section 6
 - **Scope / Status** — Project · Draft
 
 <a id="hook"></a><a id="hook-zh"></a>
@@ -210,7 +210,7 @@ Vocabulary for the project itself: the hierarchy from project to case study, the
 - **Abbreviation** — none
 - **Meaning** — A check that runs at a defined moment: on input save, before build, after build and before issue. Hooks flag stale results and stop on missing data, duplicate IDs or broken levels.
 - **意義** — 在特定時點執行的檢查：參數儲存時、生成前、生成後與發行前；用來標記失效結果，並在資料缺漏、代碼重複或斷層時停止。
-- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) proposed hooks
+- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) proposed hooks
 - **Scope / Status** — Project · Draft
 
 <a id="skill"></a><a id="skill-zh"></a>
@@ -220,7 +220,7 @@ Vocabulary for the project itself: the hierarchy from project to case study, the
 - **Abbreviation** — none
 - **Meaning** — A cross-agent operating procedure stored as a SKILL.md file. Each recipe states its trigger, required inputs, ordered calls, stop conditions, evidence and reviewer.
 - **意義** — 以 SKILL.md 儲存的跨代理作業程序；每個程序須載明觸發情境、必要輸入、呼叫順序、停止條件、證據與複核人。
-- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) proposed skills
+- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) proposed skills
 - **Scope / Status** — Project · Draft
 
 <a id="regression"></a><a id="regression-zh"></a>
@@ -230,5 +230,5 @@ Vocabulary for the project itself: the hierarchy from project to case study, the
 - **Abbreviation** — none
 - **Meaning** — A test that replays a past failure so a fix can be proven. A fix is promoted only after replaying a failure and a second case.
 - **意義** — 重現過往錯誤以證明修正有效的測試；必須先重現錯誤並通過第二個案例，修正才會被共用。
-- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) proposed skills
+- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) proposed skills
 - **Scope / Status** — Project · Draft

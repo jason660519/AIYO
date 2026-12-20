@@ -27,10 +27,3 @@ if touched '^case_studies/|^scripts/ci/(check_case_study|rules/)'; then
   python3 scripts/ci/check_case_study_names.py --changed-only --base origin/main
 fi
 
-if touched '^(packages|services)/.*\.(py|json|toml|csv|xlsx)$|^pyproject\.toml$|^uv\.lock$'; then
-  uv run --all-packages python -m pytest -q \
-    packages/All_Countries_Shared/tests \
-    packages/Australia_New_South_Wales_Shared/tests \
-    services/AU/Australia_New_South_Wales_Property_Development_Application_Service/tests \
-    services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/tests
-fi

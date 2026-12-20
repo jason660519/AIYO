@@ -4,6 +4,7 @@
 !*/
 !/.gitignore
 !/*.md
+!/LICENSE
 !/.github/workflows/*.yml
 !/.githooks/*
 !/.agents/skills/**/*.md

@@ -44,9 +44,9 @@ AIYO answers that first question quickly and shows its working. Every figure is 
 ## Engineering standards
 
 - **Traceable data.** Every landmark carries its source and confidence. Survey and cadastre coordinate systems are never mixed without a datum transform.
-- **Mistakes become tests.** Each modelling error found so far is recorded in a [pitfalls register](docs/04_quality/3d_pitfalls_register.md) and guarded by an automated test.
+- **Mistakes become tests.** Each modelling error found so far is recorded in a pitfalls register and guarded by an automated test.
 - **Continuous integration.** More than 400 automated tests, plus a visual diff of every changed drawing sheet on each pull request.
-- **Modular services.** Site modelling, drawing, feasibility reporting and development application services are independent. They share code only through `packages/` and exchange data through JSON contracts.
+- **Modular services.** Site modelling, drawing, feasibility reporting and development application services are independent. They share code only through shared packages and exchange data through JSON contracts.
 
 ## Scope and limitations
 
@@ -54,38 +54,25 @@ AIYO provides concept-stage screening, not certainty. It is not legal, planning,
 
 ## Repository layout
 
+This public repository holds the product documentation, architecture decisions, database schemas and public reference material. The engine itself (drawing, feasibility, site model and development application services, and the 3D viewer) lives in a private repository; see [ADR-002](docs/03_architecture/adr_002_data_storage_paywall_open_core.md).
+
 | Path | Contents |
 |---|---|
-| `packages/All_Countries_Shared` | Georeferencing, cadastre client, landscape layout, drawing and massing helpers |
-| `packages/Australia_New_South_Wales_Shared` | NSW planning data and controls |
-| `services/AU/Australia_New_South_Wales_Existing_Site_Model_Service` | Point cloud and orthophoto to `existing_site_model.json` |
-| `services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service` | Drawing sheets, 3D payload, parking, local web server |
-| `services/AU/..._Feasibility_Report_Service`, `..._Development_Application_Service` | Feasibility and development application document services |
-| `apps/sheet_catalog` | Browser front end: sheet catalogue and 3D viewer |
-| `docs/` | Requirements, design handbook, architecture and quality records |
+| `docs/` | Product vision, requirements, architecture, ADRs and the owner decision log |
+| `database/schemas/` | PostgreSQL schema for projects, scenarios, compute jobs and artifacts |
+| `case_studies/` | Public NSW development application records used as reference cases |
+| `terminology/` | English to Traditional Chinese technical term registries |
+| `regulations/` | Index of the planning and building regulations the engine follows |
+| `tools/en_to_entw_translation/` | Translation tooling for bilingual documents |
 
-## Quick start
-
-Requires [uv](https://github.com/astral-sh/uv) for Python and npm for the viewer's front-end assets.
-
-```sh
-uv sync
-uv run --all-packages python -m pytest packages/*/tests services/AU/*/tests
-
-# Serve the drawing catalogue and 3D viewer for the bundled sample project
-uv run --all-packages aiyo-draw serve --port 8765
-# then open http://127.0.0.1:8765/3d
-```
-
-Client case data, such as drone surveys and point clouds, is kept out of the repository in the git-ignored `local_workspace/` folder.
+Client case data, such as drone surveys and point clouds, never enters either repository.
 
 ## Documentation
 
 - [Product vision and business models](docs/01_requirements/vision.md)
 - [Product requirements](docs/01_requirements/product_requirements.md)
 - [System architecture](docs/03_architecture/system_architecture.md)
-- [3D interactive site handbook](docs/02_design/3d_interactive_site_handbook.md)
-- [3D pitfalls register](docs/04_quality/3d_pitfalls_register.md)
+- [Architecture decision records](docs/03_architecture/)
 - [Contributing](CONTRIBUTING.md) and [rules for AI assistants](AGENTS.md)
 
 ## About the name

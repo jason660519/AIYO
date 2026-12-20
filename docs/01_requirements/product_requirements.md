@@ -20,9 +20,9 @@ Three documents describe the study gates today, and they do not agree.
 
 | Document | Gate model it states | Document status |
 |---|---|---|
-| [Feasibility study process](../../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md) | G0 Intake to G5 Design | R01, in effect, pilot on APT_G5 |
-| [Feasibility service PRD](../../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/prd.md) | G0 to G4 in its section 1, G5 in its section 9 | v0.1 discussion draft |
-| [DA document generation SDD](../../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/docs/da_document_generation_architecture.md) | G0 to G9 in its glossary | v0.1 design draft |
+| [Feasibility study process](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md) | G0 Intake to G5 Design | R01, in effect, pilot on APT_G5 |
+| [Feasibility service PRD](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/prd.md) | G0 to G4 in its section 1, G5 in its section 9 | v0.1 discussion draft |
+| [DA document generation SDD](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/docs/da_document_generation_architecture.md) | G0 to G9 in its glossary | v0.1 design draft |
 
 One gate therefore carries two names, no document states what the product sells, and the platform rules the service PRD defers to are unwritten. This document fixes the vocabulary, states the shared rules, and records what still needs an owner decision.
 
@@ -57,11 +57,11 @@ Status uses the three independent dimensions defined in [CONTRIBUTING.md](../../
 
 | Service | Work lifecycle | Owner decision | Deliverable status | Evidence of state |
 |---|---|---|---|---|
-| [AU NSW Property Feasibility Report Service](../../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/README.md) | Unknown | Unknown | Draft | G0 and G1 synthetic CLIs run; nothing is stored or billed; the service PRD is a v0.1 discussion draft |
-| [AU NSW Property Development Application Service](../../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/README.md) | Unknown | Unknown | Draft | The README states not released; the SDD is a v0.1 design draft |
-| [AU NSW Property CAD Drawing Service](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/README.md) | Unknown | Unknown | Draft | The README states scaffold; the core preview lives in the shared package |
-| Taiwan, Taipei City: [feasibility](../../services/TW/Taiwan_Taipei_City_Property_Feasibility_Report_Service/README.md), [CAD drawing](../../services/TW/Taiwan_Taipei_City_Property_CAD_Drawing_Service/README.md), [development application](../../services/TW/Taiwan_Taipei_City_Property_Development_Application_Service/README.md) | Proposed | Undecided | Draft | README status table; each folder holds its README only |
-| [US Structural Design Service](../../services/US/structural_design_service/README.md) | Proposed | Undecided | Draft | README status table; a reference library with no code |
+| [AU NSW Property Feasibility Report Service](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/README.md) | Unknown | Unknown | Draft | G0 and G1 synthetic CLIs run; nothing is stored or billed; the service PRD is a v0.1 discussion draft |
+| [AU NSW Property Development Application Service](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/README.md) | Unknown | Unknown | Draft | The README states not released; the SDD is a v0.1 design draft |
+| [AU NSW Property CAD Drawing Service](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/README.md) | Unknown | Unknown | Draft | The README states scaffold; the core preview lives in the shared package |
+| Taiwan, Taipei City: [feasibility](https://github.com/jason660519/aiyo-engine/blob/main/services/TW/Taiwan_Taipei_City_Property_Feasibility_Report_Service/README.md), [CAD drawing](https://github.com/jason660519/aiyo-engine/blob/main/services/TW/Taiwan_Taipei_City_Property_CAD_Drawing_Service/README.md), [development application](https://github.com/jason660519/aiyo-engine/blob/main/services/TW/Taiwan_Taipei_City_Property_Development_Application_Service/README.md) | Proposed | Undecided | Draft | README status table; each folder holds its README only |
+| [US Structural Design Service](https://github.com/jason660519/aiyo-engine/blob/main/services/US/structural_design_service/README.md) | Proposed | Undecided | Draft | README status table; a reference library with no code |
 
 Shared code the services import:
 
@@ -159,14 +159,14 @@ Every service in the product line must satisfy all of these. A service PRD may a
 
 ### 5.8 Engineering and documentation
 
-- **PRD-R23** Every external integration ships a Port, a schema, a test double and offline tests in the same change, and records provenance on every result. See the Third-Party Integration Standard in [CONTRIBUTING.md](../../CONTRIBUTING.md#third-party-integration-standard-ports--adapters), [QA-001](../04_quality/quality_assurance.md) and [TP-001](../04_quality/test_plan.md).
+- **PRD-R23** Every external integration ships a Port, a schema, a test double and offline tests in the same change, and records provenance on every result. See the Third-Party Integration Standard in [CONTRIBUTING.md](https://github.com/jason660519/aiyo-engine/blob/main/CONTRIBUTING.md#third-party-integration-standard-ports--adapters), [QA-001](https://github.com/jason660519/aiyo-engine/blob/main/docs/04_quality/quality_assurance.md) and [TP-001](https://github.com/jason660519/aiyo-engine/blob/main/docs/04_quality/test_plan.md).
 - **PRD-R24** Every document has one home, and a service folder root holds only `README.md` and `AGENTS.md`. See [DOC-MAP-001](../00_management/documentation_map.md).
 
 ## 6. Release model
 
 ### 6.1 Jurisdiction release
 
-A jurisdiction may be sold only after the independent blind test passes in full, as specified in the [blind-test protocol](../../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/prd-s8-blind-test-protocol.md).
+A jurisdiction may be sold only after the independent blind test passes in full, as specified in the [blind-test protocol](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/prd-s8-blind-test-protocol.md).
 
 | Condition | Threshold |
 |---|---|

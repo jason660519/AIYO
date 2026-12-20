@@ -2,8 +2,8 @@
 doc_type: architecture_decision_record
 id: ADR-002
 title: Data Storage, Paid Downloads and Open-Core Code Split
-status: Accepted (migration plan in §5 awaits owner go-ahead)
-version: "1.0"
+status: Accepted (open-core split carried out 2026-12-20)
+version: "1.1"
 updated_at: "2026-12-20"
 related: "system_architecture.md, adr_001_drawing_engine_layering.md, database/schemas/core_v1.sql"
 ---
@@ -16,7 +16,7 @@ AIYO sells generated deliverables: 2D drawing sets (SVG, PDF, DXF), 3D models an
 
 What exists on 2026-12-20:
 
-- [`system_architecture.md` §4](./system_architecture.md) and the CAD service [`user_input_output_guide.md` §4](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/user_input_output_guide.md) define a 1:1 mapping from `local_workspace/` to PostgreSQL plus object storage (`projects/<project_id>/...`).
+- [`system_architecture.md` §4](./system_architecture.md) and the CAD service [`user_input_output_guide.md` §4](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/user_input_output_guide.md) define a 1:1 mapping from `local_workspace/` to PostgreSQL plus object storage (`projects/<project_id>/...`).
 - [`core_v1.sql`](../../database/schemas/core_v1.sql) has `projects`, `uploaded_assets`, `site_facts`, `design_scenarios`, `compute_jobs` and `artifacts`. It has no accounts, orders, entitlements or visibility tier.
 - [PRD-R18 to PRD-R21](../01_requirements/product_requirements.md) set the payment rules: no charge when the address or sources fail, a confirmed purchase locks the quote, failed orders are retried or refunded, and one order is charged at most once.
 - No AIYO cloud resources exist yet. The resume site on Vercel already publishes a redacted case study whose HTML carries only placeholders, never the real values. That is the pattern this ADR adopts.
@@ -96,18 +96,20 @@ What is already public stays public: everything pushed before the split is in th
 | `docs/01_requirements/`, `docs/03_architecture/` (ADRs, architecture), `docs/00_management/` | `services/*/src`, `services/*/tests`, `services/*/templates` |
 | `database/schemas/`, `packages/data_format_contracts/` | Service method docs (drawing workflow, contributing sheets, feasibility process, AI engineering workflow) |
 | `case_studies/` (public DA records) | `docs/04_quality/3d_pitfalls_register.md` and its guard tests |
-| `apps/sheet_catalog/` viewer (static front end, sample data only) | `scripts/dev/`, `scripts/scheduled/` and the cost database |
-| `terminology/`, `tools/en_to_entw_translation/`, `regulations/README.md` | `.github/workflows/run-python-unit-tests.yml`, `drawing-visual-diff.yml` |
+| Films and stills exported from the viewer (`docs/images/`) | `scripts/dev/`, `scripts/scheduled/` and the cost database |
+| `terminology/`, `tools/en_to_entw_translation/`, `regulations/README.md` | `.github/workflows/run-python-unit-tests.yml`, `drawing-visual-diff.yml`; `apps/sheet_catalog/` (see note) |
 | Service `README.md` files (what each service does, not how) | `pyproject.toml` / `uv.lock` workspace |
 | `LICENSE` (new, proprietary notice for anything not marked otherwise) | `.agents/skills/` that describe engine internals |
 
-### 5.3 Migration plan (not started; needs owner go-ahead)
+Note (v1.1): the sheet catalog and 3D viewer moved to the private repo. The CAD service serves it locally and its tests depend on it, so it is the engine's working UI rather than a showcase. The public repo shows its output through exported films and stills.
+
+### 5.3 Migration plan (approved by the owner and carried out 2026-12-20)
 
 1. **Create the private repo** `jason660519/aiyo-engine` (empty, private).
 2. **Copy with history** using `git filter-repo` on a fresh clone, keeping only the "moves private" paths, and push to the private repo. This keeps blame and log for engine files.
 3. **Make the private repo self-contained**: root `pyproject.toml` workspace, `uv.lock`, CI workflows, `AGENTS.md` / `CLAUDE.md` with the engine rules. Run the full test suite and visual diff there until green.
 4. **Trim the public repo** in one pull request: delete the moved paths, keep stub READMEs that describe each service in plain terms, add `LICENSE`, update `AGENTS.md`, `CONTRIBUTING.md`, the documentation map and links in README and docs that pointed into moved code. Keep `check-case-study-folder-names.yml` and `check-terminology-links.yml`.
-5. **Viewer data**: the public viewer reads only sample or approved showcase output (JSON, GLB, PNG) exported by the engine. It never imports engine code.
+5. **Viewer**: moves with the engine (see the v1.1 note). Public pages use only exported films and stills.
 6. **Local workflow**: on the Mac, clone `aiyo-engine` beside `aiyo`; `local_workspace/` moves to (or is symlinked from) the engine repo, still gitignored.
 7. **Cloud sessions and CI**: add `aiyo-engine` to the project's repositories so cloud sessions can work in it. Its CI needs no extra secrets because it is self-contained.
 8. **Verify**: public repo CI green; resume and README links resolve; a search of the public repo for engine module names returns nothing.
@@ -118,7 +120,7 @@ Rollback: until step 4 merges, nothing public changes. If step 4 causes problems
 
 - `local_workspace/` remains gitignored and is the only place case inputs live before the cloud store exists. Case-specific decisions go in the case's `Design_Logs/` or build report.
 - Public pages (README, resume, marketing site) only use preview artifacts or figures the owner approved for publication. 64 Union Rd may be named publicly (owner decision 2026-12-20); its financial results and design yields may not.
-- This ADR's pull request removes the screening yield, FSR and margin from [`AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md`](../../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md). They remain in the gitignored case folder.
+- This ADR's pull request removes the screening yield, FSR and margin from [`AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md). They remain in the gitignored case folder.
 
 ## 7. Consequences
 
@@ -130,6 +132,6 @@ Rollback: until step 4 merges, nothing public changes. If step 4 causes problems
 ## 8. Open questions
 
 1. Private repo name (`aiyo-engine` proposed).
-2. Whether the 3D viewer's richer pages (pipeline, parking studies) count as showcase or engine.
+2. ~~Whether the 3D viewer counts as showcase or engine.~~ Resolved in v1.1: engine (private).
 3. Preview resolution and watermark style per deliverable.
 4. Which legal entity holds the Stripe account, and the GST treatment of digital deliverables.

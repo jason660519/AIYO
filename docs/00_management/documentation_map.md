@@ -12,6 +12,8 @@ related: "../../CONTRIBUTING.md"
 
 This document answers one question: where does a document live in AIYO? It states the placement rule, lists the documents that are currently misplaced, and orders the work that fixes them.
 
+**Since the open-core split ([ADR-002](../03_architecture/adr_002_data_storage_paywall_open_core.md)), the service, package, design and quality layers live in the private `jason660519/aiyo-engine` repository.** Paths below that start with `services/`, `packages/`, `docs/02_design/` or `docs/04_quality/` refer to that repository.
+
 It does not replace [CONTRIBUTING.md](../../CONTRIBUTING.md). That file holds the rule; this file holds the current state and the migration plan.
 
 ## 1. The Placement Rule
@@ -68,9 +70,9 @@ Does it describe a single service's design?
 |---|---|---|
 | `00_management/` | `documentation_map.md`, `decision_log.md` | This map and DEC-LOG-001, the owner decision log (started 2026-12-20). Contract and WBS — not yet written |
 | `01_requirements/` | `product_requirements.md`, `vision.md` | PRD-001 (Draft), VISION-001 (Draft). Common flows — not yet written |
-| `02_design/` | `3d_interactive_site_handbook.md` | Generic 3D site model and interactive viewer pipeline |
+| `02_design/` | moved to `aiyo-engine` | 3D interactive site handbook (private since ADR-002) |
 | `03_architecture/` | `system_architecture.md`, `adr_001_drawing_engine_layering.md`, `adr_002_data_storage_paywall_open_core.md`, `api_specification/third_party_geodata_api/elevation_and_site_context_api.md`, `api_specification/third_party_drawing_tools/open_pdf_studio.json` | `ARCH-001` (Draft), `ADR-001` drawing engine layering (Accepted), `ADR-002` data storage, paid downloads and open-core split (Accepted) and two API specs written; database design (`database/schemas/core_v1.sql`) initialized; deployment notes not yet written |
-| `04_quality/` | `quality_assurance.md`, `test_plan.md`, `service_test_report/`, `3d_pitfalls_register.md` | Complete |
+| `04_quality/` | moved to `aiyo-engine` | QA, test plan, service test reports and pitfalls register (private since ADR-002) |
 | `05_release/` | empty | No release has been cut yet |
 | `99_archive/` | empty | Nothing retired yet |
 
