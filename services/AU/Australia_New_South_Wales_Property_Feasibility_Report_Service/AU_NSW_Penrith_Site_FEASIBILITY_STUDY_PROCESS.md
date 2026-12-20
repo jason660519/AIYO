@@ -95,7 +95,7 @@ If there is no status card, create one from what you verified. Do not infer appr
 | Study code / question | APT_G5 · Is a G+5 apartment building on the lot worth designing? |
 | Current gate | G4 (decision pending) |
 | Last owner decision | 2026-12-11 · G+5 preferred (see log) |
-| Key numbers | Yield 15 homes · envelope FSR 2.06 · margin on cost -29% (screening) |
+| Key numbers | Withheld from the public repository; kept in the case folder (see [ADR-002 §6](../../../docs/03_architecture/adr_002_data_storage_paywall_open_core.md)) |
 | Blockers | Price and cost evidence |
 | Next action | Agent appraisal and QS desktop estimate |
 | Updated | 2026-12-13 · agent / person |

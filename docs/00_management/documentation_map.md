@@ -69,7 +69,7 @@ Does it describe a single service's design?
 | `00_management/` | `documentation_map.md` | This map. Contract, WBS and meeting minutes — not yet written |
 | `01_requirements/` | `product_requirements.md`, `vision.md` | PRD-001 (Draft), VISION-001 (Draft). Common flows — not yet written |
 | `02_design/` | `3d_interactive_site_handbook.md` | Generic 3D site model and interactive viewer pipeline |
-| `03_architecture/` | `system_architecture.md`, `adr_001_drawing_engine_layering.md`, `api_specification/third_party_geodata_api/elevation_and_site_context_api.md`, `api_specification/third_party_drawing_tools/open_pdf_studio.json` | `ARCH-001` (Draft), `ADR-001` drawing engine layering (Accepted) and two API specs written; database design (`database/schemas/core_v1.sql`) initialized; deployment notes not yet written |
+| `03_architecture/` | `system_architecture.md`, `adr_001_drawing_engine_layering.md`, `adr_002_data_storage_paywall_open_core.md`, `api_specification/third_party_geodata_api/elevation_and_site_context_api.md`, `api_specification/third_party_drawing_tools/open_pdf_studio.json` | `ARCH-001` (Draft), `ADR-001` drawing engine layering (Accepted), `ADR-002` data storage, paid downloads and open-core split (Accepted) and two API specs written; database design (`database/schemas/core_v1.sql`) initialized; deployment notes not yet written |
 | `04_quality/` | `quality_assurance.md`, `test_plan.md`, `service_test_report/`, `3d_pitfalls_register.md` | Complete |
 | `05_release/` | empty | No release has been cut yet |
 | `99_archive/` | empty | Nothing retired yet |
