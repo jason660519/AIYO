@@ -3,9 +3,9 @@ doc_type: decision_log
 id: DEC-LOG-001
 title: AIYO Owner Decision Log
 status: Living
-version: "1.0"
+version: "1.1"
 created_at: "2026-12-20T17:30+11:00"
-updated_at: "2026-12-20T17:30+11:00"
+updated_at: "2026-12-21T05:15+11:00"
 author: "Claude (Anthropic, claude-opus-5-5) via Claude Code project thread, for the owner"
 related: "documentation_map.md"
 ---
@@ -46,3 +46,24 @@ These are how the owner wants work done, not product decisions. They are recorde
 - "Commit and push" means: commit, push, open the pull request, and merge it to `main` once CI passes. Do not ask the owner to merge on GitHub.
 - All deliverables (reports, drawings, price lists, websites) are in English.
 - Any reply that mentions a file or folder gives a clickable link: a GitHub link for repository files, a full absolute path for local-only files.
+
+## 2026-12-21
+
+Covers decisions made between 2026-12-20 17:30 and 2026-12-21 05:00 AEDT.
+
+| ID | Decision | Reason | Status | Where it took effect |
+|---|---|---|---|---|
+| D-2026-12-21-01 | Status update for D-2026-12-20-07, -08 and -09: the sourced cost rate table, the quarterly ABS check (first run 2027-01-30), option naming and the per-option drawing catalogue are merged. They now live in the private engine repository. | Owner said "commit, push and merge". | Accepted | PR #11; `aiyo-engine` |
+| D-2026-12-21-02 | The open-core split is executed. This repository keeps docs, ADRs, schemas, case studies and terminology under a proprietary LICENSE. All code moved, with history, to the private `aiyo-engine` repository. The 3D viewer moved too, unlike ADR-002's plan, because the CAD service and its tests depend on it; this repository keeps only exported films and screenshots. | Owner go on the ADR-002 §5.3 migration plan. | Accepted | PR #12, [LICENSE](../../LICENSE) |
+| D-2026-12-21-03 | On the owner's machine, engine code and the private case workspace (`local_workspace/`) live together in the `aiyo-engine` clone. The public clone keeps a shortcut so old links still resolve. | Local drawing and feasibility runs need the engine. | Accepted | Owner's machine (not in Git) |
+| D-2026-12-21-04 | ADR-001 roadmap step 1 is done: the CAD service reads site facts from the case instead of hardcoding 64 Union Road, and a guard test blocks hardcoded case data. The 64 Union Road rear yard faces south (street frontage north); nine sheets that said otherwise were corrected. | Generic engine; the solar access conclusion was reversed. | Accepted | PR #13 |
+| D-2026-12-21-05 | Non-compliance with the Apartment Design Guide is not, on its own, a reason to park an option. It is still reported, because councils consider it at DA. | The ADG is a guideline, not a mandatory standard. | Accepted | Case Decision Memos |
+| D-2026-12-21-06 | Option reports and memos go in `<option>/04_Cloud_AI_Reports/`, as the system architecture document says; the feasibility process document was aligned to it. Option folders use English names with no spaces, matching the option code (e.g. `Option_STH-G8-NB`). | The two documents disagreed; consistent paths keep links stable. | Accepted | `aiyo-engine` PR #1 |
+| D-2026-12-21-07 | Further stand-alone options for 64 Union Road are parked on sourced numbers, including the childcare option. The next question is selling the land versus a joint venture with neighbours, not another stand-alone design. | Building cost exceeds achievable value on this lot even before land cost. | Accepted | Case `Option_Childcare_Center/`, `Option_Joint_Venture/` |
+| D-2026-12-21-08 | Selling versus joint venture: the analysis favours selling. Next step proposed: two written agent appraisals and an owner search for the adjoining Vista Street lots. The land value assumed in studies is under review against sales evidence. | Analysis result; the owner has not decided. | Pending owner | Case `Option_Joint_Venture/04_Cloud_AI_Reports/` |
+| D-2026-12-21-09 | Each repository serves one audience: this public repository for partner engineers, the private `aiyo-engine` for the CEO view, `jason_resume` for recruiters. READMEs are written for that reader. | One clear message per audience. | Accepted | PRs #14, #15; `aiyo-engine` #2; `jason_resume` #1 |
+| D-2026-12-21-10 | The product has its own website repository, `aiyo-site`, on Vercel (https://aiyo-site.vercel.app), auto-deployed from `main`. It shows no financial figures. This README's product and contact links point to it; the resume case study page remains a case study. Online payment (Supabase + Stripe per ADR-002) is phase 2. | Clients and investors need their own entry point, separate from the resume. | Accepted | PR #15; `aiyo-site` |
+
+### Working rules added on 2026-12-21
+
+- After a merge, only `main` stays on GitHub; merged branches are deleted.
