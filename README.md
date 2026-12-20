@@ -52,28 +52,44 @@ AIYO answers that first question quickly and shows its working. Every figure is 
 
 AIYO provides concept-stage screening, not certainty. It is not legal, planning, tax or financial advice, and its drawings are not for construction. Survey, planning and engineering holds are listed with every output so a qualified professional knows exactly what to verify next.
 
-## Repository layout
+## Working with AIYO as a partner engineer
 
-This public repository holds the product documentation, architecture decisions, database schemas and public reference material. The engine itself (drawing, feasibility, site model and development application services, and the 3D viewer) lives in a private repository; see [ADR-002](docs/03_architecture/adr_002_data_storage_paywall_open_core.md).
+AIYO is built by a small core team with specialist partners. If you are a surveyor, planner, architect, structural or software engineer looking to collaborate, this repository is where you start.
+
+**What you can see here.** Product requirements, the system architecture, every architecture decision record, the PostgreSQL schema and the third-party API specifications. Together they define the contracts the engine works to, so you can judge fit and scope a piece of work before signing anything.
+
+**What stays private.** The engine source (drawing, feasibility, site model and development application services, standard packs, cost data and the 3D viewer) lives in a private repository. Partners get access per engagement, under a written agreement. See [ADR-002](docs/03_architecture/adr_002_data_storage_paywall_open_core.md) for why.
+
+**Where partners help most today.**
+
+| Area | Examples | Start with |
+|---|---|---|
+| Jurisdiction packs | Council and state planning controls for new LGAs or for Taipei, each value cited to its clause | [ADR-001](docs/03_architecture/adr_001_drawing_engine_layering.md), [`regulations/`](regulations/) |
+| Geodata adapters | Elevation, cadastre, flood and heritage sources behind a single adapter contract | [Geodata API spec](docs/03_architecture/api_specification/third_party_geodata_api/elevation_and_site_context_api.md) |
+| Drawing tools | Mark-up and PDF review integrations | [Drawing tool spec](docs/03_architecture/api_specification/third_party_drawing_tools/open_pdf_studio.json) |
+| Professional review | Planning, survey and structural review of concept outputs | [Product requirements](docs/01_requirements/product_requirements.md) |
+| Data and platform | Storage, entitlements and job orchestration | [Database schema](database/schemas/core_v1.sql), [ADR-002](docs/03_architecture/adr_002_data_storage_paywall_open_core.md) |
+
+**How to engage.** Open an issue here for questions about the docs, schemas or API specifications, or use the [contact page](https://jason-resume-brown.vercel.app/property-feasibility-analysis.html) to discuss an engagement. Pull requests to this repository follow [CONTRIBUTING.md](CONTRIBUTING.md): feature branches, Conventional Commits and English-only documents.
+
+## Repository layout
 
 | Path | Contents |
 |---|---|
-| `docs/` | Product vision, requirements, architecture, ADRs and the owner decision log |
-| `database/schemas/` | PostgreSQL schema for projects, scenarios, compute jobs and artifacts |
-| `case_studies/` | Public NSW development application records used as reference cases |
-| `terminology/` | English to Traditional Chinese technical term registries |
-| `regulations/` | Index of the planning and building regulations the engine follows |
-| `tools/en_to_entw_translation/` | Translation tooling for bilingual documents |
+| [`docs/01_requirements/`](docs/01_requirements/) | Product vision, business models and requirements |
+| [`docs/03_architecture/`](docs/03_architecture/) | System architecture, ADRs and third-party API specifications |
+| [`docs/00_management/`](docs/00_management/) | Owner decision log and documentation map |
+| [`database/schemas/`](database/schemas/) | PostgreSQL schema for projects, scenarios, compute jobs and artifacts (source of truth) |
+| [`case_studies/`](case_studies/) | Public NSW development application records used as reference cases |
+| [`regulations/`](regulations/) | Index of the planning and building regulations the engine follows |
+| [`terminology/`](terminology/) | English to Traditional Chinese technical term registries |
+| [`tools/en_to_entw_translation/`](tools/en_to_entw_translation/) | Translation tooling for bilingual documents |
 
 Client case data, such as drone surveys and point clouds, never enters either repository.
 
-## Documentation
+## Licence
 
-- [Product vision and business models](docs/01_requirements/vision.md)
-- [Product requirements](docs/01_requirements/product_requirements.md)
-- [System architecture](docs/03_architecture/system_architecture.md)
-- [Architecture decision records](docs/03_architecture/)
-- [Contributing](CONTRIBUTING.md) and [rules for AI assistants](AGENTS.md)
+All rights reserved. This repository is published for reference and evaluation; see [LICENSE](LICENSE). Public records under `case_studies/` and `regulations/` remain under their publishers' terms.
 
 ## About the name
 
