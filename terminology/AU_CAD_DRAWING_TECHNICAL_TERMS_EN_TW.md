@@ -54,7 +54,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — BIM
 - **Meaning** — A model-based exchange of building information. The engineering workflow adds BIM exchange or extensions only when the deliverable requires them.
 - **意義** — 以模型為基礎的建築資訊交換；工程流程只在交付需要時才加入 BIM 交換或擴充套件。
-- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) step 04
+- **Source** — [AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AI_ARCHITECTURE_ENGINEERING_WORKFLOW.md) step 04
 - **Scope / Status** — Project · Draft
 
 <a id="sheet"></a><a id="sheet-zh"></a>
@@ -64,7 +64,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — One printable page of a drawing set. Sheets are extracted from the vector source and reviewed in a browser at print scale before issue.
 - **意義** — 圖說中可列印的單頁；由向量原始檔抽出，發行前於瀏覽器以出圖比例審閱。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
 - **Scope / Status** — Project · Draft
 
 <a id="north-up"></a><a id="north-up-zh"></a>
@@ -74,7 +74,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — A view oriented with north at the top. The massing preview contract requires a north-up view alongside a street view and an isometric view.
 - **意義** — 以北向朝上的視圖；量體預覽契約要求產出北向朝上、街景與等角三種視圖。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 3
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 3
 - **Scope / Status** — Project · Draft
 
 <a id="revision-stamp"></a><a id="revision-stamp-zh"></a>
@@ -84,7 +84,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — The revision mark on a sheet. The review gate checks scale, north orientation and the revision stamp before a sheet is issued.
 - **意義** — 圖紙上的版次標記；審閱關卡在發行前檢查比例、指北與版次戳記。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
 - **Scope / Status** — Project · Draft
 
 <a id="print-scale"></a><a id="print-scale-zh"></a>
@@ -94,7 +94,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — The scale at which a sheet is printed and reviewed. Sheets are inspected at print scale against known dimensions.
 - **意義** — 圖紙列印與審閱時採用的比例；審閱時以出圖比例對照已知尺寸。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
 - **Scope / Status** — Project · Draft
 
 <a id="glb"></a><a id="glb-zh"></a>
@@ -104,7 +104,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — GLB
 - **Meaning** — The binary glTF model format used for the shared preview model and for local 3D viewing.
 - **意義** — 用於共用預覽模型與本機 3D 檢視的 glTF 二進位模型格式。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stages 3 and 6
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stages 3 and 6
 - **Scope / Status** — Project · Draft
 
 <a id="dxf"></a><a id="dxf-zh"></a>
@@ -114,7 +114,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — DXF
 - **Meaning** — The CAD exchange format used when drawings leave the pipeline for other CAD software.
 - **意義** — 圖紙離開本流程、進入其他 CAD 軟體時使用的交換格式。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
 - **Scope / Status** — Project · Draft
 
 <a id="svg"></a><a id="svg-zh"></a>
@@ -124,7 +124,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — SVG
 - **Meaning** — The canonical vector source of the drawing pipeline. Printable sheets are generated from it.
 - **意義** — 圖紙流程的正規向量原始檔；可列印圖紙由它產生。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 6
 - **Scope / Status** — Project · Draft
 
 <a id="envelope-preview"></a><a id="envelope-preview-zh"></a>
@@ -134,7 +134,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — A massing preview of the building envelope. It is never certified GFA, statutory compliance or a construction drawing.
 - **意義** — 建築外框的量體預覽；絕不等同已認證的 GFA、法定合規或施工圖說。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 3
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 3
 - **Scope / Status** — Project · Draft
 
 <a id="design-parameters"></a><a id="design-parameters-zh"></a>
@@ -144,7 +144,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — The single source-of-truth parameter file holding site dimensions, setbacks, storey heights, basement levels, parking targets and dwelling mix.
 - **意義** — 記載基地尺寸、退縮、層高、地下室層數、停車目標與戶型配比的唯一參數來源檔。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 2
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 2
 - **Scope / Status** — Project · Draft
 
 <a id="coordinate-convention"></a><a id="coordinate-convention-zh"></a>
@@ -154,7 +154,7 @@ Drawing and model exchange vocabulary for the CAD pipeline: sheets, views, forma
 - **Abbreviation** — none
 - **Meaning** — The local metre convention of the drawing pipeline: x east, y north, z up, with ground at elevation 0.0 m, upper storeys positive and basements negative.
 - **意義** — 圖紙流程的本機公尺慣例：x 向東、y 向北、z 向上，地面高程 0.0 m，地面以上為正、地下室為負。
-- **Source** — [drawing_workflow.md](../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 2
+- **Source** — [drawing_workflow.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md) stage 2
 - **Scope / Status** — Project · Draft
 
 <a id="cad-rl"></a><a id="cad-rl-zh"></a>

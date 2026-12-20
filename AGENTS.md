@@ -1,21 +1,17 @@
 # AIYO — Agent Rules
 
-Repo-wide rules for every AI assistant (Codex, Claude, Antigravity, others). Service-specific rules live in each service's own `AGENTS.md`.
+Repo-wide rules for every AI assistant (Codex, Claude, Antigravity, others).
 
-## 3D site models and the /3d viewer
+## This repository is public
 
-Before drawing or changing any site model, neighbour, option geometry, driveway/parking layout or viewer code, follow `.agents/skills/site-3d-modelling/SKILL.md`. In short:
+This repository is the public face of AIYO: product docs, architecture decisions, database schemas, public case studies and terminology. The engine (drawing, feasibility, site model and DA services, standard packs, cost data, the 3D viewer, the pitfalls register) lives in the private repository `jason660519/aiyo-engine` ([ADR-002](docs/03_architecture/adr_002_data_storage_paywall_open_core.md)).
 
-1. Read `docs/04_quality/3d_pitfalls_register.md`.
-2. Map and point-cloud landmarks come first; design geometry comes last.
-3. Lot axes are per case. Never assume x points east.
-4. Every new pitfall gets a register row and a guard test.
-5. Public facts (NSW lot IDs, zoning, controls) are searched in the repo/case folder, then looked up; never asked of the user.
+1. Never add engine code, standard or regulation value packs, cost rates, financial model templates or case figures (yields, margins, prices) here. Engine work happens in `aiyo-engine`.
+2. Links from public docs into the engine use full `https://github.com/jason660519/aiyo-engine/...` URLs and only in internal docs, never in the README.
+3. Public facts (NSW lot IDs, zoning, controls) are searched in the repo or case folder, then looked up; never asked of the user.
 
 ## Workspace
 
 - Python: `uv` only. Node: `npm` only.
-- `local_workspace/` is gitignored case data. Case-specific decisions go in the case's `Design_Logs/` or build report, not in repo docs.
-- Recurring jobs: script in `scripts/scheduled/<task_name>/`, trigger in `.github/workflows/scheduled-<task-name>.yml`, registered in `scripts/scheduled/README.md`.
-- Cost rates: read them from `packages/Australia_New_South_Wales_Shared/data/construction_costs/`. Never use a rate without a source.
-- Services must not import each other (`packages/All_Countries_Shared/tests/test_import_boundaries.py`); share code through `packages/`.
+- `local_workspace/` is gitignored case data and belongs with the engine checkout.
+- `database/schemas/` is the source of truth for the schema; the engine repo keeps a pinned copy.

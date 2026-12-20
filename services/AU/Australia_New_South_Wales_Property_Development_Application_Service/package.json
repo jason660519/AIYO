@@ -1,8 +1,0 @@
-{
-  "name": "@aiyo/australia_new_south_wales_property_development_application_service",
-  "private": true,
-  "scripts": {
-    "da": "uv run --all-packages --locked --offline python -B -m aiyo_au_nsw_development_application.cli",
-    "test": "node ../../tools/repository/workspace.mjs && node ../../tools/repository/terminology.mjs && uv run --all-packages --locked --offline python -B -m unittest discover -s tests -v"
-  }
-}

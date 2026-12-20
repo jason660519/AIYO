@@ -1,7 +1,0 @@
-{
-  "name": "@aiyo/all-countries-shared",
-  "private": true,
-  "scripts": {
-    "test": "uv run --all-packages --locked --offline python -B -m unittest discover -s tests -v"
-  }
-}

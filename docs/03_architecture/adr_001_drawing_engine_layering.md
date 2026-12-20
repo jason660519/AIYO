@@ -14,18 +14,18 @@ related: "system_architecture.md"
 
 AIYO produces 2D drawing sets (SVG, PDF, DXF) for NSW development feasibility and DA work. The plumbing already looks like an engine:
 
-- a cross-country one-sheet-per-file plugin registry whose `SheetMeta` carries a `jurisdiction` field ([`drawing/plugins.py`](../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/drawing/plugins.py));
-- AS 1100 line weights, scales and paper sizes ([`as1100.py`](../../packages/Australia_Shared/src/aiyo_au_shared/as1100.py));
-- set-level checks for duplicate sheet numbers, scale compliance and broken cross-references ([`check.py`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/check.py));
-- a visual diff on every pull request ([`drawing-visual-diff.yml`](../../.github/workflows/drawing-visual-diff.yml)).
+- a cross-country one-sheet-per-file plugin registry whose `SheetMeta` carries a `jurisdiction` field ([`drawing/plugins.py`](https://github.com/jason660519/aiyo-engine/blob/main/packages/All_Countries_Shared/src/aiyo_all_countries_shared/drawing/plugins.py));
+- AS 1100 line weights, scales and paper sizes ([`as1100.py`](https://github.com/jason660519/aiyo-engine/blob/main/packages/Australia_Shared/src/aiyo_au_shared/as1100.py));
+- set-level checks for duplicate sheet numbers, scale compliance and broken cross-references ([`check.py`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/check.py));
+- a visual diff on every pull request ([`drawing-visual-diff.yml`](https://github.com/jason660519/aiyo-engine/blob/main/.github/workflows/drawing-visual-diff.yml)).
 
 The drawing content is not yet general:
 
-1. **Case data in engine code.** As of 2026-12-20, 62 source files in the [CAD drawing service](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/) mention `Union` or `Penrith`. The service docs ([`contributing_sheets.md`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/contributing_sheets.md), [`drawing_workflow.md`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md)) hardcode that site's orientation and street names.
-2. **A narrow building model.** [`model.py`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/model.py) describes one rectangular slab with one core, stacked `G, L1 … Ln`. It cannot express polygonal footprints, stepped setbacks that change the plan shape, or more than one building.
-3. **A fixed sheet list.** The 79-sheet register ([`full79.py`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/full79.py), [`register79.py`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/register79.py)) assumes a G+9 option with a basement. Other options (for example the G+8 shop top housing option with no basement) fall back to it.
+1. **Case data in engine code.** As of 2026-12-20, 62 source files in the [CAD drawing service](https://github.com/jason660519/aiyo-engine/tree/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing) mention `Union` or `Penrith`. The service docs ([`contributing_sheets.md`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/contributing_sheets.md), [`drawing_workflow.md`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/drawing_workflow.md)) hardcode that site's orientation and street names.
+2. **A narrow building model.** [`model.py`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/model.py) describes one rectangular slab with one core, stacked `G, L1 … Ln`. It cannot express polygonal footprints, stepped setbacks that change the plan shape, or more than one building.
+3. **A fixed sheet list.** The 79-sheet register ([`full79.py`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/full79.py), [`register79.py`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/src/aiyo_au_nsw_cad_drawing/register79.py)) assumes a G+9 option with a basement. Other options (for example the G+8 shop top housing option with no basement) fall back to it.
 4. **Standards mixed with code.** Drawing conventions live as Python constants without per-value clause citations. That makes them hard to audit against the standard and hard for non-programmers to contribute.
-5. **No second country.** The [Taipei CAD drawing service](../../services/TW/Taiwan_Taipei_City_Property_CAD_Drawing_Service/) has no code, so the country abstraction has never been tested. The [`landscape`](../../packages/All_Countries_Shared/src/aiyo_all_countries_shared/landscape/) package is an empty scaffold.
+5. **No second country.** The [Taipei CAD drawing service](https://github.com/jason660519/aiyo-engine/tree/main/services/TW/Taiwan_Taipei_City_Property_CAD_Drawing_Service) has no code, so the country abstraction has never been tested. The [`landscape`](https://github.com/jason660519/aiyo-engine/tree/main/packages/All_Countries_Shared/src/aiyo_all_countries_shared/landscape) package is an empty scaffold.
 
 [Vision](../01_requirements/vision.md) names multi-jurisdiction coverage, traceable evidence and CAD/3D output as the moat. This ADR sets the architecture that makes the drawing part of that claim true.
 
@@ -47,15 +47,15 @@ design intent ──► Building Model (JSON) ──► view generators ──�
 
 | Layer | Owns | Contains no | Home (target) |
 | --- | --- | --- | --- |
-| **L0 Global core** | Building model schema (site, levels, polygonal footprints, spaces, walls, openings, cores, parking, landscape); view generators (plan cut, section, elevation, site plan, area schedules); renderers (SVG, PDF, DXF, later IFC); plugin registry; check framework; visual diff. **Solvers** that write into the model: landscape planner, parking layout, massing, sun and shadow, unit mix. | Country standards, regulation values, case data | [`packages/All_Countries_Shared`](../../packages/All_Countries_Shared/) (split into dedicated drawing-core and solver packages once they outgrow it) |
-| **L1 Country standard pack** | Drawing conventions as data: line weights, layers, symbols and hatches, dimension style, title block, sheet numbering scheme, scales, paper, units, drawing language. National building rules used by checks. Examples: AU = AS 1100 + NCC/BCA + AS 2890; TW = CNS 11567 + 建築技術規則; US = NCS. | State or council rules, case data | `packages/<Country>_Shared/` (AU today: [`Australia_Shared`](../../packages/Australia_Shared/)) |
-| **L2 State / council pack** | Which drawings a lodgement requires (for example NSW DA submission requirements per council); state and council controls used by checks (ADG, LEP, DCP). | Case data | `packages/<Country>_<State>_Shared/` (NSW today: [`Australia_New_South_Wales_Shared`](../../packages/Australia_New_South_Wales_Shared/)) |
-| **L3 Sheet-set template** | A sheet set per building type and lodgement (for example "NSW residential flat building DA set", "NSW shop top housing DA set"). The sheet list is **expanded from the model**: number of levels, basement or not, number of buildings. Nothing is hardcoded to 79 sheets. | Case data | The country/state drawing service, for example [`Australia_New_South_Wales_Property_CAD_Drawing_Service`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/) |
+| **L0 Global core** | Building model schema (site, levels, polygonal footprints, spaces, walls, openings, cores, parking, landscape); view generators (plan cut, section, elevation, site plan, area schedules); renderers (SVG, PDF, DXF, later IFC); plugin registry; check framework; visual diff. **Solvers** that write into the model: landscape planner, parking layout, massing, sun and shadow, unit mix. | Country standards, regulation values, case data | [`packages/All_Countries_Shared`](https://github.com/jason660519/aiyo-engine/tree/main/packages/All_Countries_Shared) (split into dedicated drawing-core and solver packages once they outgrow it) |
+| **L1 Country standard pack** | Drawing conventions as data: line weights, layers, symbols and hatches, dimension style, title block, sheet numbering scheme, scales, paper, units, drawing language. National building rules used by checks. Examples: AU = AS 1100 + NCC/BCA + AS 2890; TW = CNS 11567 + 建築技術規則; US = NCS. | State or council rules, case data | `packages/<Country>_Shared/` (AU today: [`Australia_Shared`](https://github.com/jason660519/aiyo-engine/tree/main/packages/Australia_Shared)) |
+| **L2 State / council pack** | Which drawings a lodgement requires (for example NSW DA submission requirements per council); state and council controls used by checks (ADG, LEP, DCP). | Case data | `packages/<Country>_<State>_Shared/` (NSW today: [`Australia_New_South_Wales_Shared`](https://github.com/jason660519/aiyo-engine/tree/main/packages/Australia_New_South_Wales_Shared)) |
+| **L3 Sheet-set template** | A sheet set per building type and lodgement (for example "NSW residential flat building DA set", "NSW shop top housing DA set"). The sheet list is **expanded from the model**: number of levels, basement or not, number of buildings. Nothing is hardcoded to 79 sheets. | Case data | The country/state drawing service, for example [`Australia_New_South_Wales_Property_CAD_Drawing_Service`](https://github.com/jason660519/aiyo-engine/tree/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service) |
 | **L4 Case** | Site, options, model JSON, `drawing_profile.json`, per-case overrides, issued revisions. | — | `local_workspace/<case>/` (gitignored), later the production store |
 
 Rules:
 
-1. Dependencies point downward only (L4 → L3 → L2 → L1 → L0), consistent with the existing [import boundary test](../../packages/All_Countries_Shared/tests/test_import_boundaries.py).
+1. Dependencies point downward only (L4 → L3 → L2 → L1 → L0), consistent with the existing [import boundary test](https://github.com/jason660519/aiyo-engine/blob/main/packages/All_Countries_Shared/tests/test_import_boundaries.py).
 2. Addresses, street names, site bearings, lot IDs and option IDs exist only in L4. Engine code (L0–L3) reads them from the case. This is about generality, not secrecy: case material that is public on purpose (such as the 64 Union Rd case study) can still live in `case_studies/` or the README.
 3. Standard and regulation values in L1 and L2 are **data files with a schema**, and every value cites its source clause (for example `AS 1100.101 §x.y`). Logic that applies them stays in Python. Values marked "to be verified" stay flagged until a qualified reviewer confirms them.
 4. A country is supported only when its L1 pack passes the same L0 test suite as AU. A second country (TW) is the proof that the abstraction holds.
@@ -65,7 +65,7 @@ Rules:
 The renderer alone is not defensible; open libraries (ezdxf, IfcOpenShell) and commercial tools already render drawings from models. The defensible assets are the ones that compound with every case:
 
 - jurisdiction packs (L1, L2) with clause-level traceability, per council;
-- the [pitfalls register](../04_quality/3d_pitfalls_register.md) and its guard tests;
+- the [pitfalls register](https://github.com/jason660519/aiyo-engine/blob/main/docs/04_quality/3d_pitfalls_register.md) and its guard tests;
 - a backtest set of real, reviewed cases that every engine change must pass;
 - sign-off by human specialists on the output.
 
@@ -83,7 +83,7 @@ Each step is a separate pull request with tests. Steps 1–3 come first because 
 
 ## 4. Consequences
 
-- New sheets are written against the model and the standard pack, never against one site. Contributors follow [`contributing_sheets.md`](../../services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/contributing_sheets.md), which step 1 rewrites to be case-neutral.
+- New sheets are written against the model and the standard pack, never against one site. Contributors follow [`contributing_sheets.md`](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/docs/contributing_sheets.md), which step 1 rewrites to be case-neutral.
 - Standard values become reviewable by architects without reading Python.
 - Short-term cost: steps 1–2 touch most of the 79 sheet files. The visual diff makes these refactors safe.
 - Token cost per drawing set falls as the engine matures, which feeds the service fee schedule.

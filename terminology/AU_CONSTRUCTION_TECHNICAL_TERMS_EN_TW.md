@@ -117,7 +117,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — DA
 - **Meaning** — An application for development consent under the NSW Environmental Planning and Assessment Act 1979. A local DA is determined by the council or the Local Planning Panel.
 - **意義** — 依《1979 年環境規劃與評估法》提出的開發申請；本地 DA 由 Council 或 Local Planning Panel 決定。
-- **Source** — [local_da_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md)
+- **Source** — [local_da_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="ssd"></a><a id="ssd-zh"></a>
@@ -127,7 +127,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — SSD
 - **Meaning** — Development declared state significant under section 4.36 of the EP&A Act, determined by the Minister for Planning or the Independent Planning Commission.
 - **意義** — 依 EP&A Act 第 4.36 條宣告的州重大開發，由規劃廳長或 IPC 決定。
-- **Source** — [ssd_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
+- **Source** — [ssd_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="rsd"></a><a id="rsd-zh"></a>
@@ -137,7 +137,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — RSD
 - **Meaning** — A local DA with a different determiner, still assessed under section 4.15. Currency note: the knowledge baseline records that the Planning System Reforms Act 2025 abolished this pathway, so verify before use.
 - **意義** — 由不同決定者審理的本地 DA，仍依第 4.15 條評估。時效注意：知識庫記載 Planning System Reforms Act 2025 已廢除此途徑，使用前須查證。
-- **Source** — [local_da_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md) currency statement
+- **Source** — [local_da_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md) currency statement
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="cdc"></a><a id="cdc-zh"></a>
@@ -147,7 +147,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — CDC
 - **Meaning** — A certificate pathway for development that meets the applicable statutory standards. The report catalogue marks the CDC versus DA pathway as still to be verified.
 - **意義** — 符合法定標準時可採的證書途徑；報告目錄將 CDC 或 DA 的途徑判斷標為待驗證。
-- **Source** — [report-catalogue.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/report-catalogue.md) item 06
+- **Source** — [report-catalogue.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/docs/report-catalogue.md) item 06
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="see"></a><a id="see-zh"></a>
@@ -157,7 +157,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — SEE
 - **Meaning** — The main document of a local DA submission.
 - **意義** — 本地 DA 送件的主文件。
-- **Source** — [local_da_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md)
+- **Source** — [local_da_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/local_da_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="eis"></a><a id="eis-zh"></a>
@@ -167,7 +167,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — EIS
 - **Meaning** — The main document every SSD must include, with a declaration. Its sections must respond to the SEARs.
 - **意義** — SSD 必備的主文件，附 Declaration；各節須回應 SEARs。
-- **Source** — [ssd_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
+- **Source** — [ssd_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="sears"></a><a id="sears-zh"></a>
@@ -177,7 +177,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — SEARs
 - **Meaning** — Requirements issued by the Planning Secretary at the scoping stage. They drive the content of the EIS.
 - **意義** — 規劃廳長於 scoping 階段核發的要求，決定 EIS 的內容。
-- **Source** — [ssd_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
+- **Source** — [ssd_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="rts"></a><a id="rts-zh"></a>
@@ -187,7 +187,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — RtS
 - **Meaning** — The report lodged after public exhibition. It is mandatory for SSD.
 - **意義** — 展覽後提交的報告；SSD 為強制。
-- **Source** — [ssd_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
+- **Source** — [ssd_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="dvs"></a><a id="dvs-zh"></a>
@@ -197,7 +197,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — DVS
 - **Meaning** — A statement verifying the design quality of apartment development. Apartments still require a DVS under the SSD pathway.
 - **意義** — 驗證公寓設計品質的聲明；SSD 途徑下的公寓仍須 DVS。
-- **Source** — [pathway_decision_matrix.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md)
+- **Source** — [pathway_decision_matrix.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="basix"></a><a id="basix-zh"></a>
@@ -207,7 +207,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — BASIX
 - **Meaning** — The NSW residential sustainability index. New residential development and alterations require a BASIX certificate generated by the online tool against stamped plans.
 - **意義** — 新南威爾斯州住宅永續指標；新建住宅與增改建須提交 BASIX 證書，由線上工具依已蓋章圖說產出。
-- **Source** — [00-index.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/templates/blank-forms/00-index.md) item C4
+- **Source** — [00-index.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/templates/blank-forms/00-index.md) item C4
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="esd"></a><a id="esd-zh"></a>
@@ -217,7 +217,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — ESD
 - **Meaning** — An appendix category in a DA or SSD submission set.
 - **意義** — DA 或 SSD 送件附錄類別之一。
-- **Source** — [ssd_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
+- **Source** — [ssd_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="ipc"></a><a id="ipc-zh"></a>
@@ -227,7 +227,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — IPC
 - **Meaning** — The body that determines some SSD applications.
 - **意義** — 部分 SSD 申請的決定機關。
-- **Source** — [ssd_document_requirements.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
+- **Source** — [ssd_document_requirements.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/ssd_document_requirements.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="dphi"></a><a id="dphi-zh"></a>
@@ -237,7 +237,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — DPHI
 - **Meaning** — The NSW state planning authority named as the source of SEARs and BASIX material.
 - **意義** — 州規劃主管機關；SEARs 與 BASIX 相關文件的來源機關。
-- **Source** — [00-index.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/templates/blank-forms/00-index.md) item S1
+- **Source** — [00-index.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/templates/blank-forms/00-index.md) item S1
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="hpc"></a><a id="hpc-zh"></a>
@@ -247,7 +247,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — HPC
 - **Meaning** — A contribution item listed on the NSW Planning Portal.
 - **意義** — 規劃入口網站上列出的 contribution 項目。
-- **Source** — [SKILL_nsw_planning_portal_download.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/SKILL_nsw_planning_portal_download.md)
+- **Source** — [SKILL_nsw_planning_portal_download.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/SKILL_nsw_planning_portal_download.md)
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="civ"></a><a id="civ-zh"></a>
@@ -257,7 +257,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — CIV
 - **Meaning** — The legacy development value measure used for threshold tests before 4 March 2024. From that date the tests use estimated development cost excluding GST.
 - **意義** — 2024 年 3 月 4 日前舊制門檻採用的開發價值用語；該日起改用未稅 EDC。
-- **Source** — [pathway_decision_matrix.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md) cost correction 2026-12-16
+- **Source** — [pathway_decision_matrix.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md) cost correction 2026-12-16
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="edc"></a><a id="edc-zh"></a>
@@ -267,7 +267,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — EDC
 - **Meaning** — The development cost measure used for planning thresholds from 4 March 2024, excluding GST, supported by a quantity surveyor cost report.
 - **意義** — 2024 年 3 月 4 日起採用的未稅開發成本；須由工料測量師出具成本報告支持。
-- **Source** — [pathway_decision_matrix.md](../services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md) cost correction 2026-12-16
+- **Source** — [pathway_decision_matrix.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Development_Application_Service/knowledge/pathway_decision_matrix.md) cost correction 2026-12-16
 - **Scope / Status** — AU-NSW · Draft
 
 <a id="gst"></a><a id="gst-zh"></a>
@@ -407,7 +407,7 @@ Australian construction and development application vocabulary: planning instrum
 - **Abbreviation** — NCC
 - **Meaning** — The national construction code. The study process records the NCC class at G1 and resolves it at G5.
 - **意義** — 澳洲國家建築規範；研究流程於 G1 記錄其 class，G5 才解決。
-- **Source** — [AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md](../services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md) G1
+- **Source** — [AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md](https://github.com/jason660519/aiyo-engine/blob/main/services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/AU_NSW_Penrith_Site_FEASIBILITY_STUDY_PROCESS.md) G1
 - **Scope / Status** — AU · Draft
 
 <a id="bca"></a><a id="bca-zh"></a>
