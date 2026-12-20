@@ -49,6 +49,7 @@
 !/services/AU/*_Service/templates/**/*.json
 !/services/AU/*_Service/templates/**/.gitkeep
 !/services/AU/*_Service/schemas/**/*.json
+!/services/AU/*_Service/samples/*.json
 !/services/TW/*_Service/*.md
 !/services/US/*/*.md
 
