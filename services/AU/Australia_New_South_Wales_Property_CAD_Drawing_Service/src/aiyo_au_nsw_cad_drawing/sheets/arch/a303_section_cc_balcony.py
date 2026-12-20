@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Section C-C — Street Balcony & Living Interface',
     title_zh='剖面圖 C-C（臨街陽台、防窺百葉與客廳介面）',
-    regulations=("ADG 3F-1", "Penrith DCP 2014"),
+    regulations=("ADG 3F-1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-303", ctx.revision, ctx.model.profile)

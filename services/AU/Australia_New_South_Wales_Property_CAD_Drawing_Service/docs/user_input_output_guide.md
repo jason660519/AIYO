@@ -42,7 +42,7 @@ The buyer only needs to provide basic site identification and intent — **they 
 
 | Field | Required | Description | Example |
 | --- | --- | --- | --- |
-| `address` | Yes | Street address of the site | `"64 Union Road, Penrith NSW 2750"` |
+| `address` | Yes | Street address of the site | `"12 Sample Road, Suburb NSW 2000"` |
 | `jurisdiction` | Yes | Jurisdiction code | `"au-nsw"` |
 | `parcels.included` | Yes | Lot/DP IDs included in the development | `["Lot 1 DP 123456"]` |
 | `parcels.excluded` | No | Adjacent/excluded Lot/DP IDs | `[]` |

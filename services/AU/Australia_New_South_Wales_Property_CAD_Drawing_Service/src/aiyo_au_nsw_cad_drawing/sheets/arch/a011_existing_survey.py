@@ -38,6 +38,6 @@ def render(ctx: SheetContext) -> Sheet79:
     p.ref(240 + front_w / 2, 350, "01", "A-040")
     p.ref(240 + front_w / 2, 385, "02", "A-902")
     p.note("SURVEY HOLD", "Geometry derived from study DXF. Registered surveyor AHD contours, bearings, easements & sewer invert levels are mandatory prior to DA.", R)
-    p.note("FRONTAGE OBLIQUITY", "Front boundary rises +0.521 m east-to-west on 64 Union Rd. Verify perpendicular setbacks against registered survey.")
+    p.note("FRONTAGE OBLIQUITY", "{fact_frontage_obliquity}")
     p.key_plan()
     return p

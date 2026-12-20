@@ -24,10 +24,10 @@ def render(ctx: SheetContext) -> Sheet79:
         78,
         [("TAG", 32), ("LOCATION", 105), ("W × H (mm)", 68), ("SILL / HEAD", 65), ("GLAZING / FRL / FINISH", 175), ("QTY", 40)],
         [
-            ["W01", "South Living / Balcony Slider", "3,000 × 2,400", "0 / 2,400", "EF-08 Black Al + EF-09 Acoustic DG", "18"],
-            ["W02", "South Bedroom Fixed/Awning", "1,800 × 2,100", "300 / 2,400", "EF-08 Black Al + EF-09 Low-E DG", "18"],
-            ["W03", "North Living / POS Slider", "3,200 × 2,400", "0 / 2,400", "EF-08 Black Al + EF-09 Clear DG", "18"],
-            ["W04", "North Bedroom Window", "2,200 × 2,100", "300 / 2,400", "EF-08 Black Al + EF-09 Low-E DG", "22"],
+            ["W01", "North Living / Balcony Slider", "3,000 × 2,400", "0 / 2,400", "EF-08 Black Al + EF-09 Acoustic DG", "18"],
+            ["W02", "North Bedroom Fixed/Awning", "1,800 × 2,100", "300 / 2,400", "EF-08 Black Al + EF-09 Low-E DG", "18"],
+            ["W03", "South Living / POS Slider", "3,200 × 2,400", "0 / 2,400", "EF-08 Black Al + EF-09 Clear DG", "18"],
+            ["W04", "South Bedroom Window", "2,200 × 2,100", "300 / 2,400", "EF-08 Black Al + EF-09 Low-E DG", "22"],
             ["W05", "East/West Side Privacy Window", "1,800 × 1,500", "900 / 2,400", "EF-07 Bronze Privacy Louvers + DG", "32"],
             ["D01", "Ground Residential Entry Auto", "1,800 × 2,400", "0 / 2,400", "Frameless Toughened Glass + Access", "1"],
             ["D02", "Unit Entry Fire Door (Sole Occ)", "920 × 2,100", "0 / 2,100", "Solid Core -/60/30 Self-Closing", "18"],
@@ -52,6 +52,6 @@ def render(ctx: SheetContext) -> Sheet79:
             p.line(ox + ow / 2, oy, ox + ow / 2, oy + oh, K, 0.4)
         p.txt(ox + ow / 2, 300, otag, 3.3, T, "middle", True)
         p.txt(ox + ow / 2, 307, odim, 2.9, M, "middle")
-    p.note("BASIX & ACOUSTICS", "All residential glazing subject to BASIX thermal certificate and Union Rd traffic noise acoustic assessment (U-value & Rw pending).")
+    p.note("BASIX & ACOUSTICS", "All residential glazing subject to BASIX thermal certificate and {street_short} traffic noise acoustic assessment (U-value & Rw pending).")
     p.key_plan()
     return p

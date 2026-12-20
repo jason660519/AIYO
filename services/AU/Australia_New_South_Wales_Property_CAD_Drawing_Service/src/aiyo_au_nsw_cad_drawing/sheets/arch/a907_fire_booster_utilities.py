@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Fire Booster, Electrical Substation & Utility Tie-Ins',
     title_zh='消防加壓設備、電力變電與管線銜接',
-    regulations=("Penrith DCP 2014", "AS 3500.3"),
+    regulations=("{dcp}", "AS 3500.3"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-907", ctx.revision, ctx.model.profile)

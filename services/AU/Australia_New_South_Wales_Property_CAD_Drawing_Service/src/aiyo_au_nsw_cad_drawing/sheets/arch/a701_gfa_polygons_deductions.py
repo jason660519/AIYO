@@ -14,7 +14,7 @@ from ...register79 import B, K, M, P, R, T, W, Sheet79
     scale=200,
     title_en="Floor-by-Floor GFA Polygons & Setback Deductions",
     title_zh="逐層樓地板面積 (GFA) 與退縮扣除檢討",
-    regulations=("Penrith LEP 2010 Cl 4.4",),
+    regulations=("{lep} Cl 4.4",),
 )
 def render(ctx: SheetContext) -> Sheet79:
     m = ctx.model

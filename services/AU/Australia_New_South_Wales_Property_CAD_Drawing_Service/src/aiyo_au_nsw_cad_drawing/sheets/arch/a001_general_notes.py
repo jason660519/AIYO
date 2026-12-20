@@ -30,7 +30,7 @@ def render(ctx: SheetContext) -> Sheet79:
             "• BCA / NCC 2022 Volume One — Class 2 Residential Flat Building, Type A Construction.",
             "• Effective height ~28.0 m (>25 m): requires dual fire-isolated exits, sprinklers, EWIS.",
             "• SEPP (Housing) 2021 / Apartment Design Guide (ADG) solar, ventilation & separation.",
-            "• Penrith LEP 2010 & DCP 2014 — FSR (2.860 prov.) & Height (28.60 m prov.) holds active.",
+            "• {instruments} — FSR (2.860 prov.) & Height (28.60 m prov.) holds active.",
         ]),
         ("03 DESIGN RESOLUTIONS", [
             "• B1 EV Parking: RC columns, lift jambs, transfer beam & 18-bay vs 15-bay study.",

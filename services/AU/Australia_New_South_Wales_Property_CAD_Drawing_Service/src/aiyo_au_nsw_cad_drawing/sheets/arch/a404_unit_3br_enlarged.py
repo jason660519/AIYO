@@ -39,7 +39,7 @@ def render(ctx: SheetContext) -> Sheet79:
         [("ELEMENT", 78), ("R05 DIMENSION", 78), ("ADG / NCC STATUS", 142)],
         [
             ["Bed 3 Net Width (R05)", "3,050 × 3,300 mm = 10.07 m²", "RESOLVED: +750 mm vs R04 2.30 m conflict (ADG >= 3.0 m)"],
-            ["Bed 1 Master", "3,600 × 3,600 mm = 12.96 m²", "Direct North glazing + ensuite"],
+            ["Bed 1 Master", "3,600 × 3,600 mm = 12.96 m²", "South (rear) glazing + ensuite"],
             ["Bed 2", "3,600 × 3,300 mm = 11.88 m²", "East highlight + built-in robe"],
             ["Living / Kitchen / Bal", "4.55×7.3 m + 9.6 m² Bal", "Open-plan living + dual bath/laundry wet core"],
         ],

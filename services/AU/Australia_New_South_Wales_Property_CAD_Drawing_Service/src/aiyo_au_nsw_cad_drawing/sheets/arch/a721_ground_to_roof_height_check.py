@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=200,
     title_en='Existing Ground to Roof & Parapet Height Check',
     title_zh='地面至屋頂女兒牆與突出物高度檢討',
-    regulations=("Penrith LEP 2010 Cl 4.3", "ADG 3F-1"),
+    regulations=("{lep} Cl 4.3", "ADG 3F-1"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-721", ctx.revision, ctx.model.profile)

@@ -1,7 +1,7 @@
 """One naming rule for options and drawings.
 
-Option label:  64 Union Rd, Penrith · STH-G8-NB · Shop top housing G+8, no basement
-Drawing file:  64-Union-Rd-Penrith_STH-G8-NB_A-100_Ground-Floor-and-Site-Plan_R01.svg
+Option label:  12 Sample Rd, Suburb · STH-G8-NB · Shop top housing G+8, no basement
+Drawing file:  12-Sample-Rd-Suburb_STH-G8-NB_A-100_Ground-Floor-and-Site-Plan_R01.svg
 
 An underscore separates fields and a hyphen joins words inside a field. An option code reads
 <type>-<storeys above ground>-<basement>: B1, B2 or NB for no basement, left out while undecided.
@@ -12,11 +12,16 @@ import re
 _SHORT = {"Road": "Rd", "Street": "St", "Avenue": "Ave", "Highway": "Hwy"}
 
 
-def short_address(profile: dict) -> str:
-    """`64 Union Road` + `Penrith NSW 2750` (or both in `address`) -> `64 Union Rd, Penrith`."""
-    street, _, rest = str(profile.get("address") or "Unnamed site").partition(",")
+def shorten(text: str) -> str:
     for long, short in _SHORT.items():
-        street = re.sub(rf"\b{long}\b", short, street, flags=re.IGNORECASE)
+        text = re.sub(rf"\b{long}\b", short, text, flags=re.IGNORECASE)
+    return text
+
+
+def short_address(profile: dict) -> str:
+    """`12 Sample Road` + `Suburb NSW 2000` (or both in `address`) -> `12 Sample Rd, Suburb`."""
+    street, _, rest = str(profile.get("address") or "Unnamed site").partition(",")
+    street = shorten(street)
     place = re.sub(r"\s+(NSW|VIC|QLD|SA|WA|TAS|ACT|NT)\b.*$", "", (rest or profile.get("locality") or "").strip())
     return f"{street.strip()}, {place}" if place else street.strip()
 

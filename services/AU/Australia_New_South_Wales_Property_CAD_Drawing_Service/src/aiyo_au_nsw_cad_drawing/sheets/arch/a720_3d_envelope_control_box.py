@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=200,
     title_en='3D Building Envelope vs Provisional Control Box',
     title_zh='3D 建築量體包絡與暫用高度控制盒檢討',
-    regulations=("Penrith LEP 2010 Cl 4.3", "ADG 3F-1"),
+    regulations=("{lep} Cl 4.3", "ADG 3F-1"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-720", ctx.revision, ctx.model.profile)

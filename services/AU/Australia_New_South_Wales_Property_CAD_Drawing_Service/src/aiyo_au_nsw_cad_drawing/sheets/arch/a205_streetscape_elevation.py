@@ -1,4 +1,4 @@
-"""A-205: Continuous Streetscape — 60 / 64 / 66 Union Road (1:200) sheet plugin."""
+"""A-205: Continuous Streetscape — site and neighbours (1:200) sheet plugin."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ from ...register79 import Sheet79
     discipline="arch",
     jurisdiction="au-nsw",
     scale=200,
-    title_en='Continuous Streetscape — 60 / 64 / 66 Union Road',
-    title_zh='連續街廓立面圖（60 / 64 / 66 號與棟距）',
-    regulations=("ADG 3C-1", "Penrith DCP 2014"),
+    title_en='Continuous Streetscape — {east_no} / {site_no} / {west_no} {street}',
+    title_zh='連續街廓立面圖（{east_no} / {site_no} / {west_no} 號與棟距）',
+    regulations=("ADG 3C-1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-205", ctx.revision, ctx.model.profile)
-    draw_streetscape_sheet(p, ctx.model, 'CONTINUOUS UNION ROAD STREETSCAPE — 60 / 64 / 66 UNION ROAD (1:200)', oblique=False)
+    draw_streetscape_sheet(p, ctx.model, 'CONTINUOUS {STREET} STREETSCAPE — {east_no} / {site_no} / {west_no} {STREET} (1:200)', oblique=False)
     return p

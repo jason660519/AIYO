@@ -11,9 +11,10 @@ from aiyo_all_countries_shared.georeference import validate_existing_site_model
 from aiyo_all_countries_shared.landscape import LayoutInput, Rect, auto_layout, validate_landscape
 from aiyo_au_nsw_shared.functions.landscape_controls import adg_deep_soil_min_dim, check_landscape
 
+from .naming import shorten
 from .options import PREFIX, discover_options, label, option_court, read_option
-from .parking import union_parking
-from .site_frame import penrith_june21_sun_vector, site_rotation
+from .parking import transfer_deck, uses_transfer_deck
+from .site_frame import june21_sun_vector, site_latitude, site_rotation
 
 
 def _dedup_orthogonal(pts: list[list[float]]) -> list[list[float]]:
@@ -41,10 +42,10 @@ def load_site_model(study: Path | None, validate: bool = True) -> dict:
     return payload
 
 
-VERGE_CLEARANCE_M = 1.0  # HOLD: confirm against Penrith DCP / AS 2890.1 / Endeavour Energy before treating as a rule
+VERGE_CLEARANCE_M = 1.0  # HOLD: confirm against the council DCP / AS 2890.1 / Endeavour Energy before treating as a rule
 
 
-def driveway_conflicts(sm: dict, b1_parking: dict) -> list[dict]:
+def driveway_conflicts(sm: dict, b1_parking: dict, street: str = "street") -> list[dict]:
     """Verge objects in the crossover corridor (between the title boundary and the kerb). Any hit is a FAIL."""
     drive = b1_parking.get("ground_driveway") or {}
     if "x" not in drive or "w" not in drive:
@@ -66,7 +67,7 @@ def driveway_conflicts(sm: dict, b1_parking: dict) -> list[dict]:
                     "severity": "FAIL",
                     "offset_from_centreline_m": round(abs(px - centre), 2),
                     "message": (
-                        f"FAIL: {obj['id']} {kind} in the Union Rd verge is {abs(px - centre):.2f} m from the "
+                        f"FAIL: {obj['id']} {kind} in the {street} verge is {abs(px - centre):.2f} m from the "
                         f"{drive.get('side', '').lower()} driveway centreline ({abs(py):.1f} m north of the boundary). "
                         "Relocate it (owner approval) or move the driveway."
                     ),
@@ -116,7 +117,9 @@ def build_landscape(
     return payload
 
 
-def _site_model_payload(sm: dict, site_vertices: list, b1_parking: dict) -> tuple[dict | None, list[str]]:
+def _site_model_payload(
+    sm: dict, site_vertices: list, b1_parking: dict, street: str = "street"
+) -> tuple[dict | None, list[str]]:
     if not sm:
         return None, []
     holds = []
@@ -127,7 +130,7 @@ def _site_model_payload(sm: dict, site_vertices: list, b1_parking: dict) -> tupl
     )
     if len(lot) != len(site_vertices) or drift > 0.05:
         holds.append(f"Lot polygon differs from the georeferenced existing site model by {drift:.2f} m")
-    conflicts = driveway_conflicts(sm, b1_parking)
+    conflicts = driveway_conflicts(sm, b1_parking, street)
     holds.extend(c["message"] for c in conflicts)
     tile = sm.get("orthophoto_tile")
     return {
@@ -163,8 +166,7 @@ def resolve_study_assets(study: Path | None) -> dict[str, Path]:
             break
 
     webodm_candidates = (
-        root
-        / "01_User_Input/02_Survey_and_PointCloud/WebODM 9-19-2018-all/odm_texturing/odm_textured_model_geo.glb",
+        *sorted(root.glob("01_User_Input/02_Survey_and_PointCloud/WebODM*/odm_texturing/odm_textured_model_geo.glb")),
         root / "CADs/PointCloud/odm_textured_model_geo.glb",
     )
     for path in webodm_candidates:
@@ -209,13 +211,11 @@ def _level_sheet_id(level_id: str) -> str:
 
 def _build_b1_parking(
     m: Any,
-    fixture_id: str,
     site_frontage: float,
     site_depth: float,
 ) -> dict[str, Any]:
-    is_union = fixture_id in ("sample_g9", "study")
-    if is_union:
-        return union_parking(m)
+    if uses_transfer_deck(m):
+        return transfer_deck(m)
 
     # Generic case-agnostic layout scaled to lot dimensions
     exc_w = round(max(12.0, min(site_frontage - 2.0, m.w + 2.4)), 2)
@@ -329,43 +329,9 @@ def _build_b1_parking(
     }
 
 
-def _build_streets(
-    fixture_id: str,
-    site_frontage: float,
-    site_depth: float,
-    profile: dict[str, Any],
-) -> list[dict[str, Any]]:
-    is_union = fixture_id in ("sample_g9", "study")
-    if is_union:
-        return [
-            {
-                "id": "union_road",
-                "name": "UNION ROAD (NORTH FRONTAGE)",
-                "side": "NORTH",
-                "x": -38.0,
-                "y": -11.5,
-                "w": 112.0,
-                "d": 9.0,
-            },
-            {
-                "id": "vista_street",
-                "name": "VISTA STREET (SOUTH REAR)",
-                "side": "SOUTH",
-                "x": -38.0,
-                "y": 69.0,
-                "w": 112.0,
-                "d": 8.0,
-            },
-            {
-                "id": "worth_street",
-                "name": "WORTH STREET (EAST)",
-                "side": "EAST",
-                "x": -34.0,
-                "y": -11.5,
-                "w": 8.0,
-                "d": 88.5,
-            },
-        ]
+def _build_streets(site_frontage: float, site_depth: float, profile: dict[str, Any]) -> list[dict[str, Any]]:
+    if "streets" in profile:
+        return profile["streets"]
     street = str(profile.get("street", "FRONT STREET")).upper()
     rear = str(profile.get("rear", "REAR LANE")).upper()
     return [
@@ -391,16 +357,12 @@ def _build_streets(
 
 
 def _build_neighbours(
-    fixture_id: str,
     site_frontage: float,
+    profile: dict[str, Any],
     pointcloud_path: Path | None,
 ) -> list[dict[str, Any]]:
-    # Local parameter frame (design_parameters.json):
-    #   x = 0 is EAST boundary (60 Union Rd, townhouses),
-    #   x = frontage is WEST boundary (66 Union Rd, apartments),
-    #   y = 0 is NORTH frontage (Union Rd), y increases SOUTH toward rear (Vista St).
-    is_union = fixture_id in ("sample_g9", "study")
-    if not is_union:
+    """Neighbours recorded in the case profile, with measured values from the point cloud when it is there."""
+    if "neighbours" not in profile:
         return [
             {
                 "id": "east",
@@ -444,73 +406,30 @@ def _build_neighbours(
             },
         ]
 
-    east_eave, east_ridge = 6.3, 7.7
-    east_w2f, east_w2w = 6.45, 9.45
-    west_eave, west_ridge = 9.8, 12.9
-    west_w2f, west_w2w = 3.35, 6.35
-    west_balcony_txt = "4.80-5.25"
-    prov = "Point-Cloud 2018 (cached)"
-
-    if pointcloud_path and pointcloud_path.is_file():
-        pc = json.loads(pointcloud_path.read_text(encoding="utf-8"))
-        nbrs = pc.get("neighbours", {})
-        e = nbrs.get("60_Union_Rd_East", {})
-        w = nbrs.get("66_Union_Rd_West", {})
-        east_eave = float(e.get("measured_eave_height_m", east_eave))
-        east_ridge = float(e.get("measured_ridge_height_m", east_ridge))
-        east_w2f = float(e.get("main_2f_wall_to_64_fence_m", east_w2f))
-        east_w2w = float(e.get("wall_to_wall_to_2f_main_wall_m", east_w2w))
-        west_eave = float(w.get("measured_eave_height_m", west_eave))
-        west_ridge = float(w.get("measured_ridge_height_m", west_ridge))
-        west_w2f = float(w.get("main_wall_to_64_fence_m", west_w2f))
-        west_w2w = float(w.get("wall_to_wall_to_main_wall_m", west_w2w))
-        b_range = w.get("wall_to_wall_to_balcony_m")
-        if isinstance(b_range, list) and len(b_range) == 2:
-            west_balcony_txt = f"{b_range[0]:.2f}-{b_range[1]:.2f}"
-        prov = "Point-Cloud 2018 (live)"
-
-    return [
-        {
-            "id": "east",
-            "label": "60 Union Rd (East)",
-            "built_form": "5x 2F Townhouses (SP21164)",
-            "side": "EAST",
-            "units": 5,
-            "balconies_side": None,
-            "x": round(-(east_w2f + 12.6), 2),
-            "y": 6.0,
-            "w": 12.6,
-            "d": 29.0,
-            "eave_m": east_eave,
-            "ridge_m": east_ridge,
-            "wall_to_fence_m": east_w2f,
-            "wall_to_wall_m": east_w2w,
-            "balcony_clearance_m": None,
-            "provenance": prov,
-            "color": "#ddd5c7",
-            "sheet_id": "A-040",
-        },
-        {
-            "id": "west",
-            "label": "66 Union Rd (West)",
-            "built_form": "3F Red-Brick Apartments (DP880723)",
-            "side": "WEST",
-            "units": 1,
-            "balconies_side": "EAST",
-            "x": round(site_frontage + west_w2f, 2),
-            "y": 5.8,
-            "w": 14.0,
-            "d": 24.5,
-            "eave_m": west_eave,
-            "ridge_m": west_ridge,
-            "wall_to_fence_m": west_w2f,
-            "wall_to_wall_m": west_w2w,
-            "balcony_clearance_m": west_balcony_txt,
-            "provenance": prov,
-            "color": "#b87a64",
-            "sheet_id": "A-040",
-        },
-    ]
+    live = pointcloud_path is not None and pointcloud_path.is_file()
+    measured = json.loads(pointcloud_path.read_text(encoding="utf-8")).get("neighbours", {}) if live else {}
+    out = []
+    for n in profile["neighbours"]:
+        cloud = n["pointcloud"]
+        found = measured.get(cloud["key"], {})
+        value = {k: float(found.get(cloud["fields"][k], n[k])) for k in ("eave_m", "ridge_m", "wall_to_fence_m", "wall_to_wall_m")}
+        balcony = n["balcony_clearance_m"]
+        span = found.get(cloud["fields"].get("balcony_clearance_m"))
+        if isinstance(span, list) and len(span) == 2:
+            balcony = f"{span[0]:.2f}-{span[1]:.2f}"
+        gap = value["wall_to_fence_m"]
+        keep = ("id", "label", "built_form", "side", "units", "balconies_side", "y", "w", "d", "color")
+        out.append(
+            {
+                **{k: n[k] for k in keep},
+                **value,
+                "x": round(-(gap + n["w"]) if n["id"] == "east" else site_frontage + gap, 2),
+                "balcony_clearance_m": balcony,
+                "provenance": f"{cloud['source']} ({'live' if live else 'cached'})",
+                "sheet_id": "A-040",
+            }
+        )
+    return out
 
 
 def validate_geo_orientation(payload: dict[str, Any]) -> None:
@@ -555,9 +474,9 @@ def build_model3d_payload(
     m = ctx.model
     profile = m.profile or {}
     is_option = fixture_id.startswith(PREFIX)
-    # Union Road context (streets, neighbours) applies to the case's options; the G+9 figures below do not.
-    is_union = fixture_id in ("sample_g9", "study")
-    context_id = "study" if is_option else fixture_id
+    controls = profile.get("controls", {})
+    upper_setbacks = profile.get("upper_setbacks_m", {})
+    from_study = is_option or fixture_id == "study"
     design = m.source["design"]
     court = option_court(m) if is_option else None
 
@@ -566,13 +485,13 @@ def build_model3d_payload(
     site_frontage = round(max(xs) - min(xs), 3)
     site_depth = round(max(ys) - min(ys), 3)
 
-    setback_deduction = 43.74 if is_union else 0.0
+    setback_deduction = profile.get("setback_deduction_m2", 0.0)
     gfa_screen = round(m.gfa - setback_deduction, 2)
     if is_option:
         gfa_screen = design["metrics"]["gfa_total_m2"]
     fsr_screen = round(gfa_screen / m.area, 3)
-    fsr_control = 2.86 if is_union else 2.2
-    height_control_m = 28.6 if is_union else 21.0
+    fsr_control = controls.get("fsr", 2.2)
+    height_control_m = controls.get("height_m", 21.0)
     if is_option:
         fsr_control, height_control_m = design["target_fsr"], design["height_control_m"]
     core_overrun_m = float(profile.get("preview_top", round(m.top + 1.0, 2)))
@@ -592,19 +511,13 @@ def build_model3d_payload(
         levels = []
     for lv in m.levels:
         lid = lv["id"]
-        delta = 0.0
-        if is_union:
-            if lid == "L8":
-                delta = 1.45
-            elif lid == "L9":
-                delta = 2.60
         levels.append(
             {
                 "id": lid,
                 "label": f"{lid} Retail, lobby & EV" if is_option and lid == "G" else f"{lid} Ground Lobby" if lid == "G" else f"{lid} Apartments",
                 "elevation_m": round(float(lv["elevation_m"]), 3),
                 "height_m": round(float(lv["height_m"]), 3),
-                "front_setback_delta_m": delta,
+                "front_setback_delta_m": upper_setbacks.get(lid, 0.0),
                 "dwellings": [[str(t), float(a)] for t, a in lv["dwellings"]],
                 "sheet_id": _level_sheet_id(lid),
             }
@@ -615,28 +528,29 @@ def build_model3d_payload(
             "label": "ROOF & Core Overrun",
             "elevation_m": round(float(m.top), 3),
             "height_m": round(max(0.4, core_overrun_m - float(m.top)), 3),
-            "front_setback_delta_m": 2.60 if is_union else 0.0,
+            "front_setback_delta_m": upper_setbacks.get(m.levels[-1]["id"], 0.0),
             "dwellings": [],
             "sheet_id": _level_sheet_id("ROOF"),
         }
     )
 
-    study_assets = resolve_study_assets(study) if context_id == "study" else {}
-    streets = _build_streets(context_id, site_frontage, site_depth, profile)
+    study_assets = resolve_study_assets(study) if from_study else {}
+    streets = _build_streets(site_frontage, site_depth, profile)
     neighbours = _build_neighbours(
-        context_id,
         site_frontage,
+        profile,
         study_assets.get("pointcloud_json"),
     )
     if court:
         lane = court["lane"]
         b1_parking = {"ground_driveway": {**lane, "side": court["side"]}}
     else:
-        b1_parking = _build_b1_parking(m, fixture_id, site_frontage, site_depth)
+        b1_parking = _build_b1_parking(m, site_frontage, site_depth)
     site_model, site_model_holds = _site_model_payload(
-        load_site_model(study) if context_id == "study" else {},
+        load_site_model(study) if from_study else {},
         [[float(x), float(y)] for x, y in m.vertices],
         b1_parking,
+        shorten(str(profile.get("street", "street"))),
     )
     compass = {
         "frontage_faces": "NORTH",
@@ -648,9 +562,9 @@ def build_model3d_payload(
             f"Map fit RMS {site_model['frame']['rms_m']:.2f} m + grid convergence "
             f"{site_model['frame']['grid_convergence_deg']:+.2f}°"
             if site_model
-            else "R01 approximate north" if is_union or is_option else "Project north"
+            else "R01 approximate north" if is_option or "approx_bearing_deg" in profile else "Project north"
         ),
-        "solar_vectors": [penrith_june21_sun_vector(9 + i / 4) for i in range(25)],
+        "solar_vectors": [june21_sun_vector(9 + i / 4, site_latitude(m)) for i in range(25)],
         "world_axes": {
             "north": "-Z",
             "south": "+Z",
@@ -666,7 +580,7 @@ def build_model3d_payload(
     # An option's control envelope may rest on bonuses nobody has confirmed, so it never reads as a plain OK.
     within = "CONDITIONAL" if is_option else "OK"
     metrics = [
-        {"label": "Site Area", "value": f"{m.area:.1f} m2", "provenance": str(profile.get("lot")) if is_option else "DP 152527" if is_union else "Fixture", "tone": "ok"},
+        {"label": "Site Area", "value": f"{m.area:.1f} m2", "provenance": str(profile.get("lot")) if is_option else str(profile.get("plan_no", "Fixture")), "tone": "ok"},
         {"label": "GFA (screen)", "value": f"{gfa_screen:,.2f} m2", "provenance": "Proxy" if is_option else "Parametric R07", "tone": "approx"},
         {
             "label": "FSR vs Control",
@@ -706,13 +620,13 @@ def build_model3d_payload(
     ]
 
     holds = []
-    if is_union:
+    if controls and not is_option:
         holds = [
             "Survey, AHD datum & true north pending registered surveyor",
             f"FSR {fsr_screen:.3f} exceeds provisional {fsr_control:.3f} ({fsr_delta:+.3f})",
             f"Roof {m.top:.2f} m (+{height_delta:.2f} m) & core {core_overrun_m:.2f} m exceed {height_control_m:.2f} m control",
             b1_parking["status"],
-            "East crossover (moved from west: POLE01), setback use, lift enclosure and B1 headroom pending review",
+            *profile.get("holds", []),
             "Dual-stair core fire engineering (>25 m effective height) pending certifier",
         ]
     if is_option:

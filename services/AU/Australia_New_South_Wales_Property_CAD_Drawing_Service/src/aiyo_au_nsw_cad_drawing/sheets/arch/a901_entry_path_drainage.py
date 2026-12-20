@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Entry Path Structure, Grades & Surface Drainage',
     title_zh='入口道路結構、坡度與表面排水',
-    regulations=("Penrith DCP 2014", "AS 3500.3"),
+    regulations=("{dcp}", "AS 3500.3"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-901", ctx.revision, ctx.model.profile)

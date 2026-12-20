@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Bicycle Parking, Resident Storage & Services',
     title_zh='自行車停車、住戶儲藏室與機電服務空間',
-    regulations=("AS 1428.1", "Penrith DCP 2014"),
+    regulations=("AS 1428.1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-155", ctx.revision, ctx.model.profile)

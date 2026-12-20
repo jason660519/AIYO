@@ -34,9 +34,9 @@ def render(ctx: SheetContext) -> Sheet79:
         275,
         [("VIEW", 70), ("CAMERA FOCUS", 160), ("KEY ARCHITECTURAL VERIFICATION", 340)],
         [
-            ["01 Portal", "Union Rd Ground Entry", "Clear separation between glazed residential lobby and recessed car lift portal"],
-            ["02 Roof", "L8/L9 & Core Overrun", "Stepped front terrace (-1.45 m / -2.60 m) reduces visible bulk from Union Rd"],
-            ["03 Block", "Union Rd / Vista St Block", "Demonstrates transition between 60 Union (2F), 64 Union (G+9) and 66 Union (3F)"],
+            ["01 Portal", "{street_short} Ground Entry", "Clear separation between glazed residential lobby and recessed car lift portal"],
+            ["02 Roof", "L8/L9 & Core Overrun", "Stepped front terrace (-1.45 m / -2.60 m) reduces visible bulk from {street_short}"],
+            ["03 Block", "{street_short} / {rear_short} Block", "Demonstrates transition between {east_no} {street_name} ({east_storeys}F), {site_no} {street_name} (G+9) and {west_no} {street_name} ({west_storeys}F)"],
         ],
         row_h=10.5,
     )

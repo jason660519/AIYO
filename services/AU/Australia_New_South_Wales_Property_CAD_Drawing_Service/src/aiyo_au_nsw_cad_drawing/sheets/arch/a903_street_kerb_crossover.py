@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Street Interface, Kerb & Service Crossover Section',
     title_zh='街道介面、路緣與車道穿越剖面',
-    regulations=("Penrith DCP 2014", "AS 3500.3"),
+    regulations=("{dcp}", "AS 3500.3"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-903", ctx.revision, ctx.model.profile)

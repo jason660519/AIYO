@@ -5,7 +5,7 @@ from __future__ import annotations
 from aiyo_all_countries_shared.drawing import SheetContext, register_sheet
 
 from ...components.parking import draw_deck
-from ...parking import union_parking
+from ...parking import transfer_deck, uses_transfer_deck
 from ...register79 import R, Sheet79
 
 
@@ -20,7 +20,7 @@ from ...register79 import R, Sheet79
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-152", ctx.revision, ctx.model.profile)
-    deck = union_parking(ctx.model)
+    deck = transfer_deck(ctx.model)
     p.banner(
         "B1 / RL -3.200 m   •   EV TRANSFER PATHS   /   PERIMETER SUPPORT CONCEPT   •   STRUCTURAL HOLD",
         alert=True,
@@ -45,7 +45,7 @@ def render(ctx: SheetContext) -> Sheet79:
     )
     p.note(
         "EV MOVEMENT",
-        "Union Road to G holding point, then car lift to B1. Fixed heading with lateral travel. Reverse the same path for retrieval.",
+        "{street} to G holding point, then car lift to B1. Fixed heading with lateral travel. Reverse the same path for retrieval.",
     )
     p.note(
         "PLAN CHECK",
@@ -56,7 +56,7 @@ def render(ctx: SheetContext) -> Sheet79:
         "Proposed perimeter columns replace the interior grid at B1 only. Transfer design, services and headroom require verification. See A-310.",
         R,
     )
-    if ctx.model.source.get("study_id") != "APT_9S":
+    if not uses_transfer_deck(ctx.model):
         p.note("REFERENCE ONLY", "G+9 parking study. Not a layout for this fixture.", R)
     p.key_plan("b1")
     return p

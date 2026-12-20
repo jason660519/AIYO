@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=200,
     title_en='Neighbour Existing Windows & Solar Impact Screening',
     title_zh='鄰棟既有開窗與日照隱私影響篩檢',
-    regulations=("Penrith LEP 2010 Cl 4.3", "ADG 3F-1"),
+    regulations=("{lep} Cl 4.3", "ADG 3F-1"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-725", ctx.revision, ctx.model.profile)

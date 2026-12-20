@@ -214,7 +214,7 @@ def draw_typical_floor(
     p.ref(gx + gw + 18, gy + 50, unit_ref_tag, unit_ref_sheet)
     p.txt(315, 130, f"{sid} FLOOR SCHEDULE & R05 DESIGN NOTES", 4.4, T, b=True)
     p.table(315, 136, [("UNIT / ZONE", 72), ("TYPE", 52), ("AREA / DIM", 68), ("KEY COMPLIANCE NOTE", 105)], tbl_rows, row_h=10.0)
-    p.note("SCALE & ORIENTATION", f"{sid} at 1:100 on A1. Building width 11.20 m = 112.0 mm. Street frontage at bottom; North rear yard at top.")
+    p.note("SCALE & ORIENTATION", f"{sid} at 1:100 on A1. Building width 11.20 m = 112.0 mm. Street frontage at bottom; South rear yard at top.")
     p.note("CORE & EGRESS", "Dual fire-isolated stairs (ST-1, ST-2) + fire-isolated stretcher lift within 42.02 m² central core. Confirm fire engineering report.", R)
     p.key_plan()
 

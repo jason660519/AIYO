@@ -15,9 +15,9 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Rear Yard Drainage, OSD Concept & Boundary Levels',
     title_zh='後院排水、滯洪池 (OSD) 概念與地界高程',
-    regulations=("Penrith DCP 2014", "AS 3500.3"),
+    regulations=("{dcp}", "AS 3500.3"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-905", ctx.revision, ctx.model.profile)
-    draw_site_works(p, ctx.model, 'REAR YARD DRAINAGE, ON-SITE DETENTION (OSD) CONCEPT & BOUNDARY LEVELS (1:100)', 'OSD', 'Underground OSD tank (~18 m³ concept) located in rear/front deep soil margin discharging via gravity/pump to Union Rd kerb.', alert=False)
+    draw_site_works(p, ctx.model, 'REAR YARD DRAINAGE, ON-SITE DETENTION (OSD) CONCEPT & BOUNDARY LEVELS (1:100)', 'OSD', 'Underground OSD tank (~18 m³ concept) located in rear/front deep soil margin discharging via gravity/pump to {street_short} kerb.', alert=False)
     return p

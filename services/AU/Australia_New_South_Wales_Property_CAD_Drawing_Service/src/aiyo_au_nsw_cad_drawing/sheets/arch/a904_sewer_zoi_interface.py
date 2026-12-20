@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Sewer, Footing & Zone-of-Influence Interface',
     title_zh='污水管、基礎與 45° 影響區 (ZOI) 介面',
-    regulations=("Penrith DCP 2014", "AS 3500.3"),
+    regulations=("{dcp}", "AS 3500.3"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-904", ctx.revision, ctx.model.profile)

@@ -14,10 +14,10 @@ from ...register79 import Sheet79
     jurisdiction="au-nsw",
     scale=100,
     title_en='Section D-D — Rear Yard & Neighbour Sightline',
-    title_zh='剖面圖 D-D（後院、深層土壤與北向視線）',
-    regulations=("ADG 3F-1", "Penrith DCP 2014"),
+    title_zh='剖面圖 D-D（後院、深層土壤與南向視線）',
+    regulations=("ADG 3F-1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-304", ctx.revision, ctx.model.profile)
-    draw_section_standard(p, ctx.model, 'SECTION D-D — REAR YARD, DEEP SOIL & NORTH NEIGHBOUR SIGHTLINE (1:100)', 'rear')
+    draw_section_standard(p, ctx.model, 'SECTION D-D — REAR YARD, DEEP SOIL & SOUTH NEIGHBOUR SIGHTLINE (1:100)', 'rear')
     return p

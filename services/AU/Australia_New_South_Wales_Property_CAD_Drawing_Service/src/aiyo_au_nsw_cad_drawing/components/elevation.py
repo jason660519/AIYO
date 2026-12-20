@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ..parking import union_parking
+from ..parking import transfer_deck
+from ..site_frame import rear_sun_text
 from ..register79 import (
     BRICK,
     BRONZE,
@@ -82,7 +83,7 @@ def draw_short_elevation(
     gh = m.levels[0]["height_m"] * k
     p.box(ox, base_y - gh, w, gh, DARK_BRICK, K, 0.55)
     if front:
-        deck = union_parking(m)
+        deck = transfer_deck(m)
         lift = deck["car_lift"]
         g0 = 0.55 if deck["ground_driveway"]["side"] == "EAST" else 0.04
         p.box(ox + g0 * w, base_y - gh + 0.3 * k, 0.41 * w, gh - 0.3 * k, GLASS, K, 0.45)
@@ -171,8 +172,8 @@ def draw_long_elevation(
                 for bi in range(4):
                     bx = wx + (0.35 + bi * 0.38) * k
                     p.line(bx, y_top + 0.65 * k, bx, y_top + 2.15 * k, BRONZE, 0.25)
-    p.txt(ox, base_y + 18, "UNION RD (STREET)" if east else "REAR YARD (SOUTH)", 3.5, T, b=True)
-    p.txt(ox + w, base_y + 18, "REAR YARD (SOUTH)" if east else "UNION RD (STREET)", 3.5, T, "end", True)
+    p.txt(ox, base_y + 18, "{STREET_SHORT} (STREET)" if east else "REAR YARD (SOUTH)", 3.5, T, b=True)
+    p.txt(ox + w, base_y + 18, "REAR YARD (SOUTH)" if east else "{STREET_SHORT} (STREET)", 3.5, T, "end", True)
 
 
 def draw_streetscape_sheet(p: Sheet79, m, banner_txt: str, oblique: bool = False) -> None:
@@ -182,16 +183,16 @@ def draw_streetscape_sheet(p: Sheet79, m, banner_txt: str, oblique: bool = False
     k = 5.0
     ox = 260.0
     bw = m.w * k
-    # 60 Union Rd (East, left) — point-cloud H=7.7 m, 9.45 m wall-to-wall
+    # East neighbour, left
     p.box(ox - 95, base_y - 31.5, 48, 31.5, "#dfd5c8", K, 0.45)
     p.poly([(ox - 97, base_y - 31.5), (ox - 71, base_y - 38.5), (ox - 45, base_y - 31.5)], "#a58f7d", K, 0.45)
-    p.txt(ox - 71, base_y + 10, "60 UNION RD (2F, H=7.7 m)", 3.0, M, "middle", True)
-    p.dim(ox - 47, base_y - 16, ox, base_y - 16, "9,450 mm*")
-    # 66 Union Rd (West, right) — point-cloud H=12.9 m, 6.35 m wall-to-wall
+    p.txt(ox - 71, base_y + 10, "{east_no} {STREET_SHORT} ({east_storeys}F, H={east_ridge_m} m)", 3.0, M, "middle", True)
+    p.dim(ox - 47, base_y - 16, ox, base_y - 16, "{east_wall_to_wall_mm} mm*")
+    # West neighbour, right
     p.box(ox + bw + 32, base_y - 49.0, 56, 49.0, "#c9a89a", K, 0.45)
     p.poly([(ox + bw + 30, base_y - 49.0), (ox + bw + 60, base_y - 64.5), (ox + bw + 90, base_y - 49.0)], "#704a3d", K, 0.45)
-    p.txt(ox + bw + 60, base_y + 10, "66 UNION RD (3F, H=12.9 m)", 3.0, M, "middle", True)
-    p.dim(ox + bw, base_y - 24, ox + bw + 32, base_y - 24, "6,350 mm*")
+    p.txt(ox + bw + 60, base_y + 10, "{west_no} {STREET_SHORT} ({west_storeys}F, H={west_ridge_m} m)", 3.0, M, "middle", True)
+    p.dim(ox + bw, base_y - 24, ox + bw + 32, base_y - 24, "{west_wall_to_wall_mm} mm*")
     draw_short_elevation(p, m, ox, base_y, k, front=True)
     draw_level_datums(p, m, ox - 85, ox + bw + 92, base_y, k)
     if oblique:
@@ -200,7 +201,7 @@ def draw_streetscape_sheet(p: Sheet79, m, banner_txt: str, oblique: bool = False
         p.txt(ox - 95, base_y - 12, "PEDESTRIAN EYE (1.6 m)", 3.0, T, b=True)
         p.txt(ox - 45, base_y - 110, "L8 (-1.45 m) & L9 (-2.60 m) RECESSION MITIGATES STREET WALL", 3.2, T, b=True)
     p.dim(ox, base_y + 26, ox + bw, base_y + 26, f"{round(m.w * 1000):,} mm ({bw:.1f} mm @ 1:200)")
-    p.note("STREETSCAPE CONTINUITY", "Matches warm brick datum of 66 Union Rd and steps back upper levels to moderate height transition next to 60 Union Rd townhouses.")
+    p.note("STREETSCAPE CONTINUITY", "Matches warm brick datum of {west_no} {street_short} and steps back upper levels to moderate height transition next to {east_no} {street_short} townhouses.")
     p.note("HEIGHT CONTROL HOLD", f"Roof parapet {m.top:.2f} m vs provisional 28.60 m control; confirm LEP bonus height pathway.", R)
     p.key_plan("front")
 
@@ -213,8 +214,8 @@ def draw_section_standard(p: Sheet79, m, banner_txt: str, mode: str) -> None:
     w = m.w * k
     p.line(ox - 30, base_y - m.top * k - 24, ox - 30, base_y + 45, R, 0.5, "6 2 1 2")
     p.line(ox + w + 30, base_y - m.top * k - 24, ox + w + 30, base_y + 45, R, 0.5, "6 2 1 2")
-    p.txt(ox - 33, base_y - m.top * k - 14, "EAST BOUNDARY (60 UNION)", 3.0, R, "end", True)
-    p.txt(ox + w + 33, base_y - m.top * k - 14, "WEST BOUNDARY (66 UNION)", 3.0, R, b=True)
+    p.txt(ox - 33, base_y - m.top * k - 14, "EAST BOUNDARY ({east_no} {STREET_NAME})", 3.0, R, "end", True)
+    p.txt(ox + w + 33, base_y - m.top * k - 14, "WEST BOUNDARY ({west_no} {STREET_NAME})", 3.0, R, b=True)
     p.box(ox - 23, base_y, w + 46, 32.0, S, K, 0.7)
     p.txt(ox + w / 2, base_y + 18, f"B1 EXCAVATION {round((m.w + 4.6) * 1000):,} mm (700 mm FROM BOUNDARIES)", 3.0, R, "middle", True)
     ca, _, cw, _ = m.core
@@ -231,15 +232,14 @@ def draw_section_standard(p: Sheet79, m, banner_txt: str, mode: str) -> None:
         elif mode == "rear" and idx > 0:
             p.box(ox + 2, y_top + 2.5, w * 0.43, h - 2.5, P if idx == len(m.levels) - 1 else S, M, 0.3)
     if mode == "rear":
-        p.line(ox - 70, base_y - 120, ox + 40, base_y - 50, R, 0.6, "4 2")
-        p.txt(ox - 70, base_y - 124, "21 JUNE NOON SUN (33° ALTITUDE)", 3.1, R, b=True)
+        p.note("REAR YARD SUN", rear_sun_text(m), R)
     draw_level_datums(p, m, ox - 30, ox + w + 35, base_y, k)
     p.dim(ox - 30, base_y + 42, ox, base_y + 42, "3,000")
     p.dim(ox, base_y + 42, ox + w, base_y + 42, f"{round(m.w * 1000):,} mm")
     p.dim(ox + w, base_y + 42, ox + w + 30, base_y + 42, "3,000")
     if mode == "transverse":
-        p.txt(ox - 34, base_y - 45, "TO 60 UNION 2F WALL: 9.45 m* (PC)", 3.0, T, "end", True)
-        p.txt(ox + w + 34, base_y - 45, "TO 66 UNION WALL: 6.35 m* / BAL 4.80 m*", 3.0, R, b=True)
+        p.txt(ox - 34, base_y - 45, "TO {east_no} {STREET_NAME} {east_storeys}F WALL: {east_wall_to_wall_m} m* (PC)", 3.0, T, "end", True)
+        p.txt(ox + w + 34, base_y - 45, "TO {west_no} {STREET_NAME} WALL: {west_wall_to_wall_m} m* / BAL {west_balcony_m} m*", 3.0, R, b=True)
     p.note("BOUNDARY & SHORING", "700 mm clearance between B1 secant-pile shoring wall and east/west lot boundaries. Geotechnical & neighbour dilapidation report mandatory.", R)
     p.key_plan()
 
@@ -268,6 +268,7 @@ def draw_enlarged_section(
     p.dim(sx, sy + 324, sx + sw, sy + 324, "13,000 mm SECTION EXTENT (260 mm @ 1:50)")
     p.box(365, 108, 250, 150, S, G, 0.4)
     p.txt(375, 122, "TECHNICAL VERIFICATION NOTES", 4.0, T, b=True)
+    desc = p.fill(desc)
     p.txt(375, 136, desc[:60], 3.4, K)
     if len(desc) > 60:
         p.txt(375, 145, desc[60:120], 3.4, K)
@@ -318,5 +319,5 @@ def draw_render_sheet(
     p.image(img_path, 32, 62, 588, 456)
     p.txt(32, 528, caption + " (1960 × 1640 source render)", 3.4, M)
     p.note("RENDER PROVENANCE", "Source: APT_G9_Streetscape_R02.blend. Eye height ~1.72 m for street views. Neighbours & foliage derived from historical aerial context.")
-    p.note("DESIGN INTENT", "Two-bay street facade referencing 26 Lord Sheffield Circuit: warm brick base/bay (EF-01), warm white balcony frame (EF-03), bronze louvers (EF-07) & stepped upper crown.")
+    p.note("DESIGN INTENT", "Two-bay street facade referencing {fact_design_reference}: warm brick base/bay (EF-01), warm white balcony frame (EF-03), bronze louvers (EF-07) & stepped upper crown.")
     p.key_plan(key_plan_mode)

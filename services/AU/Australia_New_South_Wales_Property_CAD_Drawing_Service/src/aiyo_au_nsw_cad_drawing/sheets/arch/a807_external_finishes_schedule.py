@@ -18,7 +18,7 @@ from ...register79 import BRICK, BRONZE, DARK_BRICK, G, GLASS, K, R, S, T, WARM_
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-807", ctx.revision, ctx.model.profile)
-    p.banner("EXTERNAL FINISHES & MATERIAL PALETTE — REFERENCE: 26 LORD SHEFFIELD CIRCUIT (DKO)")
+    p.banner("EXTERNAL FINISHES & MATERIAL PALETTE — REFERENCE: {FACT_DESIGN_REFERENCE_CREDIT}")
     swatches = [
         ("EF-01", "Reclaimed Warm Brick", BRICK, "Base, street piers & side bays; extruded kiln-fired clay brick"),
         ("EF-02", "Dark Feature Brick", DARK_BRICK, "Ground plinth, portal jambs & recessed reveals"),
@@ -39,7 +39,7 @@ def render(ctx: SheetContext) -> Sheet79:
         p.txt(sx + 8, sy + 114, desc_s[:46], 3.1, K)
         if len(desc_s) > 46:
             p.txt(sx + 8, sy + 122, desc_s[46:], 3.1, K)
-    p.note("VISUAL CONTINUITY", "Matches warm brick tone of 66 Union Rd and mitigates height scale against 60 Union Rd via stepped L8/L9 warm-white framing.")
+    p.note("VISUAL CONTINUITY", "Matches warm brick tone of {west_no} {street_short} and mitigates height scale against {east_no} {street_short} via stepped L8/L9 warm-white framing.")
     p.note("NON-COMBUSTIBILITY", "All external cladding, insulation & balcony finishes must comply with NCC 2022 Type A non-combustibility requirements (C2D10).", R)
     p.key_plan("front")
     return p

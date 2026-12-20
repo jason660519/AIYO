@@ -11,6 +11,7 @@ from textwrap import wrap
 from aiyo_all_countries_shared.drawing import Viewport
 from aiyo_au_shared.as1100 import LINES
 
+from .case_text import fill, fill_for, tokens
 from .naming import short_address
 
 # Palette (matches AIYO house style + Blender R02 facade)
@@ -32,7 +33,7 @@ SLAB = "#d3d9dc"
 DEEP_SOIL = "#cce5c8"
 SHADOW = "#9aaab2"
 
-# Exact 79-sheet register matching Penrith DA benchmark (11 categories)
+# 79-sheet register in 11 categories. Titles carry case tokens (see case_text).
 SHEET_MANIFEST: list[tuple[str, str, str, int | None]] = [
     ("A-000", "01 Document & Index", "Cover Sheet & 79-Sheet Drawing Register", None),
     ("A-001", "01 Document & Index", "General Notes, AS 1100 Symbols & Material Key", None),
@@ -54,11 +55,11 @@ SHEET_MANIFEST: list[tuple[str, str, str, int | None]] = [
     ("A-154", "03 Floor Plans & Parking", "Waste Storage & Collection Route", 100),
     ("A-155", "03 Floor Plans & Parking", "Bicycle Parking, Resident Storage & Services", 100),
     ("A-156", "03 Floor Plans & Parking", "Roof Plant Screen, Solar PV & Maintenance Access", 100),
-    ("A-201", "04 Elevations & Streetscape", "North Elevation — Union Road Street Frontage", 100),
-    ("A-202", "04 Elevations & Streetscape", "South Elevation — Rear Yard / Vista Street", 100),
-    ("A-203", "04 Elevations & Streetscape", "East Elevation — Facing 60 Union Road", 100),
-    ("A-204", "04 Elevations & Streetscape", "West Elevation — Facing 66 Union Road", 100),
-    ("A-205", "04 Elevations & Streetscape", "Continuous Streetscape — 60 / 64 / 66 Union Road", 200),
+    ("A-201", "04 Elevations & Streetscape", "North Elevation — {street} Street Frontage", 100),
+    ("A-202", "04 Elevations & Streetscape", "South Elevation — Rear Yard / {rear}", 100),
+    ("A-203", "04 Elevations & Streetscape", "East Elevation — Facing {east_no} {street}", 100),
+    ("A-204", "04 Elevations & Streetscape", "West Elevation — Facing {west_no} {street}", 100),
+    ("A-205", "04 Elevations & Streetscape", "Continuous Streetscape — {east_no} / {site_no} / {west_no} {street}", 200),
     ("A-206", "04 Elevations & Streetscape", "Oblique Street Sightlines & Stepped Roof Profile", 200),
     ("A-301", "05 Sections & Details", "Longitudinal Section A-A — Through Core & Car Lift", 100),
     ("A-302", "05 Sections & Details", "Transverse Section B-B — Side Boundaries 60 to 66", 100),
@@ -73,9 +74,9 @@ SHEET_MANIFEST: list[tuple[str, str, str, int | None]] = [
     ("A-501", "05 Sections & Details", "External Wall & Steel-Framed Slab Edge Detail", 10),
     ("A-502", "05 Sections & Details", "Balcony Edge, Balustrade & Bronze Louver Detail", 10),
     ("A-503", "05 Sections & Details", "Upper-Level Setback Terrace & Parapet Coping Detail", 10),
-    ("A-801", "06 Materials & Visuals", "Street-Level Perspective — Union Road Front", None),
-    ("A-802", "06 Materials & Visuals", "Pedestrian View — From 60 Union Road (East)", None),
-    ("A-803", "06 Materials & Visuals", "Pedestrian View — From 66 Union Road (West)", None),
+    ("A-801", "06 Materials & Visuals", "Street-Level Perspective — {street} Front", None),
+    ("A-802", "06 Materials & Visuals", "Pedestrian View — From {east_no} {street} (East)", None),
+    ("A-803", "06 Materials & Visuals", "Pedestrian View — From {west_no} {street} (West)", None),
     ("A-804", "06 Materials & Visuals", "Axonometric Massing — Street & East Context", None),
     ("A-805", "06 Materials & Visuals", "Rear Yard Perspective & Overshadowing Context", None),
     ("A-806", "06 Materials & Visuals", "Car Lift Portal & Roof Plant / Block Views", None),
@@ -99,8 +100,8 @@ SHEET_MANIFEST: list[tuple[str, str, str, int | None]] = [
     ("A-720", "09 Height, Separation & Neighbours", "3D Building Envelope vs Provisional Control Box", 200),
     ("A-721", "09 Height, Separation & Neighbours", "Existing Ground to Roof & Parapet Height Check", 200),
     ("A-722", "09 Height, Separation & Neighbours", "Height Plane Penetration — Roof +2.55 m / Core +3.55 m", 200),
-    ("A-723", "09 Height, Separation & Neighbours", "60 Union Road Separation & Visual Privacy Check", 200),
-    ("A-724", "09 Height, Separation & Neighbours", "66 Union Road Separation & Visual Privacy Check", 200),
+    ("A-723", "09 Height, Separation & Neighbours", "{east_no} {street} Separation & Visual Privacy Check", 200),
+    ("A-724", "09 Height, Separation & Neighbours", "{west_no} {street} Separation & Visual Privacy Check", 200),
     ("A-725", "09 Height, Separation & Neighbours", "Neighbour Existing Windows & Solar Impact Screening", 200),
     ("A-726", "09 Height, Separation & Neighbours", "Neighbour Future Redevelopment Scenario Envelope", 500),
     ("A-701", "10 Area & Statistics", "Floor-by-Floor GFA Polygons & Setback Deductions", 200),
@@ -119,9 +120,9 @@ SHEET_INDEX = {row[0]: i + 1 for i, row in enumerate(SHEET_MANIFEST)}
 SHEET_META = {row[0]: row for row in SHEET_MANIFEST}
 
 
-def sheet_slug(sheet_id: str, max_len: int = 52) -> str:
+def sheet_slug(sheet_id: str, profile: dict | None = None, max_len: int = 52) -> str:
     """Return a deterministic, human-readable ASCII filename slug for a sheet."""
-    title = SHEET_META[sheet_id][2]
+    title = fill_for(profile, SHEET_META[sheet_id][2])
     text = (
         title.replace("&", " and ")
         .replace("→", " to ")
@@ -175,7 +176,9 @@ class Sheet79:
     def __init__(self, sheet_id: str, rev: str, profile: dict | None = None):
         sid, category, title, scale = SHEET_META[sheet_id]
         idx = SHEET_INDEX[sheet_id]
-        profile = profile or {"address": "64 Union Road", "locality": "Penrith NSW 2750"}
+        profile = profile or {"address": "Unnamed site", "locality": "Location not set"}
+        self.profile, self.tokens = profile, tokens(profile)
+        title = self.fill(title)
         self.view = Viewport(sid, title, scale)
         self.category = category
         self.sheet_no = idx
@@ -239,6 +242,13 @@ class Sheet79:
             self.links.append((770, 550, 52, 28, "A-000"))
         self.cursor = 64.0
 
+    def fill(self, text: str) -> str:
+        return fill(self.tokens, text)
+
+    def render_file(self, view: str) -> str:
+        """File name of a facade render recorded in the case profile."""
+        return self.profile.get("renders", {}).get(view, f"{view}.png")
+
     def txt(
         self,
         x: float,
@@ -254,7 +264,7 @@ class Sheet79:
         self.parts.append(
             f'<text x="{x:.2f}" y="{y:.2f}"{tf} fill="{c}" '
             f'font-family="Arial" font-size="{size}" '
-            f'text-anchor="{a}" font-weight="{700 if b else 400}">{escape(str(value))}</text>'
+            f'text-anchor="{a}" font-weight="{700 if b else 400}">{escape(self.fill(str(value)))}</text>'
         )
 
     def box(
@@ -354,7 +364,7 @@ class Sheet79:
         y = self.cursor
         self.line(653, y, 816, y, c, 0.5)
         self.txt(653, y + 9, title, 4.4, c, b=True)
-        lines = wrap(body, 48)
+        lines = wrap(self.fill(body), 48)
         for i, s in enumerate(lines):
             self.txt(653, y + 17 + i * 5.6, s, 3.6, K)
         self.cursor = y + 26 + len(lines) * 5.6
@@ -362,7 +372,7 @@ class Sheet79:
     def key_plan(self, highlight: str = "building"):
         x, y, w, h = 653, 452, 163, 76
         self.box(x, y, w, h, S, G, 0.35)
-        self.txt(x + 6, y + 8, "KEY PLAN (NTS)  •  UNION RD FRONTAGE", 3.1, M, b=True)
+        self.txt(x + 6, y + 8, "KEY PLAN (NTS)  •  {STREET_SHORT} FRONTAGE", 3.1, M, b=True)
         cx, cy = x + 71, y + 15
         self.box(cx, cy, 20, 46, W, K, 0.4)
         self.box(cx + 3.5, cy + 7, 13, 32, P if highlight != "b1" else B, T if highlight != "b1" else R, 0.45)
@@ -376,9 +386,9 @@ class Sheet79:
             self.line(cx + 16.5, cy + 7, cx + 16.5, cy + 39, R, 1.2)
         elif highlight == "core":
             self.box(cx + 5.5, cy + 19, 9, 8, R, K, 0.35)
-        self.txt(cx - 8, cy + 25, "60", 3.0, M, "end")
-        self.txt(cx + 28, cy + 25, "66", 3.0, M)
-        self.txt(cx + 10, cy + 54, "UNION RD", 3.0, M, "middle")
+        self.txt(cx - 8, cy + 25, "{east_no}", 3.0, M, "end")
+        self.txt(cx + 28, cy + 25, "{west_no}", 3.0, M)
+        self.txt(cx + 10, cy + 54, "{STREET_SHORT}", 3.0, M, "middle")
 
     def dim(
         self,

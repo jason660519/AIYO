@@ -92,6 +92,10 @@
   },
   "notes": {
    "type": "string"
+  },
+  "drawing": {
+   "type": "object",
+   "description": "Facts of this option that the drawing engine needs: controls, upper setbacks, adopted basement deck, render file names, holds"
   }
  }
 }

@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=200,
     title_en='Oblique Street Sightlines & Stepped Roof Profile',
     title_zh='斜向街景視線與退縮屋頂輪廓',
-    regulations=("ADG 3C-1", "Penrith DCP 2014"),
+    regulations=("ADG 3C-1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-206", ctx.revision, ctx.model.profile)
