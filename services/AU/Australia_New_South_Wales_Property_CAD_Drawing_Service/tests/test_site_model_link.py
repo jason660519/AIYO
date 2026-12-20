@@ -2,7 +2,7 @@
 
 from aiyo_au_nsw_cad_drawing.catalog import get_fixture_context
 from aiyo_au_nsw_cad_drawing.model3d import _site_model_payload
-from aiyo_au_nsw_cad_drawing.parking import union_parking
+from aiyo_au_nsw_cad_drawing.parking import transfer_deck
 from aiyo_au_nsw_cad_drawing.site_frame import site_rotation
 
 
@@ -20,7 +20,7 @@ def _site_model(poles, lot):
 
 def test_pole_in_front_of_driveway_fails():
     model = get_fixture_context("sample_g9").model
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     drive = deck["ground_driveway"]
     centre = drive["x"] + drive["w"] / 2
     poles = [
@@ -37,7 +37,7 @@ def test_pole_in_front_of_driveway_fails():
 def test_east_driveway_clears_the_measured_poles_and_flags_street_trees():
     """64 Union poles from the point cloud: POLE01 blocked the old west entry; the east entry is clear."""
     model = get_fixture_context("sample_g9").model
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     poles = [{"id": "POLE01", "local": [13.96, -3.17]}, {"id": "POLE02", "local": [-19.14, -2.9]}]
     sm = _site_model(poles, model.vertices)
     payload, holds = _site_model_payload(sm, model.vertices, deck)
@@ -50,7 +50,7 @@ def test_east_driveway_clears_the_measured_poles_and_flags_street_trees():
 def test_lot_polygon_drift_is_reported():
     model = get_fixture_context("sample_g9").model
     moved = [[x + 0.2, y] for x, y in model.vertices]
-    _, holds = _site_model_payload(_site_model([], moved), model.vertices, union_parking(model))
+    _, holds = _site_model_payload(_site_model([], moved), model.vertices, transfer_deck(model))
     assert holds and "Lot polygon differs" in holds[0]
 
 

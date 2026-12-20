@@ -15,11 +15,13 @@ from aiyo_all_countries_shared.drawing import (
     SheetPlugin,
 )
 
+from .case_text import fill_for, load_profile
 from .full79 import PLUGIN_PACKAGE
 from .model import BuildingModel
 from .options import discover_options, read_option
 from .register79 import SHEET_META, sheet_slug
 
+SAMPLES = Path(__file__).resolve().parents[2] / "samples"
 VALID_DISCIPLINES = ("arch", "struct", "civil", "fire", "mech", "land")
 
 
@@ -39,62 +41,10 @@ def _sample_ev_slots() -> list[dict]:
 
 
 def sample_context(rev: str = "R00") -> SheetContext:
-    """Build an offline synthetic G+9 Stack fixture for zero-config sheet preview."""
-    mix = (
-        [[]]
-        + [[["1BR", 55], ["2BR", 75]]] * 4
-        + [[["2BR", 75], ["3BR", 95]]] * 4
-        + [[["2BR", 75], ["2BR", 75]]]
-    )
-    levels = [
-        {
-            "id": "G" if not i else f"L{i}",
-            "height_m": 3.15 if i else 2.8,
-            "elevation_m": 2.8 + (i - 1) * 3.15 if i else 0,
-            "rear_setback_m": 6,
-            "dwellings": units,
-        }
-        for i, units in enumerate(mix)
-    ]
-    model = BuildingModel(
-        {
-            "study_id": "APT_9S",
-            "length_unit": "m",
-            "revision": "R01",
-            "site": {
-                "area_m2": 655.9,
-                "vertices": [
-                    [0.0, 0.0],
-                    [17.2, 0.521],
-                    [17.2, 38.653],
-                    [9.655, 38.432],
-                    [0.0, 38.148],
-                ],
-            },
-            "design": {
-                "x": 3.0,
-                "y": 5.43,
-                "width": 11.2,
-                "core": [1.68, 10.68, 7.84, 5.36],
-                "levels": levels,
-            },
-        },
-        {
-            "address": "64 Union Road (Sample Fixture)",
-            "option_code": "DEMO-G9",
-            "option_title": "Sample apartment G+9",
-            "street": "Union Road",
-            "locality": "Penrith NSW 2750",
-            "lot": "Lot P DP 152527",
-            "east": "60",
-            "west": "66",
-            "rear": "Vista Street",
-            "historical": [],
-            "preview_top": 32.15,
-        },
-    )
+    """The offline G+9 sample in `samples/`, for zero-config sheet preview."""
+    sample = json.loads((SAMPLES / "sample_g9.json").read_text(encoding="utf-8"))
     return SheetContext(
-        model=model,
+        model=BuildingModel(sample["parameters"], sample["profile"]),
         revision=rev,
         ev={"slots": _sample_ev_slots()},
         facade_dir=None,
@@ -109,12 +59,12 @@ def _context_from_study(study: Path, rev: str) -> SheetContext:
     source = params_dir / "design_parameters.json"
     profile_path = params_dir / "drawing_profile.json"
     ev_path = params_dir / "APT_G9_EV_R04.json"
-    profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    profile = load_profile(study, json.loads(profile_path.read_text(encoding="utf-8")))
     model = BuildingModel(json.loads(source.read_text(encoding="utf-8")))
     model.profile = profile
     if "study" in discover_options(study):
         option = read_option(study, "study")[1]
-        profile |= {"option_code": option.get("code", ""), "option_title": option["title"]}
+        profile |= {"option_code": option.get("code", ""), "option_title": option["title"], **option.get("drawing", {})}
     site_model = root / "02_Site_Intelligence" / "existing_site_model" / "existing_site_model.json"
     if site_model.is_file():
         frame = json.loads(site_model.read_text(encoding="utf-8"))["frame"]
@@ -142,11 +92,12 @@ def _format_plugins_table(plugins: list[SheetPlugin]) -> str:
         f"{'SHEET':<8} {'DISC':<8} {'JURIS':<8} {'SCALE':<7} {'TITLE (EN / ZH)'}",
         "-" * 92,
     ]
+    profile = sample_context().model.profile  # titles carry case tokens; show them on the sample
     for p in plugins:
         sc = f"1:{p.meta.scale}" if p.meta.scale else "NTS"
         lines.append(
             f"{p.meta.sheet_id:<8} {p.meta.discipline:<8} {p.meta.jurisdiction:<8} "
-            f"{sc:<7} {p.meta.title_en} / {p.meta.title_zh}"
+            f"{sc:<7} {fill_for(profile, p.meta.title_en)} / {fill_for(profile, p.meta.title_zh)}"
         )
     return "\n".join(lines)
 
@@ -163,7 +114,7 @@ def preview_sheet(
     plugin = REGISTRY.get(sheet_id)
     page = plugin.render(ctx)
     slug = (
-        sheet_slug(sheet_id)
+        sheet_slug(sheet_id, ctx.model.profile)
         if sheet_id in SHEET_META
         else re.sub(r"[^A-Za-z0-9]+", "_", plugin.meta.title_en).strip("_")[:52]
     )

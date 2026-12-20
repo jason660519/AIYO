@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from aiyo_all_countries_shared.drawing import REGISTRY, DrawingError, SheetContext
 
+from .case_text import fill_for
 from .cli_dev import _context_from_study, sample_context
 from .full79 import PLUGIN_PACKAGE
 from .model import BuildingModel
@@ -67,7 +68,7 @@ def _sheet_category(sheet_id: str) -> str:
 
 def _sheet_filename(sheet_id: str, title_en: str, rev: str, profile: dict) -> tuple[str, str]:
     slug = (
-        sheet_slug(sheet_id)
+        sheet_slug(sheet_id, profile)
         if sheet_id in SHEET_META
         else re.sub(r"[^A-Za-z0-9]+", "_", title_en).strip("_")[:52] or "Sheet"
     )
@@ -254,7 +255,7 @@ def build_catalog_payload(rev: str = "R00", study: Path | None = None, fixture_i
         meta = p.meta
         cat = _sheet_category(meta.sheet_id)
         present_cats.add(cat)
-        slug, filename = _sheet_filename(meta.sheet_id, meta.title_en, rev, profile)
+        slug, filename = _sheet_filename(meta.sheet_id, fill_for(profile, meta.title_en), rev, profile)
         sheets.append(
             {
                 "sheet_id": meta.sheet_id,
@@ -262,9 +263,9 @@ def build_catalog_payload(rev: str = "R00", study: Path | None = None, fixture_i
                 "jurisdiction": meta.jurisdiction,
                 "scale": meta.scale,
                 "scale_label": f"1:{meta.scale}" if meta.scale else "NTS",
-                "title_en": meta.title_en,
+                "title_en": fill_for(profile, meta.title_en),
                 "category": cat,
-                "regulations": list(meta.regulations),
+                "regulations": [fill_for(profile, r) for r in meta.regulations],
                 "author": meta.author,
                 "slug": slug,
                 "filename": filename,
@@ -308,7 +309,7 @@ def render_sheet_svg(
         except DrawingError as exc:
             raise KeyError(str(exc)) from exc
         page = plugin.render(ctx)
-        _, filename = _sheet_filename(plugin.meta.sheet_id, plugin.meta.title_en, rev, ctx.model.profile or {})
+        _, filename = _sheet_filename(plugin.meta.sheet_id, fill_for(ctx.model.profile, plugin.meta.title_en), rev, ctx.model.profile or {})
         with TemporaryDirectory() as tmp:
             svg_path = Path(tmp) / filename
             page.save(svg_path)

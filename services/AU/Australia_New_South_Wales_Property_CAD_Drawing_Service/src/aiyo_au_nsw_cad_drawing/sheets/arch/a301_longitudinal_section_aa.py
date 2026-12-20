@@ -57,7 +57,7 @@ def render(ctx: SheetContext) -> Sheet79:
     draw_level_datums(p, m, ox, ox + w, base_y, k)
     p.dim(ox, base_y + 44, ox + w, base_y + 44, f"{round(m.depth * 1000):,} mm (BUILDING)")
     p.txt(ox + 20, base_y + 54, "REAR YARD (SOUTH)", 3.4, T, b=True)
-    p.txt(ox + w - 20, base_y + 54, "UNION RD (NORTH)", 3.4, T, "end", True)
+    p.txt(ox + w - 20, base_y + 54, "{STREET_SHORT} (NORTH)", 3.4, T, "end", True)
     p.note("STRUCTURAL LOAD PATH", "Steel-framed composite floor plates transfer gravity loads to perimeter columns & central RC core. Core transfers above B1 via 1,200 mm deep RC transfer beam (verify with structural engineer).", R)
     p.note("VERTICAL CIRCULATION", f"Passenger stretcher lift serves G to {m.levels[-1]['id']} with overrun to RL +{m.top + 1.0:.3f} m. Car lift serves Ground Portal to B1 RL -3.200 m.")
     p.key_plan("core")

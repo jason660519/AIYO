@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=200,
     title_en='B1 Excavation Footprint (445.56 m²) & Shoring Plan',
     title_zh='B1 開挖範圍 (445.56 m²) 與連續壁支撐計畫',
-    regulations=("Penrith DCP 2014", "AS 3500.3"),
+    regulations=("{dcp}", "AS 3500.3"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-902", ctx.revision, ctx.model.profile)

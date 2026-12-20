@@ -7,8 +7,8 @@ from math import cos, radians, sin
 import pytest
 from aiyo_au_nsw_cad_drawing.catalog import get_fixture_context, render_sheet_svg
 from aiyo_au_nsw_cad_drawing.model3d import build_model3d_payload
-from aiyo_au_nsw_cad_drawing.parking import check_boundary, union_parking, validate_deck
-from aiyo_au_nsw_cad_drawing.site_frame import shadow_offset
+from aiyo_au_nsw_cad_drawing.parking import check_boundary, transfer_deck, validate_deck
+from aiyo_au_nsw_cad_drawing.site_frame import DECEMBER, JUNE, rear_sun_hours, shadow_offset, sun_path
 
 
 @pytest.fixture
@@ -32,7 +32,7 @@ def test_plan_shadow_matches_geographic_sun(model, hour, sign):
 
 def test_east_approach_inside_title(model):
     """Driveway on the 60 Union side; POLE01 blocks the old west entry."""
-    b = union_parking(model)
+    b = transfer_deck(model)
     drive = b["ground_driveway"]
     assert drive["side"] == "EAST" and drive["x"] + drive["w"] < 8.6
     assert {x for x, y in drive["entry_path"]} == {b["car_lift"]["cx"]}
@@ -51,7 +51,7 @@ def test_east_approach_inside_title(model):
 
 
 def test_sloping_frontage(model):
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     deck["ground_driveway"]["apron"]["y"] = 0.05  # frontage line is ~0.07 m here
     with pytest.raises(ValueError, match="frontage"):
         check_boundary(deck, model.vertices)
@@ -59,7 +59,7 @@ def test_sloping_frontage(model):
 
 @pytest.mark.parametrize("key,count", [("option_b_15", 15), ("option_a_18", 18)])
 def test_all_routes_fixed_heading(model, key, count):
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     bays = deck["options"][key]["bays"]
     assert len(bays) == count
     for bay in bays:
@@ -75,7 +75,7 @@ def test_all_routes_fixed_heading(model, key, count):
 
 def test_presented_layout_has_no_jog_after_the_lift(model):
     """The 15-bay layout shown to clients: every move is a long straight or one deliberate slide."""
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     lift_x = deck["car_lift"]["cx"]
     option = deck["options"]["option_b_15"]
     spine = next(a for a in option["aisles"] if a["id"] == "spine")
@@ -91,11 +91,11 @@ def test_presented_layout_has_no_jog_after_the_lift(model):
 
 
 def test_column_and_lift_clashes_fail_closed(model):
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     deck["columns"][0].update(x=14.75, y=8)
     with pytest.raises(ValueError, match="static clash"):
         validate_deck(deck)
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     deck["options"]["option_b_15"]["bays"][3]["x"] = 3.2
     with pytest.raises(ValueError, match="static clash"):
         validate_deck(deck)
@@ -115,15 +115,41 @@ def test_both_drawings_include_full_layout_and_holds():
 
 
 def test_ground_side_shift_rejected(model):
-    deck = union_parking(model)
+    deck = transfer_deck(model)
     deck["ground_driveway"]["entry_path"][1][0] += 0.2
     with pytest.raises(ValueError, match="straight"):
         validate_deck(deck)
 
 
 def test_a308_handover_label_follows_the_driveway_side(model):
-    side = union_parking(model)["ground_driveway"]["side"]
+    side = transfer_deck(model)["ground_driveway"]["side"]
     svg, _ = render_sheet_svg("A-308", "sample_g9")
     other = "WEST" if side == "EAST" else "EAST"
     assert f"{side} HANDOVER" in svg
     assert f"{other} HANDOVER" not in svg
+
+
+def test_rear_faces_south_and_gets_no_winter_sun(model):
+    """Pitfall P27: the sheets called the rear north-facing and promised it direct sun."""
+    assert rear_sun_hours(model) == 0
+    noon = sun_path(model, JUNE)
+    assert all(y > 0 for _, y in noon[len(noon) // 2 - 12 : len(noon) // 2 + 13])  # winter sun is on the street side
+    assert min(y for _, y in sun_path(model, DECEMBER)) < 0  # the summer sun rises and sets behind the rear
+    model.source["site_frame"] = {"bearing_true_deg": 180.0}
+    assert rear_sun_hours(model) == 6
+
+
+def test_no_sheet_calls_the_rear_north_or_the_front_south():
+    import re
+
+    from aiyo_au_nsw_cad_drawing.catalog import build_catalog_payload
+
+    wrong = re.compile(
+        r"(rear|POS)[^.;:]{0,25}\(?north|north(ern)?[ )-]+(rear|POS|neighbour|balcony|solar)|front[^.;:]{0,15}\(?south|south[ )-]+(front|street)",
+        re.IGNORECASE,
+    )
+    for sheet in build_catalog_payload()["sheets"]:
+        svg = render_sheet_svg(sheet["sheet_id"])[0]
+        for text in re.findall(r"<text[^>]*>([^<]*)</text>", svg):
+            if "Earlier rear-north" not in text and "REAR SOUTH vs FRONT NORTH" not in text:
+                assert not wrong.search(text), (sheet["sheet_id"], text)

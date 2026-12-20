@@ -15,11 +15,11 @@ This guide explains how architects, structural/civil/fire engineers, and softwar
 
 Before drawing **any** building slab, elevation, louver, or 3D scene element, lock and verify the site's geographic frame first:
 
-1. **Declare the parameter origin explicitly**: for 64 Union Road (`design_parameters.json`), `px = 0` is the **East** boundary (`60 Union Rd`, 5× 2F Townhouses, toward Worth St), `px = 17.2` is the **West** boundary (`66 Union Rd`, 3F Brick Apartments), `py = 0` is the **North** frontage (`Union Road`), and `py` increases **South** toward `Vista Street`.
-2. **Draw the compass rose (N / S / E / W) and surrounding streets FIRST** (`UNION ROAD` North, `VISTA STREET` South, `WORTH STREET` East) so orientation errors are impossible to miss visually.
+1. **Declare the parameter origin explicitly**: read it from the case, never from another case. `compass.x0_side` and `compass.xmax_side` in the model payload name the side of each boundary; in the bundled sample, `px = 0` is the **East** boundary, `px` grows **West**, `py = 0` is the **North** frontage and `py` grows **South**. The sheets do not yet support other orientations (ADR-001 step 4).
+2. **Draw the compass rose (N / S / E / W) and surrounding streets FIRST** (the case profile lists them under `streets`) so orientation errors are impossible to miss visually.
 3. **Keep 3D right-handed coordinates locked**: `+X = EAST`, `-X = WEST`, `+Y = UP`, `-Z = NORTH`, `+Z = SOUTH`, mapped from `(px, py, z)` by `wx = -(px - cx)`, `wy = z`, `wz = +(py - cy)`.
 4. **Enforce orientation tests**: `validate_geo_orientation()` in `model3d.py` and `test_model3d_geo_orientation_and_neighbours()` fail immediately if neighbours or streets flip East/West or North/South.
-5. **Align 2D north arrows**: on street-at-bottom plans (where North frontage sits at the bottom of the sheet), pass `angle_deg=180.0` to `Sheet79.north()` so `N*` points down toward Union Road rather than defaulting arbitrarily upward.
+5. **Align 2D north arrows**: on street-at-bottom plans (where North frontage sits at the bottom of the sheet), pass `angle_deg=180.0` to `Sheet79.north()` so `N*` points down toward the street rather than defaulting arbitrarily upward.
 
 ---
 
@@ -37,7 +37,32 @@ All drawing plugins obey AIYO's strict inward dependency direction (enforced by 
 **Rules:**
 - Never import sideways between services.
 - Never hardcode paths to `local_workspace/` or private client data inside a plugin.
+- Never name a street, neighbour, council plan, lot or survey in a plugin. Write tokens and facts (§1.1); `test_no_case_data_in_engine.py` fails otherwise.
 - Every filename must be English ASCII `snake_case` (`<id_lower>_<slug>.py`, e.g., `a404_unit_3br_enlarged.py`).
+
+### 1.1 Case wording
+
+`Sheet79` fills tokens in every text, note, table cell and title from the case profile. A token in capitals gives capitals.
+
+| Write | Sample output |
+| --- | --- |
+| `{street}`, `{street_short}`, `{street_name}` | Example Road, Example Rd, Example |
+| `{site_no}`, `{east_no}`, `{west_no}` | street numbers of the site and its neighbours |
+| `{rear}`, `{rear_short}`, `{suburb}` | rear street, suburb |
+| `{lep}`, `{dcp}`, `{instruments}` | council plans |
+| `{east_storeys}`, `{east_ridge_m}`, `{east_wall_to_wall_m}`, `{east_wall_to_wall_mm}` | neighbour facts; same for `west_` |
+| `{fact_<key>}` | a whole sentence from `facts`, such as a survey result. Prints "Not recorded" when the case has none |
+
+In an f-string, double the braces: `f"{{street}} / {side}"`.
+
+Where the values live:
+
+| File | Holds |
+| --- | --- |
+| `<case>/02_Site_Intelligence/site_context.json` | What is true for the site, shared by every option: `lep`, `dcp`, `latitude`, `streets`, `neighbours`, `locality_plan`, `facts` |
+| `<option>/01_Parameters/drawing_profile.json` | Address, street, lot, neighbour numbers |
+| `<option>/option.json`, `drawing` | What belongs to one option: `controls`, `upper_setbacks_m`, `b1_deck`, `renders`, `holds` |
+| `samples/sample_g9.json` | All of the above for the offline sample |
 
 ---
 

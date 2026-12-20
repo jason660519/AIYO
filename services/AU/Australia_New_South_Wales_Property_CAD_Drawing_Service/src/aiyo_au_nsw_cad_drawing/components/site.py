@@ -19,9 +19,9 @@ def draw_site_context(
     max_y = max(vy for _, vy in m.vertices)
     street = m.profile.get("street", "STREET").upper() if m.profile else "STREET"
     rear_street = m.profile.get("rear", "REAR").upper() if m.profile else "REAR"
-    east_lbl = f"{m.profile.get('east', 'EAST')} UNION RD (EAST)" if m.profile else "EAST NEIGHBOUR"
-    west_lbl = f"{m.profile.get('west', 'WEST')} UNION RD (WEST)" if m.profile else "WEST NEIGHBOUR"
-    # Rear direction context at top (SOUTH — toward Vista Street)
+    east_lbl = "{EAST_NO} {STREET_SHORT} (EAST)"
+    west_lbl = "{WEST_NO} {STREET_SHORT} (WEST)"
+    # Rear direction context at top (SOUTH — toward the rear street)
     p.txt(
         cx + front_w / 2,
         cy - max_y * k - 5.5,
@@ -42,15 +42,15 @@ def draw_site_context(
         "middle",
         True,
     )
-    # East neighbour (left on street-at-bottom plan; 60 Union Rd = 5x 2F Townhouses)
+    # East neighbour (left on street-at-bottom plan)
     p.box(cx - 46, cy - max_y * k * 0.94, 40, max_y * k * 0.84, S, G, 0.35)
     p.txt(cx - 26, cy - max_y * k * 0.56, east_lbl, 3.1, M, "middle", True)
-    p.txt(cx - 26, cy - max_y * k * 0.47, "2F Townhouses", 2.9, M, "middle")
-    p.txt(cx - 26, cy - max_y * k * 0.39, "toward Worth St", 2.4, M, "middle")
-    # West neighbour (right on street-at-bottom plan; 66 Union Rd = 3F Brick Apt)
+    p.txt(cx - 26, cy - max_y * k * 0.47, "{east_plan_label}", 2.9, M, "middle")
+    p.txt(cx - 26, cy - max_y * k * 0.39, "{east_plan_note}", 2.4, M, "middle")
+    # West neighbour (right on street-at-bottom plan)
     p.box(cx + front_w + 6, cy - max_y * k * 0.94, 40, max_y * k * 0.84, S, G, 0.35)
     p.txt(cx + front_w + 26, cy - max_y * k * 0.54, west_lbl, 3.1, M, "middle", True)
-    p.txt(cx + front_w + 26, cy - max_y * k * 0.45, "3F Brick Apt", 2.9, M, "middle")
+    p.txt(cx + front_w + 26, cy - max_y * k * 0.45, "{west_plan_label}", 2.9, M, "middle")
     # Lot polygon (y increases upward -> cy - y*k)
     lot_pts = [(cx + vx * k, cy - vy * k) for vx, vy in m.vertices]
     p.poly(lot_pts, W, K, 0.7)

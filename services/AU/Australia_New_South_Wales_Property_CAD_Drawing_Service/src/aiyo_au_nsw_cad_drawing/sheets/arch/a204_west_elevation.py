@@ -1,4 +1,4 @@
-"""A-204: West Elevation — Facing 66 Union Road (1:100) sheet plugin."""
+"""A-204: West Elevation — Facing West neighbour (1:100) sheet plugin."""
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from ...register79 import R, Sheet79
     discipline="arch",
     jurisdiction="au-nsw",
     scale=100,
-    title_en='West Elevation — Facing 66 Union Road',
-    title_zh='西側面圖（面向 66 Union Road）',
-    regulations=("ADG 3C-1", "Penrith DCP 2014"),
+    title_en='West Elevation — Facing {west_no} {street}',
+    title_zh='西側面圖（面向 {west_no} {street}）',
+    regulations=("ADG 3C-1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     m = ctx.model
     p = Sheet79("A-204", ctx.revision, m.profile)
-    p.banner('WEST ELEVATION — FACING 66 UNION ROAD (1:100)')
+    p.banner('WEST ELEVATION — FACING {west_no} {STREET} (1:100)')
     base_y, k, ox = 455.0, 10.0, 120.0
     span = m.depth * k
     draw_long_elevation(p, m, ox, base_y, k, east=False)

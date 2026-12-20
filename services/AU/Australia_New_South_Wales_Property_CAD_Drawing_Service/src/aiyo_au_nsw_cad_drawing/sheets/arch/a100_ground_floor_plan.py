@@ -5,7 +5,7 @@ from __future__ import annotations
 from aiyo_all_countries_shared.drawing import SheetContext, register_sheet
 
 from ...components.floorplan import draw_core_detail
-from ...parking import union_parking
+from ...parking import transfer_deck
 from ...register79 import DEEP_SOIL, B, K, M, P, R, S, Sheet79, T, W
 
 
@@ -38,7 +38,7 @@ def render(ctx: SheetContext) -> Sheet79:
     p.box(gx + 2, gy + 48, 108, 56, DEEP_SOIL, T, 0.35, "3 1.5")
     p.txt(gx + 56, gy + 76, "REAR COMMUNAL / SERVICE CORRIDOR", 3.4, T, "middle", True)
     draw_core_detail(p, gx, gy + 106.8, 10.0)
-    deck = union_parking(ctx.model)
+    deck = transfer_deck(ctx.model)
     lift = deck["car_lift"]
     drive = deck["ground_driveway"]
     east = drive["side"] == "EAST"
@@ -64,7 +64,7 @@ def render(ctx: SheetContext) -> Sheet79:
     p.line(mid, origin + 18, mid, origin - 14, R, 0.55, "2 1")
     p.txt(mid, ly + 78, "EV HOLD", 3, T, "middle", True)
     p.txt(lane + 13.5, ly + 131, "2.70 m", 2.7, K, "middle")
-    p.txt(mid, ly + 145, "UNION ROAD", 3.4, T, "middle", True)
+    p.txt(mid, ly + 145, "{STREET}", 3.4, T, "middle", True)
     gaps = drive.get("side_gaps_m", {"paving": 2.15, "jamb": 1.525})
     mm = lambda v: f"{round(v * 1000):,}"  # noqa: E731
     if east:
@@ -77,11 +77,11 @@ def render(ctx: SheetContext) -> Sheet79:
         p.line(bx, gy + 162, bx, origin - 0.521 * 10, R, 0.6, "3 1")
         p.dim(lane + drive["w"] * 10, origin - 12, bx, origin - 12, mm(gaps["paving"]))
         p.dim(lx + 37, ly + 23, bx, ly + 23, mm(gaps["jamb"]))
-    side_name = "east boundary (60 Union)" if east else "west boundary (66 Union)"
+    side_name = "east boundary ({east_no} {street_name})" if east else "west boundary ({west_no} {street_name})"
     p.note(
         f"{drive['side']} ENTRY / HOLD",
         f"3.00 m main wall setback. Paving {gaps['paving']:.2f} m inside {side_name}. Lift jamb {gaps['jamb']:.3f} m from boundary. "
-        "Entry moved east 2026-12-20: power pole POLE01 stands in front of the former west entry. Confirm survey, crossover, clearances and setback use.",
+        "{fact_entry_decision} Confirm survey, crossover, clearances and setback use.",
         R,
     )
     for cx_c in [gx + 2, gx + 54, gx + 105.5]:
@@ -127,7 +127,7 @@ def render(ctx: SheetContext) -> Sheet79:
             [
                 "Bin / Waste Room",
                 "~15.0 m²",
-                "6 × 660L MGBs; kerb collection via Union Rd",
+                "6 × 660L MGBs; kerb collection via {street_short}",
             ],
             [
                 "B1 Structural Transfer",

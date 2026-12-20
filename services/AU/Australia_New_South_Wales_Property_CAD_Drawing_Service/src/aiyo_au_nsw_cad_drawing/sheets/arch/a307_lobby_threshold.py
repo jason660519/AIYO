@@ -22,9 +22,9 @@ def render(ctx: SheetContext) -> Sheet79:
     draw_enlarged_section(
         p,
         'FOOTPATH-TO-LOBBY ACCESSIBLE THRESHOLD & LEVEL TRANSITION (1:50)',
-        'UNION RD FOOTPATH -> 1:20 WALKWAY -> LOBBY FFL +0.000',
+        '{STREET_SHORT} FOOTPATH -> 1:20 WALKWAY -> LOBBY FFL +0.000',
         [('COUNCIL FOOTPATH', 'Provisional RL -0.150 m (verify survey)', S, M), ('1:20 ACCESSIBLE RAMP', '3,000 mm length, 1:20 max grade', P, T), ('WEATHER THRESHOLD', 'Flush heel-safe drainage grate + 1,000 mm auto door', W, K), ('LOBBY FFL +0.000', 'Slip-resistant P4 tiles + TGSI warning strip', B, K)],
-        'AS 1428.1 compliant continuous accessible path from Union Rd boundary to residential lobby and passenger lift.',
+        'AS 1428.1 compliant continuous accessible path from {street_short} boundary to residential lobby and passenger lift.',
         alert=False,
         key_plan_mode='core',
     )

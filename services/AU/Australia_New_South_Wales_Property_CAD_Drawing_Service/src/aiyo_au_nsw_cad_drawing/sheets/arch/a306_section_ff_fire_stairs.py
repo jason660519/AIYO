@@ -23,7 +23,7 @@ def render(ctx: SheetContext) -> Sheet79:
         p,
         'SECTION F-F — DUAL FIRE-ISOLATED STAIRS & EGRESS PATH (NCC >25 m, 1:50)',
         'FIRE STAIRS ST-1 & ST-2 (2 × 2,500 × 5,360 mm)',
-        [('STAIR FLIGHT GEOMETRY', '18 risers @ 175 mm / going 280 mm', W, K), ('CLEAR WIDTH & HEADROOM', '1,000 mm min clear / 2,000 mm headroom', P, T), ('PRESSURISATION & FRL', 'NCC >25 m effective height — stair pressurisation', B, R), ('GROUND DISCHARGE', 'Direct fire-isolated exit to Union Rd open space', S, K)],
+        [('STAIR FLIGHT GEOMETRY', '18 risers @ 175 mm / going 280 mm', W, K), ('CLEAR WIDTH & HEADROOM', '1,000 mm min clear / 2,000 mm headroom', P, T), ('PRESSURISATION & FRL', 'NCC >25 m effective height — stair pressurisation', B, R), ('GROUND DISCHARGE', 'Direct fire-isolated exit to {street_short} open space', S, K)],
         'Dual fire-isolated stairs inside 42.02 m² central core address NCC Vol 1 D2D3 (>25 m effective height). Fire engineering confirmation required.',
         alert=True,
         key_plan_mode='core',

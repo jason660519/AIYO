@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=500,
     title_en='Neighbour Future Redevelopment Scenario Envelope',
     title_zh='鄰地未來重建情境包絡檢討',
-    regulations=("Penrith LEP 2010 Cl 4.3", "ADG 3F-1"),
+    regulations=("{lep} Cl 4.3", "ADG 3F-1"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-726", ctx.revision, ctx.model.profile)

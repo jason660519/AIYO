@@ -22,6 +22,7 @@ from aiyo_all_countries_shared.massing_3d.verify import verify_glb
 from aiyo_au_nsw_shared.functions.open_pdf_studio import Chrome, Studio
 from jsonschema import validate
 
+from .case_text import SITE_CONTEXT, load_profile
 from .check import PDFCheck, bind, check_dimensions, check_refs
 from .exchange import dxf
 from .full79 import build_full79
@@ -67,8 +68,10 @@ def draw(
     cad = study.resolve() / "CADs"
     source = cad / "Parameters/design_parameters.json"
     profile_path = cad / "Parameters/drawing_profile.json"
-    profile = json.loads(profile_path.read_text())
+    profile = load_profile(study, json.loads(profile_path.read_text()))
     evidence = [source, profile_path, *(study / name for name in profile["evidence"])]
+    if (study / SITE_CONTEXT).is_file():
+        evidence.append(study / SITE_CONTEXT)
     preview = cad / "Sculta" / "APT_9S_Sculta_Massing_R01.glb"
     if preview.exists():
         evidence.append(preview)
@@ -129,7 +132,7 @@ def draw(
         paths = []
         for p in pages:
             svg_name = (
-                sheet_filename(profile, profile.get("option_code") or G9_CODE, p.view.sheet, sheet_slug(p.view.sheet), rev)
+                sheet_filename(profile, profile.get("option_code") or G9_CODE, p.view.sheet, sheet_slug(p.view.sheet, profile), rev)
                 if register_size == 79
                 else f"APT_G9_{p.view.sheet}_{rev}.svg"
             )

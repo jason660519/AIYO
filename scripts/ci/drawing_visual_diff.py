@@ -22,7 +22,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from aiyo_all_countries_shared.drawing import REGISTRY
-from aiyo_au_nsw_cad_drawing.catalog import render_sheet_svg
+from aiyo_au_nsw_cad_drawing.case_text import fill_for
+from aiyo_au_nsw_cad_drawing.catalog import get_fixture_context, render_sheet_svg
 from aiyo_au_nsw_cad_drawing.full79 import PLUGIN_PACKAGE
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +47,8 @@ SHARED_PATH_MARKERS = (
     "full79.py",
     "plugins.py",
     "catalog.py",
+    "case_text.py",
+    "samples/",
 )
 SHEET_ID_RE = re.compile(r'sheet_id\s*=\s*["\']([A-Z]-[0-9]{3})["\']')
 
@@ -339,6 +342,7 @@ def run_visual_diff(
 
     base_svgs = _render_base_sheets(base_ref, target_ids, fixture, rev) if base_ref else {}
     head_svgs: dict[str, str] = {}
+    profile = get_fixture_context(fixture, rev=rev).model.profile
     results: list[dict] = []
     errors = 0
 
@@ -368,8 +372,8 @@ def run_visual_diff(
         results.append(
             {
                 "sheet_id": sid,
-                "title_en": plugin.meta.title_en,
-                "title_zh": plugin.meta.title_zh,
+                "title_en": fill_for(profile, plugin.meta.title_en),
+                "title_zh": fill_for(profile, plugin.meta.title_zh),
                 "scale": plugin.meta.scale,
                 "filename": filename,
                 "status": status,

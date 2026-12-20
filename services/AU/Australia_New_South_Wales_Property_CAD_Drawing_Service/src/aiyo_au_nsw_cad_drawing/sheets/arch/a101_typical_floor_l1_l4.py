@@ -23,7 +23,7 @@ def render(ctx: SheetContext) -> Sheet79:
         p, ctx.model,
         'TYPICAL FLOOR L1–L4 (FFL +2.800 TO +12.250 m): REAR 1BR (55 m²) + FRONT 2BR (75 m²) + DUAL-STAIR CORE',
         '1BR', '2BR', 0.0, False,
-        [['Rear Unit (North)', '1BR', '55 m² int / 8 m² bal', 'Direct North solar access'], ['Front Unit (South)', '2BR', '75 m² int / 10 m² bal', 'Union Rd outlook + bronze louvers'], ['Central Core', '42.02 m²', '7.84 × 5.36 m', 'Dual fire stairs ST-1/ST-2 + Lift'], ['Gross Plate', '299.24 m²', '11.20 × 26.718 m', 'Screen GFA = 242.21 m² / floor']],
+        [['Rear Unit (South)', '1BR', '55 m² int / 8 m² bal', 'No direct winter sun at rear glazing'], ['Front Unit (North)', '2BR', '75 m² int / 10 m² bal', 'North sun, {street_short} outlook + louvers'], ['Central Core', '42.02 m²', '7.84 × 5.36 m', 'Dual fire stairs ST-1/ST-2 + Lift'], ['Gross Plate', '299.24 m²', '11.20 × 26.718 m', 'Screen GFA = 242.21 m² / floor']],
         'U1', 'A-401', alert=False,
     )
     return p

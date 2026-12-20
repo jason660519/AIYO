@@ -15,8 +15,8 @@ from aiyo_all_countries_shared.georeference import (
 )
 
 # Lot frame convention shared with design_parameters.json:
-#   x grows from the 60 Union (east) boundary toward 66 Union (west),
-#   y grows from the Union Road frontage (north) toward the rear (south).
+#   x grows from the east boundary toward the west boundary,
+#   y grows from the street frontage (north) toward the rear (south).
 # Flipping both axes gives an east/north frame with the same handedness as UTM,
 # so the fit is a pure rotation + translation.
 

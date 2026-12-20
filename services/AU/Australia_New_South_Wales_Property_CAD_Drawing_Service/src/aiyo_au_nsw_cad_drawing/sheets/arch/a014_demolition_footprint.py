@@ -15,7 +15,7 @@ from ...register79 import B, R, Sheet79
     scale=200,
     title_en="Existing Retention, Demolition & Historical Footprint",
     title_zh="既有建築拆除範圍與歷史量體",
-    regulations=("Penrith DCP 2014",),
+    regulations=("{dcp}",),
 )
 def render(ctx: SheetContext) -> Sheet79:
     m = ctx.model

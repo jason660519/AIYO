@@ -1,4 +1,4 @@
-"""A-202: South Elevation — Rear Yard / Vista Street (1:100) sheet plugin."""
+"""A-202: South Elevation — Rear Yard / rear street (1:100) sheet plugin."""
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from ...register79 import R, Sheet79
     discipline="arch",
     jurisdiction="au-nsw",
     scale=100,
-    title_en='South Elevation — Rear Yard / Vista Street',
-    title_zh='南立面圖（後院／Vista Street 背立面）',
-    regulations=("ADG 3C-1", "Penrith DCP 2014"),
+    title_en='South Elevation — Rear Yard / {rear}',
+    title_zh='南立面圖（後院／{rear} 背立面）',
+    regulations=("ADG 3C-1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     m = ctx.model
     p = Sheet79("A-202", ctx.revision, m.profile)
-    p.banner('SOUTH ELEVATION — REAR YARD / VISTA STREET (1:100)')
+    p.banner('SOUTH ELEVATION — REAR YARD / {REAR} (1:100)')
     base_y, k, ox = 455.0, 10.0, 220.0
     span = m.w * k
     draw_short_elevation(p, m, ox, base_y, k, front=False)

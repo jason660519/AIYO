@@ -31,7 +31,7 @@ class CadastreLot:
 
 
 def normalise_lot_id(text: str) -> str:
-    """'Lot 11 DP880723', '11/-/DP880723', 'CP/SP21164' -> '11//DP880723', '//SP21164'."""
+    """'Lot 11 DP123456', '11/-/DP123456', 'CP/SP12345' -> '11//DP123456', '//SP12345'."""
     s = text.upper().replace(" ", "")
     plan = re.search(r"(DP|SP)(\d+)", s)
     if not plan:

@@ -55,7 +55,7 @@ def draw_deck(p, deck, option, ox, oy, paths=False):
     p.txt(
         ox + 79,
         oy + 290,
-        "EAST     /     UNION ROAD • PROJECT NORTH     /     WEST",
+        "EAST     /     {STREET} • PROJECT NORTH     /     WEST",
         3,
         M,
         "middle",

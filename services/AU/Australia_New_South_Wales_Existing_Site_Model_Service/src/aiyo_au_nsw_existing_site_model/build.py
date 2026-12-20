@@ -367,8 +367,8 @@ def build_model(study: Path, *, pointcloud: bool = True, ortho: bool = True, cad
         "local_frame": {
             "lot_polygon": frame.lot_polygon,
             "origin": control.get("local_origin", "lot vertex 0"),
-            "x_axis": "from east boundary (60 Union) toward west boundary (66 Union)",
-            "y_axis": "from Union Road frontage (north) toward rear (south)",
+            "x_axis": control.get("x_axis", "from the x0 boundary along the frontage"),
+            "y_axis": control.get("y_axis", "from the street frontage toward the rear"),
         },
         "frame": {
             "rotation_grid_deg": _r(frame.fit.rotation_deg, 4),

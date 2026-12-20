@@ -14,7 +14,7 @@ from ...register79 import R, Sheet79, T
     scale=None,
     title_en="Unit Schedule, FSR Reconciliation & R04→R07 Delta",
     title_zh="戶型統計、容積率對帳與版本演進表",
-    regulations=("Penrith LEP 2010 Cl 4.4",),
+    regulations=("{lep} Cl 4.4",),
 )
 def render(ctx: SheetContext) -> Sheet79:
     m = ctx.model
@@ -29,7 +29,7 @@ def render(ctx: SheetContext) -> Sheet79:
             ["L5–L8 3BR Bed 3 (A-404)", "2.30 m net width conflict", "RESOLVED: Re-planned to 3,050 × 3,300 mm (10.07 m²)", "Acoustic/wet stack CC check"],
             ["L9 Penthouse (A-103/403)", "Tight front dining; no rear POS", "RESOLVED: L-kitchen (>=1.35 m pass) + new rear 11.0 m² POS", "Strata/balcony waterproofing"],
             ["Core 42.02 m² (A-100/301)", "Unverified blank X-box", "Detailed dual fire stairs ST-1/2 + stretcher lift + 1200 transfer", "Fire eng (>25 m) & structural"],
-            ["Point Cloud Separation", "Generic neighbour boxes", "WebODM 01_Block_94 measured: 60=9.45m, 66=6.35m (bal 4.80m)", "Registered DP survey pegs"],
+            ["Point Cloud Separation", "Generic neighbour boxes", "{fact_separation_summary}", "Registered DP survey pegs"],
             ["Plugin Architecture (Ph 2)", "Monolithic 3 files", "79 standalone one-sheet-per-file plugins + semantic filenames", "RGB/ICC concept mode noted"],
         ],
         row_h=14.0,

@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=100,
     title_en='Roof Plant Screen, Solar PV & Maintenance Access',
     title_zh='屋頂設備隔音百葉、太陽能 PV 與維修動線',
-    regulations=("AS 1428.1", "Penrith DCP 2014"),
+    regulations=("AS 1428.1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-156", ctx.revision, ctx.model.profile)

@@ -1,0 +1,376 @@
+{
+ "parameters": {
+  "study_id": "APT_9S",
+  "length_unit": "m",
+  "revision": "R01",
+  "site": {
+   "area_m2": 655.9,
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     17.2,
+     0.521
+    ],
+    [
+     17.2,
+     38.653
+    ],
+    [
+     9.655,
+     38.432
+    ],
+    [
+     0.0,
+     38.148
+    ]
+   ]
+  },
+  "design": {
+   "x": 3.0,
+   "y": 5.43,
+   "width": 11.2,
+   "core": [
+    1.68,
+    10.68,
+    7.84,
+    5.36
+   ],
+   "levels": [
+    {
+     "id": "G",
+     "height_m": 2.8,
+     "elevation_m": 0,
+     "rear_setback_m": 6,
+     "dwellings": []
+    },
+    {
+     "id": "L1",
+     "height_m": 3.15,
+     "elevation_m": 2.8,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "1BR",
+       55
+      ],
+      [
+       "2BR",
+       75
+      ]
+     ]
+    },
+    {
+     "id": "L2",
+     "height_m": 3.15,
+     "elevation_m": 5.949999999999999,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "1BR",
+       55
+      ],
+      [
+       "2BR",
+       75
+      ]
+     ]
+    },
+    {
+     "id": "L3",
+     "height_m": 3.15,
+     "elevation_m": 9.1,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "1BR",
+       55
+      ],
+      [
+       "2BR",
+       75
+      ]
+     ]
+    },
+    {
+     "id": "L4",
+     "height_m": 3.15,
+     "elevation_m": 12.25,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "1BR",
+       55
+      ],
+      [
+       "2BR",
+       75
+      ]
+     ]
+    },
+    {
+     "id": "L5",
+     "height_m": 3.15,
+     "elevation_m": 15.399999999999999,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "2BR",
+       75
+      ],
+      [
+       "3BR",
+       95
+      ]
+     ]
+    },
+    {
+     "id": "L6",
+     "height_m": 3.15,
+     "elevation_m": 18.55,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "2BR",
+       75
+      ],
+      [
+       "3BR",
+       95
+      ]
+     ]
+    },
+    {
+     "id": "L7",
+     "height_m": 3.15,
+     "elevation_m": 21.7,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "2BR",
+       75
+      ],
+      [
+       "3BR",
+       95
+      ]
+     ]
+    },
+    {
+     "id": "L8",
+     "height_m": 3.15,
+     "elevation_m": 24.85,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "2BR",
+       75
+      ],
+      [
+       "3BR",
+       95
+      ]
+     ]
+    },
+    {
+     "id": "L9",
+     "height_m": 3.15,
+     "elevation_m": 28.0,
+     "rear_setback_m": 6,
+     "dwellings": [
+      [
+       "2BR",
+       75
+      ],
+      [
+       "2BR",
+       75
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "profile": {
+  "address": "64 Union Road (Sample Fixture)",
+  "option_code": "DEMO-G9",
+  "option_title": "Sample apartment G+9",
+  "street": "Union Road",
+  "locality": "Penrith NSW 2750",
+  "lot": "Lot P DP 152527",
+  "east": "60",
+  "west": "66",
+  "rear": "Vista Street",
+  "historical": [],
+  "preview_top": 32.15,
+  "b1_deck": "lateral_transfer",
+  "controls": {
+   "fsr": 2.86,
+   "height_m": 28.6
+  },
+  "setback_deduction_m2": 43.74,
+  "upper_setbacks_m": {
+   "L8": 1.45,
+   "L9": 2.6
+  },
+  "renders": {
+   "front": "APT_G9_01_Union_R02.png",
+   "from_east": "APT_G9_02_From60_R02.png",
+   "from_west": "APT_G9_03_From66_R02.png"
+  },
+  "holds": [
+   "East crossover (moved from west: POLE01), setback use, lift enclosure and B1 headroom pending review"
+  ],
+  "lep": "Penrith LEP 2010",
+  "dcp": "Penrith DCP 2014",
+  "instruments": "Penrith LEP 2010 & DCP 2014",
+  "latitude": -33.75,
+  "approx_bearing_deg": -18.0,
+  "plan_no": "DP 152527",
+  "streets": [
+   {
+    "id": "union_road",
+    "name": "UNION ROAD (NORTH FRONTAGE)",
+    "side": "NORTH",
+    "x": -38.0,
+    "y": -11.5,
+    "w": 112.0,
+    "d": 9.0
+   },
+   {
+    "id": "vista_street",
+    "name": "VISTA STREET (SOUTH REAR)",
+    "side": "SOUTH",
+    "x": -38.0,
+    "y": 69.0,
+    "w": 112.0,
+    "d": 8.0
+   },
+   {
+    "id": "worth_street",
+    "name": "WORTH STREET (EAST)",
+    "side": "EAST",
+    "x": -34.0,
+    "y": -11.5,
+    "w": 8.0,
+    "d": 88.5
+   }
+  ],
+  "neighbours": [
+   {
+    "id": "east",
+    "side": "EAST",
+    "label": "60 Union Rd (East)",
+    "built_form": "5x 2F Townhouses (SP21164)",
+    "plan_label": "2F Townhouses",
+    "plan_note": "toward Worth St",
+    "outlook": "West-facing courtyard/windows",
+    "storeys": 2,
+    "units": 5,
+    "balconies_side": null,
+    "y": 6.0,
+    "w": 12.6,
+    "d": 29.0,
+    "eave_m": 6.3,
+    "ridge_m": 7.7,
+    "wall_to_fence_m": 6.45,
+    "wall_to_wall_m": 9.45,
+    "balcony_clearance_m": null,
+    "color": "#ddd5c7",
+    "pointcloud": {
+     "source": "Point-Cloud 2018",
+     "key": "60_Union_Rd_East",
+     "fields": {
+      "eave_m": "measured_eave_height_m",
+      "ridge_m": "measured_ridge_height_m",
+      "wall_to_fence_m": "main_2f_wall_to_64_fence_m",
+      "wall_to_wall_m": "wall_to_wall_to_2f_main_wall_m"
+     }
+    }
+   },
+   {
+    "id": "west",
+    "side": "WEST",
+    "label": "66 Union Rd (West)",
+    "built_form": "3F Red-Brick Apartments (DP880723)",
+    "plan_label": "3F Brick Apt",
+    "outlook": "East-facing bedroom/living windows",
+    "storeys": 3,
+    "units": 1,
+    "balconies_side": "EAST",
+    "y": 5.8,
+    "w": 14.0,
+    "d": 24.5,
+    "eave_m": 9.8,
+    "ridge_m": 12.9,
+    "wall_to_fence_m": 3.35,
+    "wall_to_wall_m": 6.35,
+    "balcony_m": "4.80",
+    "balcony_clearance_m": "4.80-5.25",
+    "color": "#b87a64",
+    "pointcloud": {
+     "source": "Point-Cloud 2018",
+     "key": "66_Union_Rd_West",
+     "fields": {
+      "eave_m": "measured_eave_height_m",
+      "ridge_m": "measured_ridge_height_m",
+      "wall_to_fence_m": "main_wall_to_64_fence_m",
+      "wall_to_wall_m": "wall_to_wall_to_main_wall_m",
+      "balcony_clearance_m": "wall_to_wall_to_balcony_m"
+     }
+    }
+   }
+  ],
+  "locality_plan": {
+   "cross_streets": [
+    [
+     "STATION ST",
+     100
+    ],
+    [
+     "WORTH ST",
+     500
+    ]
+   ],
+   "walk_to_x": 107,
+   "destinations": [
+    [
+     "PENRITH STATION",
+     "~650 m (8 min walk)",
+     62,
+     92
+    ],
+    [
+     "WESTFIELD PENRITH",
+     "~500 m (6 min walk)",
+     450,
+     110
+    ]
+   ]
+  },
+  "facts": {
+   "access_hold": "Main wall setback 3 m. Vehicle lift jamb 1.525 m from east boundary (60 Union). Paving 2.15 m inside boundary. Entry moved east: POLE01 blocks the west crossover. Confirm survey and setback use.",
+   "entry_decision": "Entry moved east 2026-12-20: power pole POLE01 stands in front of the former west entry.",
+   "separation_east": "POINT CLOUD WALL-TO-WALL (WebODM 2018, GSD 3.0 cm):  E -> 60 Union 2F Wall = 9.45 m (1F Porch 7.27 m)",
+   "separation_west": "W -> 66 Union Main Wall = 6.35 m (East Balcony Edge = 4.80–5.25 m)  •  Lot Fence Span = 17.15 m vs DP 17.20 m",
+   "separation_basis": "Derived from WebODM 01_Block_94 (9.8M pts, 3.0 cm GSD): East wall->60 Union 2F = 9.45 m (1F porch 7.27 m); West wall->66 Union main wall = 6.35 m (balcony 4.80 m). Verify DP pegs via registered survey.",
+   "separation_summary": "WebODM 01_Block_94 measured: 60=9.45m, 66=6.35m (bal 4.80m)",
+   "separation_banner": "WEBODM POINT CLOUD (3.0 cm GSD): E->60 UNION 2F = 9.45 m (1F PORCH 7.27 m) | W->66 UNION = 6.35 m (BALCONY 4.80 m)",
+   "site_parameters": "Site area 655.9 m² (DP 152527). Frontage 17.20 m rises +0.521 m east-to-west. East boundary 38.148 m (60 Union), west boundary 38.132 m (66 Union).",
+   "frontage_obliquity": "Front boundary rises +0.521 m east-to-west on 64 Union Rd. Verify perpendicular setbacks against registered survey.",
+   "west_balcony_mm": "4,800",
+   "road_reserve": "20 m ROAD RESERVE",
+   "street_class": "EAST-WEST COLLECTOR",
+   "centre_type": "CBD",
+   "walkability": "Site sits within ~650 m walking catchment of Penrith Train Station & Penrith CBD, supporting SEPP Housing in-fill affordable housing bonus pathway.",
+   "east_built_form": "2-Storey Townhouses",
+   "east_interface": "9.45 m wall-to-wall; acoustic/privacy screens required",
+   "west_built_form": "3-Storey Red-Brick RFB",
+   "west_interface": "6.35 m wall-to-wall (balcony 4.80 m); highlight/louvers req.",
+   "design_reference": "26 Lord Sheffield Circuit",
+   "design_reference_credit": "26 Lord Sheffield Circuit (DKO)"
+  }
+ }
+}

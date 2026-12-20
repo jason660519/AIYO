@@ -2,8 +2,7 @@
 
 from itertools import combinations, pairwise
 
-# 2026-12-20 decision: POLE01 stands in front of the west (66 Union) entry, so the
-# driveway and car lift move to the east side (60 Union, left when facing the lot from Union Rd).
+# Default side of the driveway and car lift. The reason for a side is a case fact (`facts.entry_decision`).
 DRIVEWAY_SIDE = "EAST"
 LOT_FRONTAGE_M = 17.2
 
@@ -120,7 +119,12 @@ def mirror_x(obj, width):
     return out
 
 
-def union_parking(model=None, side=DRIVEWAY_SIDE):
+def uses_transfer_deck(model) -> bool:
+    """True when the case adopts this basement; on any other case the deck is a reference layout."""
+    return (model.profile or {}).get("b1_deck") == "lateral_transfer"
+
+
+def transfer_deck(model=None, side=DRIVEWAY_SIDE):
     lift = centred(13.7, 8.9, 3.45, 6.26)
     lane_width = 2.7
     lane_x = lift["cx"] - lane_width / 2
@@ -223,7 +227,7 @@ def union_parking(model=None, side=DRIVEWAY_SIDE):
     if side == "EAST":
         deck = mirror_x(deck, LOT_FRONTAGE_M)
         deck["ground_driveway"]["side"] = "EAST"
-    if model is not None and model.source.get("study_id") == "APT_9S":
+    if model is not None and uses_transfer_deck(model):
         check_boundary(deck, model.vertices)
     validate_deck(deck)
     return deck

@@ -31,6 +31,7 @@ def render(ctx: SheetContext) -> Sheet79:
         p.txt(col_x + 24, 74.2, "TITLE & CATEGORY", 3.3, W, b=True)
         p.txt(col_x + 193, 74.2, "SCALE", 3.3, W, "end", True)
         for idx_in_col, (sid, cat, ttl, sc) in enumerate(SHEET_MANIFEST[start:end]):
+            ttl = p.fill(ttl)
             ry = 77 + idx_in_col * row_h
             bg = P if sid == "A-000" else (S if idx_in_col % 2 == 1 else W)
             p.box(col_x, ry, 196, row_h, bg, G, 0.2)
@@ -44,9 +45,9 @@ def render(ctx: SheetContext) -> Sheet79:
     p.txt(24, 514, "Click any drawing row above to jump directly to that sheet. Every sheet links back here via INDEX ↗ in the bottom-right corner.", 3.4, M)
     p.box(24, 520, 600, 12, B, R, 0.35)
     p.txt(30, 527.5, "PHASE 2 PLUGINS: 79 Standalone One-Sheet-Per-File Plugins • Case-Agnostic BuildingModel • Semantic Filenames", 3.4, R, b=True)
-    img_path = (ctx.facade_dir / "APT_G9_01_Union_R02.png") if ctx.facade_dir else Path("APT_G9_01_Union_R02.png")
+    img_path = (ctx.facade_dir or Path()) / p.render_file("front")
     p.image(img_path, 653, 62, 162, 135)
-    p.txt(653, 204, "Blender Facade R02 — Union Road Front (307 DPI)", 3.1, M)
+    p.txt(653, 204, "Blender Facade R02 — {street} Front (307 DPI)", 3.1, M)
     p.cursor = 216
     p.note(
         "PROJECT SUMMARY",

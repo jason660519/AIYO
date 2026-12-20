@@ -5,7 +5,7 @@ from __future__ import annotations
 from aiyo_all_countries_shared.drawing import SheetContext, register_sheet
 
 from ...components.parking import draw_deck
-from ...parking import union_parking
+from ...parking import transfer_deck, uses_transfer_deck
 from ...register79 import R, Sheet79
 
 
@@ -16,11 +16,11 @@ from ...register79 import R, Sheet79
     scale=100,
     title_en="B1 Mechanical EV Parking — 18-Bay vs 15-Bay Tolerance Study",
     title_zh="B1 無人橫移電動車停車 18格 vs 15格容差比較",
-    regulations=("AS 2890.1", "Penrith DCP 2014"),
+    regulations=("AS 2890.1", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-151", ctx.revision, ctx.model.profile)
-    deck = union_parking(ctx.model)
+    deck = transfer_deck(ctx.model)
     p.banner(
         "B1 / RL -3.200 m   •   PARKING OPTIONS   /   PERIMETER SUPPORT CONCEPT   •   STRUCTURAL HOLD",
         alert=True,
@@ -57,7 +57,7 @@ def render(ctx: SheetContext) -> Sheet79:
         "Proposed perimeter columns replace the interior grid at B1 only. Transfer design, services and headroom require verification. See A-310.",
         R,
     )
-    if ctx.model.source.get("study_id") != "APT_9S":
+    if not uses_transfer_deck(ctx.model):
         p.note("REFERENCE ONLY", "G+9 parking study. Not a layout for this fixture.", R)
     p.key_plan("b1")
     return p

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from aiyo_all_countries_shared.drawing import SheetContext, register_sheet
 
-from ...parking import union_parking
+from ...parking import transfer_deck, uses_transfer_deck
 from ...register79 import DEEP_SOIL, K, R, S, Sheet79, T
 
 
@@ -30,8 +30,8 @@ def render(ctx: SheetContext) -> Sheet79:
     ex_w = min(15.80, max(m.frontage_m - 1.40, 2.0))
     ex_d = min(28.20, max(v[1] for v in m.vertices) - 5.5)
     p.box(cx + 0.70 * k, cy - (5.50 + ex_d) * k, ex_w * k, ex_d * k, S, R, 0.6, "4 2")
-    if m.source.get("study_id") == "APT_9S":
-        deck = union_parking(m)
+    if uses_transfer_deck(m):
+        deck = transfer_deck(m)
         drive = deck["ground_driveway"]
         for r in (drive["apron"], deck["car_lift"], *deck["jambs"]):
             p.box(
@@ -48,7 +48,7 @@ def render(ctx: SheetContext) -> Sheet79:
         )
         p.note(
             f"{drive['side']} ACCESS / HOLD",
-            "Main wall setback 3 m. Vehicle lift jamb 1.525 m from east boundary (60 Union). Paving 2.15 m inside boundary. Entry moved east: POLE01 blocks the west crossover. Confirm survey and setback use.",
+            "{fact_access_hold}",
             R,
         )
     p.txt(

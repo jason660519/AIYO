@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=500,
     title_en='Winter Solstice Shadow Diagram — 9:00 AM',
     title_zh='冬至上午 9:00 陰影圖',
-    regulations=("ADG 3B-2", "Penrith DCP 2014"),
+    regulations=("ADG 3B-2", "{dcp}"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-712", ctx.revision, ctx.model.profile)

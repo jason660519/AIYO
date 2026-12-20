@@ -9,6 +9,7 @@ from pathlib import Path
 
 from aiyo_all_countries_shared.drawing import DrawingError, SheetContext
 
+from .case_text import load_profile
 from .ground_parking import ground_court
 from .model import BuildingModel
 from .naming import option_label
@@ -74,7 +75,7 @@ def option_context(study: Path, fixture_id: str, rev: str) -> SheetContext:
     source = _source(path, option)
     model = BuildingModel(json.loads(source.read_text(encoding="utf-8")))
     profile = source.parent / "drawing_profile.json"
-    model.profile = json.loads(profile.read_text(encoding="utf-8")) if profile.is_file() else _site_profile(study)
+    model.profile = load_profile(study, json.loads(profile.read_text(encoding="utf-8")) if profile.is_file() else _site_profile(study))
     site_model = study.resolve() / "02_Site_Intelligence/existing_site_model/existing_site_model.json"
     if site_model.is_file():
         site = json.loads(site_model.read_text(encoding="utf-8"))

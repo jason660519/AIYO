@@ -15,7 +15,7 @@ from ...register79 import Sheet79
     scale=200,
     title_en='Height Plane Penetration — Roof +2.55 m / Core +3.55 m',
     title_zh='高度控制面突破量檢討（屋面 +2.55m / 核心筒 +3.55m）',
-    regulations=("Penrith LEP 2010 Cl 4.3", "ADG 3F-1"),
+    regulations=("{lep} Cl 4.3", "ADG 3F-1"),
 )
 def render(ctx: SheetContext) -> Sheet79:
     p = Sheet79("A-722", ctx.revision, ctx.model.profile)
