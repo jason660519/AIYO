@@ -50,6 +50,8 @@
 
 # Documentation, terminology, regulations, case evidence
 !/docs/**/*.md
+!/docs/images/*.webp
+!/docs/images/*.mp4
 !/terminology/**/*.md
 !/regulations/README.md
 !/case_studies/**/INDEX.md
