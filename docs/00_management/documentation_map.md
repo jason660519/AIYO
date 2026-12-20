@@ -4,7 +4,7 @@ id: DOC-MAP-001
 title: AIYO Documentation Placement Map
 status: Draft
 version: "1.0"
-updated_at: "2026-12-18"
+updated_at: "2026-12-20"
 related: "../../CONTRIBUTING.md"
 ---
 
@@ -66,7 +66,7 @@ Does it describe a single service's design?
 
 | Folder | Contents | State |
 |---|---|---|
-| `00_management/` | `documentation_map.md` | This map. Contract, WBS and meeting minutes — not yet written |
+| `00_management/` | `documentation_map.md`, `decision_log.md` | This map and DEC-LOG-001, the owner decision log (started 2026-12-20). Contract and WBS — not yet written |
 | `01_requirements/` | `product_requirements.md`, `vision.md` | PRD-001 (Draft), VISION-001 (Draft). Common flows — not yet written |
 | `02_design/` | `3d_interactive_site_handbook.md` | Generic 3D site model and interactive viewer pipeline |
 | `03_architecture/` | `system_architecture.md`, `adr_001_drawing_engine_layering.md`, `adr_002_data_storage_paywall_open_core.md`, `api_specification/third_party_geodata_api/elevation_and_site_context_api.md`, `api_specification/third_party_drawing_tools/open_pdf_studio.json` | `ARCH-001` (Draft), `ADR-001` drawing engine layering (Accepted), `ADR-002` data storage, paid downloads and open-core split (Accepted) and two API specs written; database design (`database/schemas/core_v1.sql`) initialized; deployment notes not yet written |
@@ -103,7 +103,7 @@ Ranked by what unblocks the most downstream work.
 | 2 | System Architecture | `docs/03_architecture/system_architecture.md` | Written 2026-12-19 as `ARCH-001` (Draft). Covers hexagonal boundaries, Cloud vs. Local/Geometry workers, 4-layer workspace contract, DB/S3 mapping, semantic naming rules, and 5-tab UI blueprint. |
 | 3 | API Specification index | `docs/03_architecture/api_specification/README.md` | Four API families are planned (internal, public paid, third-party financial, third-party geodata) and only one is written. An index gives the rest a home. |
 | 4 | Work Breakdown Structure | `docs/00_management/work_breakdown_structure.md` | The gates G0–G5 exist in the engineering workflow, but there is no schedule, no owner per gate, and no definition of done per gate. |
-| 5 | Meeting Minutes | `docs/00_management/meeting_minutes.md` | Decisions are recorded in chat and in developer logs that are never committed. Nothing durable records why a decision was made. |
+| 5 | Decision log | `docs/00_management/decision_log.md` | Written 2026-12-20 as DEC-LOG-001. Owner decisions are now recorded durably instead of only in chat and in local-only developer logs. |
 | 6 | Deployment and Operations | `docs/03_architecture/deployment_and_operations.md` | The workspace, the `uv` toolchain and the CI jobs exist; how the workspace is built and released is undocumented. |
 | 7 | Release checklist | `docs/05_release/release_checklist.md` | No release has been cut. This is the first document to write when one is. |
 | 8 | Design and UX | `docs/02_design/` | 3D interactive site handbook; other UI/UX docs deferred. |
