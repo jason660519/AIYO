@@ -16,4 +16,6 @@ Before drawing or changing any site model, neighbour, option geometry, driveway/
 
 - Python: `uv` only. Node: `npm` only.
 - `local_workspace/` is gitignored case data. Case-specific decisions go in the case's `Design_Logs/` or build report, not in repo docs.
+- Recurring jobs: script in `scripts/scheduled/<task_name>/`, trigger in `.github/workflows/scheduled-<task-name>.yml`, registered in `scripts/scheduled/README.md`.
+- Cost rates: read them from `packages/Australia_New_South_Wales_Shared/data/construction_costs/`. Never use a rate without a source.
 - Services must not import each other (`packages/All_Countries_Shared/tests/test_import_boundaries.py`); share code through `packages/`.

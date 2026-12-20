@@ -5,6 +5,8 @@ on:
     paths:
       - "packages/**"
       - "services/**"
+      - "scripts/scheduled/**"
+      - ".github/workflows/scheduled-*.yml"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/run-python-unit-tests.yml"

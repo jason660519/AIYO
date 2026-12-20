@@ -6,6 +6,7 @@ Lightweight automation scripts organized by purpose (not by country). Country-sp
 
 - `ci/` — Read-only verification scripts used by GitHub Actions PR checks and local pre-flight checks.
   - `ci/rules/` — Country-specific validation rule configs (e.g., `AU.json`).
+- `scheduled/` — Recurring jobs, one folder per task. Every one is registered in [`scheduled/README.md`](scheduled/README.md).
 - `case-studies/` — (Reserved) Batch maintenance scripts for case studies (e.g., index generation, bulk rename).
 - `dev/` — (Reserved) Local development helpers.
 - `release/` — (Reserved) Build, packaging, and deployment scripts.

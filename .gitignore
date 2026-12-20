@@ -20,6 +20,9 @@
 !/packages/*_Shared/src/**/*.py
 !/packages/*_Shared/src/**/schemas/*.json
 !/packages/*_Shared/tests/*.py
+!/packages/*_Shared/data/**/*.csv
+!/packages/*_Shared/data/**/*.json
+!/packages/*_Shared/data/**/*.md
 !/packages/*_Shared/templates/**/*.md
 !/packages/*_Shared/templates/**/*.xlsx
 !/packages/*_Shared/templates/**/*.csv
