@@ -119,3 +119,11 @@ def test_ground_side_shift_rejected(model):
     deck["ground_driveway"]["entry_path"][1][0] += 0.2
     with pytest.raises(ValueError, match="straight"):
         validate_deck(deck)
+
+
+def test_a308_handover_label_follows_the_driveway_side(model):
+    side = union_parking(model)["ground_driveway"]["side"]
+    svg, _ = render_sheet_svg("A-308", "sample_g9")
+    other = "WEST" if side == "EAST" else "EAST"
+    assert f"{side} HANDOVER" in svg
+    assert f"{other} HANDOVER" not in svg
