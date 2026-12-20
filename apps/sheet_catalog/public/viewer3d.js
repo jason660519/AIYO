@@ -1,4 +1,5 @@
 import { createParking } from "./parking.js";
+import { buildGroundCourt } from "./ground_parking.js";
 import { LAYERS as EXISTING_LAYERS, buildExistingSite, placeWebOdm } from "./existing_site.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -336,7 +337,7 @@ function buildSceneFromModel(data) {
   clearGroup(geoAnchor);
   state.existing = null;
 
-  const { site, building, levels, b1_parking, neighbours, streets = [] } = data;
+  const { site, building, levels, b1_parking, ground_parking, neighbours, streets = [] } = data;
   state.centerX = site.frontage_m / 2;
   state.centerY = site.depth_m / 2;
 
@@ -345,7 +346,7 @@ function buildSceneFromModel(data) {
   // =========================================================================
   const gSite = systemGroups.get("site");
   const groundMat = makeClipMat({ color: "#cbd5da", roughness: 0.95, metalness: 0.0 });
-  const lift = b1_parking.car_lift;
+  const lift = b1_parking?.car_lift;
   function opening() {
     const x = state.centerX - lift.x,
       y = state.centerY - lift.y;
@@ -362,7 +363,7 @@ function buildSceneFromModel(data) {
     new THREE.Vector2(90, 90),
     new THREE.Vector2(-90, 90),
   ]);
-  groundShape.holes.push(opening());
+  if (lift) groundShape.holes.push(opening());
   const ground = new THREE.Mesh(new THREE.ShapeGeometry(groundShape), groundMat);
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.08;
@@ -429,7 +430,7 @@ function buildSceneFromModel(data) {
     else lotShape.lineTo(sx, sy);
   });
   lotShape.closePath();
-  lotShape.holes.push(opening());
+  if (lift) lotShape.holes.push(opening());
   const lotGeo = new THREE.ShapeGeometry(lotShape);
   const lotMat = makeClipMat({ color: "#dce6dc", roughness: 0.9, metalness: 0.0 });
   const lotMesh = new THREE.Mesh(lotGeo, lotMat);
@@ -455,7 +456,7 @@ function buildSceneFromModel(data) {
     ),
   );
 
-  if (b1_parking.vehicle) {
+  if (b1_parking?.vehicle) {
     const [[ex, fy], [west, wy], [, rear]] = site.vertices;
     const eastEntry = b1_parking.ground_driveway.side === "EAST";
     const eastRear = site.vertices[site.vertices.length - 1][1];
@@ -633,51 +634,57 @@ function buildSceneFromModel(data) {
 
   // 2. B1 EXCAVATION & EV PARKING
   const gPark = systemGroups.get("parking");
-  const exc = b1_parking.excavation;
-  const pitWallMat = makeClipMat({ color: "#64748b", roughness: 0.9, metalness: 0.05 });
-  const pitSlabMat = makeClipMat({ color: "#94a3b8", roughness: 0.88, metalness: 0.05 });
-  const pitSlab = makeBox(exc.w, 0.25, exc.d, pitSlabMat, {
-    title: "B1 Basement Slab (RL -3.20 m)",
-    detail: `Excavation ${exc.w.toFixed(2)} × ${exc.d.toFixed(2)} m = ${exc.area_m2} m² · Transfer beam ${b1_parking.transfer_beam_mm} mm`,
-    sheet_id: "A-151",
-  });
-  pitSlab.position.copy(sitePoint(exc.x + exc.w / 2, exc.y + exc.d / 2, b1_parking.elevation_m - 0.12));
-  gPark.add(pitSlab);
+  const exc = b1_parking?.excavation;
+  if (b1_parking) {
+    const pitWallMat = makeClipMat({ color: "#64748b", roughness: 0.9, metalness: 0.05 });
+    const pitSlabMat = makeClipMat({ color: "#94a3b8", roughness: 0.88, metalness: 0.05 });
+    const pitSlab = makeBox(exc.w, 0.25, exc.d, pitSlabMat, {
+      title: "B1 Basement Slab (RL -3.20 m)",
+      detail: `Excavation ${exc.w.toFixed(2)} × ${exc.d.toFixed(2)} m = ${exc.area_m2} m² · Transfer beam ${b1_parking.transfer_beam_mm} mm`,
+      sheet_id: "A-151",
+    });
+    pitSlab.position.copy(sitePoint(exc.x + exc.w / 2, exc.y + exc.d / 2, b1_parking.elevation_m - 0.12));
+    gPark.add(pitSlab);
 
-  // Shoring walls around pit (front/back/left/right)
-  const wThick = b1_parking.wall_m ?? 0.28;
-  const pitH = b1_parking.depth_m;
-  const wallSpecs = [
-    [exc.w, pitH, wThick, exc.x + exc.w / 2, exc.y + wThick / 2],
-    [exc.w, pitH, wThick, exc.x + exc.w / 2, exc.y + exc.d - wThick / 2],
-    [wThick, pitH, exc.d, exc.x + wThick / 2, exc.y + exc.d / 2],
-    [wThick, pitH, exc.d, exc.x + exc.w - wThick / 2, exc.y + exc.d / 2],
-  ];
-  wallSpecs.forEach(([w, h, d, cx, cy]) => {
-    const wm = makeBox(w, h, d, pitWallMat);
-    wm.position.copy(sitePoint(cx, cy, -pitH / 2));
-    gPark.add(wm);
-  });
+    // Shoring walls around pit (front/back/left/right)
+    const wThick = b1_parking.wall_m ?? 0.28;
+    const pitH = b1_parking.depth_m;
+    const wallSpecs = [
+      [exc.w, pitH, wThick, exc.x + exc.w / 2, exc.y + wThick / 2],
+      [exc.w, pitH, wThick, exc.x + exc.w / 2, exc.y + exc.d - wThick / 2],
+      [wThick, pitH, exc.d, exc.x + wThick / 2, exc.y + exc.d / 2],
+      [wThick, pitH, exc.d, exc.x + exc.w - wThick / 2, exc.y + exc.d / 2],
+    ];
+    wallSpecs.forEach(([w, h, d, cx, cy]) => {
+      const wm = makeBox(w, h, d, pitWallMat);
+      wm.position.copy(sitePoint(cx, cy, -pitH / 2));
+      gPark.add(wm);
+    });
 
-  buildParkingBays(gPark, b1_parking, state.parkingOption);
+    buildParkingBays(gPark, b1_parking, state.parkingOption);
+  }
+  document.querySelector(".ev-panel").style.display = b1_parking ? "" : "none";
+  document.querySelector('.cam-btn[data-cam="b1"]').style.display = b1_parking ? "" : "none";
 
   // 3. STRUCTURE & TRANSFER BEAM
   const gStruct = systemGroups.get("structure");
   const structMat = makeClipMat({ color: "#475569", roughness: 0.72, metalness: 0.15 });
   const beamMat = makeClipMat({ color: "#334155", roughness: 0.65, metalness: 0.2 });
 
-  // 1200 mm transfer beams at RL 0.00 spanning across B1
-  const beamH = b1_parking.transfer_beam_mm / 1000;
-  for (const frac of [0.36, 0.64, 0.92]) {
-    const beam = makeBox(building.width + 0.4, beamH, 0.48, beamMat, {
-      title: `Transfer Beam (${b1_parking.transfer_beam_mm} mm)`,
-      detail: "Deep transfer beam carrying superstructure loads over B1 parking.",
-      sheet_id: "A-301",
-    });
-    beam.position.copy(
-      sitePoint(building.x + building.width / 2, building.y + building.depth * frac, -beamH / 2),
-    );
-    gStruct.add(beam);
+  if (b1_parking) {
+    // 1200 mm transfer beams at RL 0.00 spanning across B1
+    const beamH = b1_parking.transfer_beam_mm / 1000;
+    for (const frac of [0.36, 0.64, 0.92]) {
+      const beam = makeBox(building.width + 0.4, beamH, 0.48, beamMat, {
+        title: `Transfer Beam (${b1_parking.transfer_beam_mm} mm)`,
+        detail: "Deep transfer beam carrying superstructure loads over B1 parking.",
+        sheet_id: "A-301",
+      });
+      beam.position.copy(
+        sitePoint(building.x + building.width / 2, building.y + building.depth * frac, -beamH / 2),
+      );
+      gStruct.add(beam);
+    }
   }
 
   // Structural columns up full height
@@ -690,17 +697,20 @@ function buildSceneFromModel(data) {
       building.y + building.depth - 0.35,
     ]) {
       const atPortal =
+        lift &&
         cx + 0.21 > lift.x - 0.25 && cx - 0.21 < lift.x + lift.w + 0.25 && cy < lift.y + lift.d;
       colPositions.push([atPortal ? lift.x - 0.55 : cx, cy]);
     }
   }
+  // Without a basement the ground floor columns are part of the vehicle court, so these start at L1.
+  const colBase = ground_parking ? levels[0].height_m : 0;
   for (const [cx, cy] of colPositions) {
-    const col = makeBox(0.42, building.roof_top_m, 0.42, structMat, {
+    const col = makeBox(0.42, building.roof_top_m - colBase, 0.42, structMat, {
       title: "Structural Column",
       detail: "Steel-framed / concrete composite column line.",
       sheet_id: "A-301",
     });
-    col.position.copy(sitePoint(cx, cy, building.roof_top_m / 2));
+    col.position.copy(sitePoint(cx, cy, (building.roof_top_m + colBase) / 2));
     gStruct.add(col);
   }
 
@@ -726,6 +736,22 @@ function buildSceneFromModel(data) {
         center: sitePoint(exc.x + exc.w / 2, exc.y + exc.d / 2, lv.elevation_m + 0.12),
         w: exc.w + 0.6,
         d: exc.d + 0.6,
+      });
+      continue;
+    }
+
+    if (lv.id === "G" && ground_parking) {
+      buildGroundCourt(
+        ground_parking,
+        lv.height_m,
+        { park: gPark, slabs: gSlabs, facade: gFacade, structure: gStruct },
+        { box: makeBox, mat: makeClipMat, point: sitePoint, label: (text, pos) => addCallout(text, pos, "parking") },
+      );
+      levelMetaMap.set("G", {
+        ...lv,
+        center: sitePoint(building.x + building.width / 2, building.y + building.depth / 2, 0.15),
+        w: building.width + 0.7,
+        d: building.depth + 0.7,
       });
       continue;
     }
@@ -1121,6 +1147,7 @@ function renderLevelsList(levels) {
     sheetLink.href = `/?sheet=${encodeURIComponent(lv.sheet_id)}&fixture=${state.activeFixture}`;
     sheetLink.textContent = lv.sheet_id;
     sheetLink.title = `Open 2D sheet ${lv.sheet_id}`;
+    if (state.model.ground_parking) sheetLink.style.display = "none"; // the sheet register is drawn for the G+9 scheme
     sheetLink.addEventListener("click", (e) => e.stopPropagation());
 
     row.append(idSpan, lblSpan, elevSpan, sheetLink);
@@ -1203,13 +1230,17 @@ function showInspect(info) {
   detail.className = "inspect-detail";
   detail.textContent = info.detail;
   els.inspectCard.append(title, detail);
-  if (info.sheet_id) {
+  if (info.sheet_id && !state.model.ground_parking) {
     const link = document.createElement("a");
     link.className = "inspect-link";
     link.href = `/?sheet=${encodeURIComponent(info.sheet_id)}&fixture=${state.activeFixture}`;
     link.textContent = `Open 2D Sheet ${info.sheet_id} →`;
     els.inspectCard.appendChild(link);
   }
+}
+
+function systemLabel(sys) {
+  return sys.id === "parking" && state.model?.ground_parking ? "Ground EV Court" : sys.label;
 }
 
 function renderSystemsUI() {
@@ -1222,7 +1253,7 @@ function renderSystemsUI() {
     dot.type = "button";
     dot.className = "sys-dot" + (state.visible.get(sys.id) ? "" : " off");
     dot.style.color = sys.color;
-    dot.title = state.visible.get(sys.id) ? `Hide ${sys.label}` : `Show ${sys.label}`;
+    dot.title = state.visible.get(sys.id) ? `Hide ${systemLabel(sys)}` : `Show ${systemLabel(sys)}`;
     dot.addEventListener("click", () => {
       if (parkingView()) applyCameraPreset("overview");
       state.visible.set(sys.id, !state.visible.get(sys.id));
@@ -1232,7 +1263,7 @@ function renderSystemsUI() {
 
     const name = document.createElement("span");
     name.className = "sys-name";
-    name.textContent = sys.label;
+    name.textContent = systemLabel(sys);
 
     const isoBtn = document.createElement("button");
     isoBtn.type = "button";
@@ -1262,7 +1293,7 @@ function applyVisibilityState() {
   if (state.isolated) {
     const sys = SYSTEMS.find((s) => s.id === state.isolated);
     els.isoBanner.classList.remove("hidden");
-    els.isoName.textContent = sys ? sys.label : state.isolated;
+    els.isoName.textContent = sys ? systemLabel(sys) : state.isolated;
 
     const ghostMat = new THREE.MeshStandardMaterial({
       color: "#cbd5e1",
@@ -1372,6 +1403,7 @@ function applyCameraPreset(preset) {
   const b = state.model?.building;
   const top = b ? b.roof_top_m : 31.15;
   if (!state.model) return;
+  if (preset === "b1" && !state.model.b1_parking) preset = "ground";
   state.activePreset = preset;
   state.sectionEnabled = false;
   if (parkingView()) state.isolated = null;
@@ -1392,7 +1424,7 @@ function applyCameraPreset(preset) {
     const roads = state.model.streets.filter((s) => s.side === "NORTH" || s.side === "SOUTH");
     const mid = roads.reduce((sum, r) => sum + r.y + r.d / 2, 0) / roads.length;
     const target = sitePoint(state.centerX, mid);
-    const distance = state.model.b1_parking.vehicle ? 151 : 110;
+    const distance = (state.model.ground_parking || state.model.b1_parking?.vehicle) ? 151 : 110;
     const pos = worldRoot.localToWorld(target.clone()).add(new THREE.Vector3(0, distance, 0.6));
     animateCamera(pos, target);
   } else if (preset === "east") {
@@ -1415,7 +1447,8 @@ function applyCameraPreset(preset) {
       .querySelectorAll("[data-cut]")
       .forEach((btn) => btn.classList.toggle("active", btn.dataset.cut === "plan"));
     updateSectionCut();
-    animateCamera(sitePoint(state.centerX, -14, 37), sitePoint(state.centerX, 3.9, 0));
+    if (state.model.ground_parking) animateCamera(sitePoint(state.centerX, -10, 50), sitePoint(state.centerX, 18, 0));
+    else animateCamera(sitePoint(state.centerX, -14, 37), sitePoint(state.centerX, 3.9, 0));
   } else if (preset === "section") {
     state.sectionEnabled = true;
     state.cutMode = "ns";
@@ -1834,7 +1867,7 @@ function tick() {
     const sysVisible =
       systemGroups.get(c.systemId).visible &&
       (!c.layer || chainVisible(c.layer)) &&
-      (!parkingView() || (state.activePreset === "ground" && c.systemId === "existing"));
+      (!parkingView() || (state.activePreset === "ground" && (c.systemId === "existing" || (c.systemId === "parking" && state.model.ground_parking))));
     worldRoot.localToWorld(projVec.copy(c.pos));
     const clipped = state.sectionEnabled && clipPlane.distanceToPoint(projVec) < 0;
     if (

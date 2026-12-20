@@ -11,6 +11,7 @@ from aiyo_all_countries_shared.georeference import validate_existing_site_model
 from aiyo_all_countries_shared.landscape import LayoutInput, Rect, auto_layout, validate_landscape
 from aiyo_au_nsw_shared.functions.landscape_controls import adg_deep_soil_min_dim, check_landscape
 
+from .options import PREFIX, option_court
 from .parking import union_parking
 from .site_frame import penrith_june21_sun_vector, site_rotation
 
@@ -74,7 +75,9 @@ def driveway_conflicts(sm: dict, b1_parking: dict) -> list[dict]:
     return found
 
 
-def build_landscape(fixture_id: str, vertices: list, building: dict, b1_parking: dict, site_area: float) -> dict:
+def build_landscape(
+    fixture_id: str, vertices: list, building: dict, b1_parking: dict, site_area: float, court: dict | None = None
+) -> dict:
     """Concept landscape: deep soil outside the basement, trees where their soil fits, shrubs on strips and slab."""
     drive = b1_parking.get("ground_driveway") or {}
     hard = []
@@ -83,6 +86,9 @@ def build_landscape(fixture_id: str, vertices: list, building: dict, b1_parking:
     lift = b1_parking.get("car_lift")
     if lift:
         hard.append(Rect(lift["x"], lift["y"], lift["w"], lift["d"], "driveway"))
+    if court:
+        paved = [court["aisle"], *court["bays"], *([court["shared_zone"]] if court["shared_zone"] else []), *court["rooms"]]
+        hard += [Rect(r["x"], r["y"], r["w"], r["d"], "driveway") for r in paved]
     # Pedestrian path to the lobby on the half of the frontage the driveway does not use.
     bx, bw, by = building["x"], building["width"], building["y"]
     east_drive = drive.get("side") == "EAST" or ("x" in drive and drive["x"] + drive["w"] / 2 < bx + bw / 2)
@@ -548,7 +554,12 @@ def build_model3d_payload(
     ctx = get_fixture_context(fixture_id, rev=rev, study=study)
     m = ctx.model
     profile = m.profile or {}
+    is_option = fixture_id.startswith(PREFIX)
+    # Union Road context (streets, neighbours) applies to the case's options; the G+9 figures below do not.
     is_union = fixture_id in ("sample_g9", "study")
+    context_id = "study" if is_option else fixture_id
+    design = m.source["design"]
+    court = option_court(m) if is_option else None
 
     xs = [float(vx) for vx, _ in m.vertices]
     ys = [float(vy) for _, vy in m.vertices]
@@ -557,9 +568,13 @@ def build_model3d_payload(
 
     setback_deduction = 43.74 if is_union else 0.0
     gfa_screen = round(m.gfa - setback_deduction, 2)
+    if is_option:
+        gfa_screen = design["metrics"]["gfa_total_m2"]
     fsr_screen = round(gfa_screen / m.area, 3)
     fsr_control = 2.86 if is_union else 2.2
     height_control_m = 28.6 if is_union else 21.0
+    if is_option:
+        fsr_control, height_control_m = design["target_fsr"], design["height_control_m"]
     core_overrun_m = float(profile.get("preview_top", round(m.top + 1.0, 2)))
 
     levels: list[dict[str, Any]] = [
@@ -573,6 +588,8 @@ def build_model3d_payload(
             "sheet_id": _level_sheet_id("B1"),
         }
     ]
+    if is_option:
+        levels = []
     for lv in m.levels:
         lid = lv["id"]
         delta = 0.0
@@ -584,7 +601,7 @@ def build_model3d_payload(
         levels.append(
             {
                 "id": lid,
-                "label": f"{lid} Ground Lobby" if lid == "G" else f"{lid} Apartments",
+                "label": f"{lid} Retail, lobby & EV" if is_option and lid == "G" else f"{lid} Ground Lobby" if lid == "G" else f"{lid} Apartments",
                 "elevation_m": round(float(lv["elevation_m"]), 3),
                 "height_m": round(float(lv["height_m"]), 3),
                 "front_setback_delta_m": delta,
@@ -604,16 +621,20 @@ def build_model3d_payload(
         }
     )
 
-    study_assets = resolve_study_assets(study) if fixture_id == "study" else {}
-    streets = _build_streets(fixture_id, site_frontage, site_depth, profile)
+    study_assets = resolve_study_assets(study) if context_id == "study" else {}
+    streets = _build_streets(context_id, site_frontage, site_depth, profile)
     neighbours = _build_neighbours(
-        fixture_id,
+        context_id,
         site_frontage,
         study_assets.get("pointcloud_json"),
     )
-    b1_parking = _build_b1_parking(m, fixture_id, site_frontage, site_depth)
+    if court:
+        lane = court["lane"]
+        b1_parking = {"ground_driveway": {**lane, "side": court["side"]}}
+    else:
+        b1_parking = _build_b1_parking(m, fixture_id, site_frontage, site_depth)
     site_model, site_model_holds = _site_model_payload(
-        load_site_model(study) if fixture_id == "study" else {},
+        load_site_model(study) if context_id == "study" else {},
         [[float(x), float(y)] for x, y in m.vertices],
         b1_parking,
     )
@@ -627,7 +648,7 @@ def build_model3d_payload(
             f"Map fit RMS {site_model['frame']['rms_m']:.2f} m + grid convergence "
             f"{site_model['frame']['grid_convergence_deg']:+.2f}°"
             if site_model
-            else "R01 approximate north" if is_union else "Project north"
+            else "R01 approximate north" if is_union or is_option else "Project north"
         ),
         "solar_vectors": [penrith_june21_sun_vector(9 + i / 4) for i in range(25)],
         "world_axes": {
@@ -642,30 +663,34 @@ def build_model3d_payload(
     height_delta = round(float(m.top) - height_control_m, 2)
     fsr_delta = round(fsr_screen - fsr_control, 3)
 
+    # An option's control envelope may rest on bonuses nobody has confirmed, so it never reads as a plain OK.
+    within = "CONDITIONAL" if is_option else "OK"
     metrics = [
-        {"label": "Site Area", "value": f"{m.area:.1f} m2", "provenance": "DP 152527" if is_union else "Fixture", "tone": "ok"},
-        {"label": "GFA (screen)", "value": f"{gfa_screen:,.2f} m2", "provenance": "Parametric R07", "tone": "approx"},
+        {"label": "Site Area", "value": f"{m.area:.1f} m2", "provenance": str(profile.get("lot")) if is_option else "DP 152527" if is_union else "Fixture", "tone": "ok"},
+        {"label": "GFA (screen)", "value": f"{gfa_screen:,.2f} m2", "provenance": "Proxy" if is_option else "Parametric R07", "tone": "approx"},
         {
             "label": "FSR vs Control",
             "value": f"{fsr_screen:.3f} vs {fsr_control:.3f} ({fsr_delta:+.3f})",
-            "provenance": "HOLD" if fsr_delta > 0 else "OK",
-            "tone": "hold" if fsr_delta > 0 else "ok",
+            "provenance": "HOLD" if fsr_delta > 0 else within,
+            "tone": "hold" if fsr_delta > 0 else "approx" if is_option else "ok",
         },
         {
             "label": "Roof Height",
             "value": f"{m.top:.2f} m vs {height_control_m:.2f} m ({height_delta:+.2f} m)",
-            "provenance": "HOLD" if height_delta > 0 else "OK",
-            "tone": "hold" if height_delta > 0 else "ok",
+            "provenance": "HOLD" if height_delta > 0 else within,
+            "tone": "hold" if height_delta > 0 else "approx" if is_option else "ok",
         },
         {
             "label": "Core Overrun",
             "value": f"{core_overrun_m:.2f} m",
-            "provenance": "HOLD" if core_overrun_m > height_control_m else "OK",
+            "provenance": "HOLD" if core_overrun_m > height_control_m else within,
             "tone": "hold" if core_overrun_m > height_control_m else "approx",
         },
         {"label": "Core Area", "value": f"{m.core_area_m2:.2f} m2", "provenance": "Dual-Stair", "tone": "approx"},
         {"label": "Dwellings", "value": f"{m.unit_count} units", "provenance": "Parametric", "tone": "ok"},
-        {"label": "B1 Excavation", "value": f"{b1_parking['excavation']['area_m2']:.2f} m2", "provenance": "RL -3.20 m", "tone": "approx"},
+        {"label": "EV bays at grade", "value": f"{len(court['bays'])} (no basement)", "provenance": "HOLD", "tone": "hold"}
+        if court
+        else {"label": "B1 Excavation", "value": f"{b1_parking['excavation']['area_m2']:.2f} m2", "provenance": "RL -3.20 m", "tone": "approx"},
         {
             "label": "East W-to-W",
             "value": f"{neighbours[0]['wall_to_wall_m']:.2f} m",
@@ -690,9 +715,11 @@ def build_model3d_payload(
             "East crossover (moved from west: POLE01), setback use, lift enclosure and B1 headroom pending review",
             "Dual-stair core fire engineering (>25 m effective height) pending certifier",
         ]
+    if is_option:
+        holds = ["Survey, AHD datum & true north pending registered surveyor", *design.get("holds", [])]
     holds = site_model_holds + holds
     building_box = {"x": float(m.x), "y": float(m.y), "width": float(m.w), "depth": float(m.depth)}
-    landscape = build_landscape(fixture_id, [[float(x), float(y)] for x, y in m.vertices], building_box, b1_parking, float(m.area))
+    landscape = build_landscape(fixture_id, [[float(x), float(y)] for x, y in m.vertices], building_box, b1_parking, float(m.area), court)
     holds += [f"{c['id']} {c['status']}: {c['message']}" for c in landscape["checks"] if c["status"] == "FAIL"]
 
     payload = {
@@ -732,7 +759,8 @@ def build_model3d_payload(
             "setback_rear_m": round(float(m.levels[0]["rear_setback_m"]), 2),
         },
         "levels": levels,
-        "b1_parking": b1_parking,
+        "b1_parking": None if court else b1_parking,
+        "ground_parking": court,
         "neighbours": neighbours,
         "metrics": metrics,
         "holds": holds,
@@ -740,7 +768,7 @@ def build_model3d_payload(
         "landscape": landscape,
         "assets": {
             "webodm_glb": "/api/assets/webodm.glb" if "webodm_glb" in study_assets else None,
-            "sculta_glb": "/api/assets/sculta.glb" if "sculta_glb" in study_assets else None,
+            "sculta_glb": "/api/assets/sculta.glb" if "sculta_glb" in study_assets and not is_option else None,
         },
     }
     validate_geo_orientation(payload)

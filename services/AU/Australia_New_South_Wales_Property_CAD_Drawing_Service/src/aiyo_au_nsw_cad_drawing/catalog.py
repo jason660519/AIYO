@@ -17,6 +17,7 @@ from aiyo_all_countries_shared.drawing import REGISTRY, DrawingError, SheetConte
 from .cli_dev import _context_from_study, sample_context
 from .full79 import PLUGIN_PACKAGE
 from .model import BuildingModel
+from .options import PREFIX, discover_options, option_context
 from .model3d import build_model3d_payload, load_site_model, resolve_study_assets
 from .register79 import SHEET_META, sheet_slug
 
@@ -155,6 +156,8 @@ def get_fixture_context(
         return generic_g5_context(rev)
     if fixture_id == "study" and study is not None:
         return _context_from_study(study, rev)
+    if fixture_id.startswith(PREFIX) and study is not None:
+        return option_context(study, fixture_id, rev)
     raise KeyError(f"Unknown fixture '{fixture_id}'")
 
 
@@ -182,6 +185,11 @@ def build_catalog_payload(rev: str = "R00", study: Path | None = None) -> dict:
                 **_fixture_summary(f"Local Study — {study.name}", _context_from_study(study, rev)),
             }
         )
+
+        for option_id in discover_options(study):
+            ctx = option_context(study, option_id, rev)
+            # The 79-sheet register is drawn for the G+9 scheme, so an option has no sheets of its own here.
+            fixtures.append({"id": option_id, "sheets": False, **_fixture_summary(f"Option — {ctx.model.profile['option_title']}", ctx)})
 
     sheets = []
     present_cats: set[str] = set()
@@ -225,6 +233,8 @@ def render_sheet_svg(
     study: Path | None = None,
 ) -> tuple[str, str]:
     """Render one registered sheet to SVG text and return ``(svg_text, filename)``."""
+    if fixture_id.startswith(PREFIX):
+        raise KeyError("The sheet register does not cover development options; open them in /3d")
     ctx = get_fixture_context(fixture_id, rev=rev, study=study)
     with _RENDER_LOCK:
         _ensure_discovered()
@@ -314,6 +324,7 @@ def create_server(
         "/viewer3d.html": ("viewer3d.html", "text/html; charset=utf-8"),
         "/viewer3d.css": ("viewer3d.css", "text/css; charset=utf-8"),
         "/parking.js": ("parking.js", "application/javascript; charset=utf-8"),
+        "/ground_parking.js": ("ground_parking.js", "application/javascript; charset=utf-8"),
         "/viewer3d.js": ("viewer3d.js", "application/javascript; charset=utf-8"),
         "/existing_site.js": ("existing_site.js", "application/javascript; charset=utf-8"),
         "/3d/film": ("film.html", "text/html; charset=utf-8"),
