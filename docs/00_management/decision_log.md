@@ -5,7 +5,7 @@ title: AIYO Owner Decision Log
 status: Living
 version: "1.1"
 created_at: "2026-12-20T17:30+11:00"
-updated_at: "2026-12-21T05:15+11:00"
+updated_at: "2026-12-22T04:30+11:00"
 author: "Claude (Anthropic, claude-opus-5-5) via Claude Code project thread, for the owner"
 related: "documentation_map.md"
 ---
@@ -67,3 +67,11 @@ Covers decisions made between 2026-12-20 17:30 and 2026-12-21 05:00 AEDT.
 ### Working rules added on 2026-12-21
 
 - After a merge, only `main` stays on GitHub; merged branches are deleted.
+
+## 2026-12-22
+
+| ID | Decision | Why | Status | Evidence |
+|---|---|---|---|---|
+| D-2026-12-22-01 | Everything in `local_workspace/` stays ignored by Git and buyer uploads are never published. Only files on the showcase whitelist may be uploaded for public display. | Case folders hold third party and personal data. | Accepted | `aiyo-site` `showcase/manifest.json` |
+| D-2026-12-22-02 | Public demo reports carry a disclaimer on the last page: demonstration only, readers do their own due diligence, no liability accepted so far as the law allows. | Demo output must not be relied on. | Accepted | `aiyo-site` `showcase/DISCLAIMER.txt` |
+| D-2026-12-22-03 | Parking studies assume omnidirectional driverless electric vehicles (sideways travel and turning on the spot). Council acceptance is tracked as an open hold in each study. | Owner direction for AIYO projects. | Accepted | Case reports |
