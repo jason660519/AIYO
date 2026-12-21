@@ -2,11 +2,6 @@ name: Check terminology ids and links
 
 on:
   pull_request:
-    paths:
-      - "**/*.md"
-      - "terminology/**"
-      - "scripts/ci/check_terminology_ids_and_links.py"
-      - ".github/workflows/check-terminology-links.yml"
   workflow_dispatch:
 
 jobs:
