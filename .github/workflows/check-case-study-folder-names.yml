@@ -2,11 +2,6 @@ name: Check case study folder names
 
 on:
   pull_request:
-    paths:
-      - "case_studies/**"
-      - "scripts/ci/check_case_study_names.py"
-      - "scripts/ci/rules/**"
-      - ".github/workflows/check-case-study-folder-names.yml"
   workflow_dispatch:
     inputs:
       check_all:

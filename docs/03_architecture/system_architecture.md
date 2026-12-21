@@ -91,8 +91,10 @@ local_workspace/<PROJECT_ID>/
 │   ├── cloud_planning_portal/             # [cloud_api / cloud_llm] Portal PDFs, LEP/DCP, DBYD
 │   ├── local_pointcloud_analysis/         # [local_pointcloud] Point cloud DSM, site_geometry_pointcloud.json
 │   └── site_baseline_report.md            # [cloud_llm] Consolidated G1 baseline summary
+├── README.md                              # Site home and links to all study options
 ├── 03_Development_Options/                # One isolated folder per development option
 │   └── Option_<Code>/                     # e.g., Option_G9_Apartment, Option_Boarding_House
+│       ├── INDEX.md                       # Current review, evidence, status and return to site home
 │       ├── 01_Parameters/                 # Single source of truth (design_parameters.json, etc.)
 │       ├── 02_Local_3D_Models/            # [local_3d] Sculta (.glb), Blender (.blend), renders (.png)
 │       ├── 03_Local_CAD_Drawings/         # [local_cad] Revisioned sets (R07/ with PDF, DXF, SVG/, Previews/, QA JSON)
@@ -104,6 +106,14 @@ local_workspace/<PROJECT_ID>/
 ```
 
 > **Immutability Rule**: Scripts and AI agents never modify or delete files inside `01_User_Input/`. Every generated output targets a new revision (`R01`, `R02`, …) and records input SHA-256 digests so stale reviews are automatically flagged.
+
+### Study handoff
+
+The site home lists every option and group, including nested options. Each index links back to the home and identifies the current revision, dwelling count, counted floor area, financial result, uncertainties and approval status. Mark unavailable measures explicitly and separate superseded comparisons. Link the applicable drawings, previews, inputs, motion evidence and reports using relative paths.
+
+Show the site boundary at scale on each floor and roof plan. Separate setbacks from projected distances to neighbouring buildings and identify unmeasured sides. Carry the agreed vehicle movement assumptions into each revision.
+
+Run the engine's offline delivery check after assembling the files and updating navigation. Missing local files, broken index links and stale drawing references block handoff. Review external references separately. Give the owner absolute local links to the folder and key files in private chat. Distinguish local availability, version control and formal issue.
 
 ---
 
