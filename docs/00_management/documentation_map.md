@@ -3,8 +3,8 @@ doc_type: documentation_map
 id: DOC-MAP-001
 title: AIYO Documentation Placement Map
 status: Draft
-version: "1.0"
-updated_at: "2026-12-20"
+version: "1.1"
+updated_at: "2026-12-23"
 related: "../../CONTRIBUTING.md"
 ---
 
@@ -55,6 +55,35 @@ Does it describe a single service's design?
                                           no  -> Create the smallest home that fits, and
                                                   record it in this document.
 ```
+
+### Where generated files go
+
+All work lives under the Project folder, in one of three repositories that stay separate because AIYO is public and the other two are private (ADR-002). Paths are relative to the Project folder.
+
+| Content | Only home | Repository |
+|---|---|---|
+| Case outputs: drawings, reports, finance, animations, models | `aiyo-engine/local_workspace/<case>/` | `aiyo-engine`, gitignored |
+| Reusable code | `aiyo-engine/packages/`, `aiyo-engine/services/` | `aiyo-engine`, private |
+| Engineering docs and development logs | `aiyo-engine/docs/`, `aiyo-engine/dev-logs/` | `aiyo-engine`, private |
+| Product docs, decisions, terminology | `AIYO/docs/`, `AIYO/terminology/` | `AIYO`, public |
+| Regulation source documents | `AIYO/regulations/` | `AIYO`, public |
+| Public showcase files | `aiyo-site/showcase/` | `aiyo-site`, whitelist only |
+| Temporary files | the system temporary folder, never the Project folder | none |
+
+An agent that is about to create a file outside this table says so first.
+
+### Where a rule value goes (ADR-001 layers)
+
+"All countries" means code that works for any country and knows no national rule. A rule that names Australia or New South Wales never goes there.
+
+| Rule | Layer | Home |
+|---|---|---|
+| Geometry, parking layout solver, model schema, check framework, delivery file check | L0 global core | `aiyo-engine/packages/All_Countries_Shared` |
+| AS 2890.1 bay and aisle sizes, AS 1100, NCC | L1 Australia | `aiyo-engine/packages/Australia_Shared` |
+| Housing SEPP s22A and s148, Apartment Design Guide 3J, Transport for NSW rates | L2 New South Wales | `aiyo-engine/packages/Australia_New_South_Wales_Shared` |
+| Penrith DCP values (setbacks, landscape, parking rates) | L2 council, keyed by council inside the New South Wales package | same package, `data/site_intelligence/` and `councils/` |
+| Which checks run on a New South Wales delivery, such as the parking and screening summaries | L3 sheet set | `aiyo-engine/services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service` |
+| One site's decisions and numbers | L4 case | `aiyo-engine/local_workspace/<case>/` |
 
 ### Three rules that keep the map stable
 

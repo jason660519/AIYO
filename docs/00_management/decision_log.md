@@ -5,7 +5,7 @@ title: AIYO Owner Decision Log
 status: Living
 version: "1.1"
 created_at: "2026-12-20T17:30+11:00"
-updated_at: "2026-12-22T04:30+11:00"
+updated_at: "2026-12-23T04:00+11:00"
 author: "Claude (Anthropic, claude-opus-5-5) via Claude Code project thread, for the owner"
 related: "documentation_map.md"
 ---
@@ -75,3 +75,7 @@ Covers decisions made between 2026-12-20 17:30 and 2026-12-21 05:00 AEDT.
 | D-2026-12-22-01 | Everything in `local_workspace/` stays ignored by Git and buyer uploads are never published. Only files on the showcase whitelist may be uploaded for public display. | Case folders hold third party and personal data. | Accepted | `aiyo-site` `showcase/manifest.json` |
 | D-2026-12-22-02 | Public demo reports carry a disclaimer on the last page: demonstration only, readers do their own due diligence, no liability accepted so far as the law allows. | Demo output must not be relied on. | Accepted | `aiyo-site` `showcase/DISCLAIMER.txt` |
 | D-2026-12-22-03 | Parking studies assume omnidirectional driverless electric vehicles (sideways travel and turning on the spot). Council acceptance is tracked as an open hold in each study. | Owner direction for AIYO projects. | Accepted | Case reports |
+| D-2026-12-23-01 | Regulation questions follow one lookup order: the case regulation record, the engine rule data, the local library `regulations/`, the official website, then the owner. Every answer is written back with clause, evidence level and date so it is looked up once. | Stops repeated research and repeated mistakes. | Accepted | `aiyo-engine` `docs/02_design/regulation_lookup_flow.en.html` |
+| D-2026-12-23-02 | Official regulation documents are downloaded by the agent without asking, listed in `regulations/README.md`, and replaced versions move to `regulations/AU/_superseded/`. Sites that refuse automated download are not worked around; the owner downloads once. | Keeps the library current and auditable. | Accepted | `regulations/README.md` |
+| D-2026-12-23-03 | Each case records its planning pathway once (for example low and mid-rise housing plus the in-fill affordable bonus) and what it displaces. Agents read that record and do not re-derive or re-ask it. A displaced control is never reported as a failure. | The pathway was lost between agents and produced false failures. | Accepted | Case `planning_pathway.json`, engine `planning_pathways.json` |
+| D-2026-12-23-04 | Planning and building terms stay in English in chat, reports and AI-facing documents; every figure is written as term, value, clause, this site's value. Documents that AI agents read have an English version that is canonical. | Chinese renderings were misread as the site's own values. | Accepted | Both `AGENTS.md` files, "Language" section |
