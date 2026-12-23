@@ -3,8 +3,8 @@ doc_type: product_requirements
 id: PRD-001
 title: AIYO Property Product Requirements
 status: Draft
-version: "1.0"
-updated_at: "2026-12-18"
+version: "1.1"
+updated_at: "2026-12-24"
 related: "../00_management/documentation_map.md"
 ---
 
@@ -75,7 +75,7 @@ Shared code the services import:
 
 ### 4.1 Canonical gates
 
-The product uses the six study gates of the in-effect process document. Each gate answers one question and owns one deliverable.
+The product uses the six study gates of the in-effect process document. Each gate answers one question and owns one deliverable. The gates order the feasibility study and the formal issue of its results. They do not order concept drawings or 3D models, which are separate workflows.
 
 | Gate | Name | Question | Product-level deliverable |
 |---|---|---|---|
@@ -84,12 +84,13 @@ The product uses the six study gates of the in-effect process document. Each gat
 | G2 | Yield | How much can be built inside the controls? | Same-scale massing, gross floor area, dwelling or room count, parking trial, design constraints |
 | G3 | Financial | Does the money work? | Recomputable cash flow, cost basis, revenue, finance, residual land value, sensitivity |
 | G4 | Decision | Go, park or drop? | Option comparison, one-page decision memo, what would change it |
-| G5 | Design | Model, draw, review, prepare the application | A design package for professional review |
+| G5 | Design | Is the design ready to issue and to support the application? | A reviewed design package, formally issued |
 
-Two rules govern the model:
+Three rules govern the model:
 
 - **A study may stop at any gate.** Stopping early is a result, not a failure, and a recommendation to stop is a deliverable.
 - **A product version and a gate are independent.** The version decides what the platform can do; the gate decides whether one case may continue.
+- **Drawing does not wait for finance.** A concept drawing or 3D model needs only its own parameters and may be made before, during or without a feasibility study. A loss, a missing budget or a planning limit never stops or changes it. Formal issue at G5 still needs the survey, the named reviews and the owner's Go at G4. The three workflows are defined in [the system architecture](../03_architecture/system_architecture.md).
 
 ### 4.2 Mapping the existing names
 
@@ -108,7 +109,7 @@ The DA document generation SDD numbers its own validation sequence G0 to G9. Tho
 
 The first sellable outcome is the G1 screening report, assembled from report items 01 to 06 and 14, and exported as one merged PDF, one `01_Address_Match.json` and one `Sources.csv` that share a report ID, a revision and the parcel identifiers.
 
-G2 to G5 belong to the same product line and open in the order set by the service PRD, each behind its own quote and its own acceptance evidence.
+G2 to G5 belong to the same product line and open in the order set by the service PRD, each behind its own quote and its own acceptance evidence. Concept drawings and 3D models are outside that order.
 
 ## 5. Product requirements
 
@@ -191,7 +192,7 @@ Recorded alongside it: critical evidence coverage, recomputation consistency, th
 
 ## 8. Out of scope for this version
 
-- G5 professional delivery, until an owner go at G4 and a named reviewer.
+- G5 formal issue, until an owner go at G4 and a named reviewer. Concept drawings and 3D models are not held back by this.
 - The Taiwan and United States services, which stay `Proposed` until their jurisdiction package, data sources and legal coverage exist.
 - Web and mobile surfaces. `docs/02_design/` stays empty on purpose.
 - Lodgement portal accounts and payment flows inside the DA subsystem.
