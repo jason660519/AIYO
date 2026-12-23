@@ -3,9 +3,9 @@ doc_type: decision_log
 id: DEC-LOG-001
 title: AIYO Owner Decision Log
 status: Living
-version: "1.1"
+version: "1.2"
 created_at: "2026-12-20T17:30+11:00"
-updated_at: "2026-12-23T04:00+11:00"
+updated_at: "2026-12-24T03:15+11:00"
 author: "Claude (Anthropic, claude-opus-5-5) via Claude Code project thread, for the owner"
 related: "documentation_map.md"
 ---
@@ -79,3 +79,12 @@ Covers decisions made between 2026-12-20 17:30 and 2026-12-21 05:00 AEDT.
 | D-2026-12-23-02 | Official regulation documents are downloaded by the agent without asking, listed in `regulations/README.md`, and a replaced version stays next to its replacement (HISTORICAL in the file name, or a `before_<date>` folder) so there is no separate archive folder. Sites that refuse automated download are not worked around; the owner downloads once. | Keeps the library current and auditable. | Accepted | `regulations/README.md` |
 | D-2026-12-23-03 | Each case records its planning pathway once (for example low and mid-rise housing plus the in-fill affordable bonus) and what it displaces. Agents read that record and do not re-derive or re-ask it. A displaced control is never reported as a failure. | The pathway was lost between agents and produced false failures. | Accepted | Case `planning_pathway.json`, engine `planning_pathways.json` |
 | D-2026-12-23-04 | Planning and building terms stay in English in chat, reports and AI-facing documents; every figure is written as term, value, clause, this site's value. Documents that AI agents read have an English version that is canonical. | Chinese renderings were misread as the site's own values. | Accepted | Both `AGENTS.md` files, "Language" section |
+
+## 2026-12-24
+
+| ID | Decision | Why | Status | Evidence |
+|---|---|---|---|---|
+| D-2026-12-24-01 | 2D drawing, 3D modelling and financial feasibility are separate workflows. A concept drawing or model never waits for a gate or a financial result. Formal issue still needs the survey, named reviews and the owner's go at G4. | The analysis may be wrong, and the owner may want the drawing anyway. | Accepted | ARCH-001 v1.1, PRD-001 v1.1 |
+| D-2026-12-24-02 | Drawing parameters are set in layers: global, country, state and council, then case. The engine is built in that order. | One engine can serve every place, and drawings come closer to what can be built. | Accepted | `aiyo-engine` CAD service `docs/drawing_workflow.md` |
+| D-2026-12-24-03 | The questions that feasibility must ask the owner are planned after the UI design. | They depend on how the UI collects answers. | Accepted | ARCH-001 v1.1 |
+| D-2026-12-24-04 | Each site has one folder in the ARCH-001 layout. The earlier `input/` and `output/` template is withdrawn. | Two layouts led to several folders for one site. | Accepted | `aiyo-engine` CAD service `docs/user_input_output_guide.md` |

@@ -3,14 +3,14 @@ doc_type: system_architecture
 id: ARCH-001
 title: AIYO Property System Architecture
 status: Draft
-version: "1.0"
-updated_at: "2026-12-19"
+version: "1.1"
+updated_at: "2026-12-24"
 related: "../00_management/documentation_map.md"
 ---
 
 # ARCH-001 · AIYO Property System Architecture
 
-This document defines how AIYO's packages, services, compute workers, local project workspaces, future database schema, and web UI fit together across gates `G0` to `G5`. It bridges the platform requirements in [PRD-001](../01_requirements/product_requirements.md), the Ports and Adapters standard in [CONTRIBUTING.md](../../CONTRIBUTING.md), and the concrete local workspace structure used before production storage is deployed.
+This document defines how AIYO's packages, services, compute workers, local project workspaces, future database schema, and web UI fit together. 2D drawing, 3D modelling and financial feasibility are three separate workflows. Gates `G0` to `G4` belong to feasibility and `G5` to the application package and formal issue. No gate holds back a concept drawing or model. It bridges the platform requirements in [PRD-001](../01_requirements/product_requirements.md), the Ports and Adapters standard in [CONTRIBUTING.md](../../CONTRIBUTING.md), and the concrete local workspace structure used before production storage is deployed.
 
 ---
 
@@ -24,11 +24,24 @@ Dependencies point inward from services and adapters toward shared domain packag
 | **Country Standards** | `packages/Australia_Shared/` | Australian drafting subset (`as1100.py`: paper sizes, scales, line weights, abbreviations) |
 | **State / Jurisdiction Adapters** | `packages/Australia_New_South_Wales_Shared/` | NSW public data adapters, spatial checks, land-use tables, council tables, Chrome headless vector printer & Open PDF Studio Desktop MCP client (`functions/open_pdf_studio.py`) |
 | **Domain Services** | `services/AU/Australia_New_South_Wales_Property_Feasibility_Report_Service/` | `G0`–`G4` planning gateway, yield screening, DCF cashflow model, and decision memo workflow |
-| | `services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/` | `G2` preview orchestration & `G5` concept/review drawing generation (79-sheet A1 register, SVG/DXF/PDF, preflight checks) |
+| | `services/AU/Australia_New_South_Wales_Property_CAD_Drawing_Service/` | 2D drawings from drawing parameters and massing preview orchestration, both independent of feasibility; 79-sheet A1 register and preflight checks for the `G5` review package |
 | | `services/AU/Australia_New_South_Wales_Property_Development_Application_Service/` | `G5` DA document inventory, gap analysis, and audit reporting |
 | **Database Schemas** | `database/schemas/` | Versioned PostgreSQL DDL (`core_v1.sql`) mirroring the local workspace contract |
 | **Future Client Surfaces** | `apps/` | Reserved for the future Web UI (currently empty) |
 | **Private Workspaces** | `local_workspace/` | Gitignored per-project inputs, intermediate compute outputs, and review bundles |
+
+### Three separate workflows
+
+| Workflow | Reads | Gives | Waits for |
+| --- | --- | --- | --- |
+| **2D drawing** | Drawing parameters: global, country, state, council, case | Plans, elevations, sections, schedule as SVG, PDF, DXF | A lot boundary, nothing else |
+| **3D modelling** | The same parameters | Massing preview, detailed model, GLB | Nothing |
+| **Financial feasibility** | Its own inputs and owner answers, and areas from a drawing when there is one | Workbook, report, `G4` decision memo | The owner's answers. The question flow is designed with the web UI |
+
+1. The drawing engine draws the parameters it is given. A loss, a missing budget or a planning limit never stops or changes a drawing, because the analysis may be wrong and the owner may want the drawing anyway.
+2. No cost, loan, price or profit is a drawing parameter, and no drawing command reads a feasibility file.
+3. A planning check may sit beside a drawing as advice.
+4. **Formal issue** is separate from drawing. It still needs the survey, the named reviews and the owner's `G4` Go.
 
 ---
 
@@ -41,7 +54,7 @@ AIYO separates stateless reasoning and public-data tasks (**Cloud Workers**) fro
 | **Cloud LLM** | `cloud_llm` | Cloud API (Gemini / Claude) | Write/update rules & code, interpret regulations, synthesize G1 screening summaries, draft G4 decision memos, run DA gap audits. **Does not draw SVG geometry directly.** | `02_Site_Intelligence/site_baseline_report.md`, `03_Development_Options/<Option>/04_Cloud_AI_Reports/` |
 | **Cloud API / Data** | `cloud_api` | Cloud worker / HTTP adapters | Query NSW Planning Portal, LEP/DCP/SEPP layers, flood/bushfire/heritage maps, DBYD referrals, and market comparables | `02_Site_Intelligence/cloud_planning_portal/` |
 | **Local Point Cloud / GIS** | `local_pointcloud` | Local workstation or geometry container | Parse WebODM LAZ/OBJ/CSV point clouds, DSM rasters, and CAD surveys; extract lot fence spans, neighbour heights, and wall-to-wall separation (`site_geometry_pointcloud.json`) | `02_Site_Intelligence/local_pointcloud_analysis/` |
-| **Local 3D Modelling** | `local_3d` | Local workstation or GPU worker | Generate `G2` envelope massing previews via external Sculta CLI (`.glb`, `.png`) and `G5` detailed models/renders via Blender (`.blend`, `.png`) | `03_Development_Options/<Option>/02_Local_3D_Models/` |
+| **Local 3D Modelling** | `local_3d` | Local workstation or GPU worker | Generate envelope massing previews via external Sculta CLI (`.glb`, `.png`) and detailed models/renders via Blender (`.blend`, `.png`), without waiting for feasibility | `03_Development_Options/<Option>/02_Local_3D_Models/` |
 | **Local CAD & Publishing** | `local_cad` | Local workstation (Python + Chrome + Open PDF Studio) | Run `aiyo-draw` to deterministically emit A1 vector SVG sheets + DXF envelope, print PDF via Chrome headless, publish actual-size PDF with bookmarks/links and run `app_print_preflight` via Open PDF Studio Desktop MCP (`127.0.0.1:9223`) | `03_Development_Options/<Option>/03_Local_CAD_Drawings/<Rev>/` |
 
 ```mermaid
@@ -56,19 +69,20 @@ flowchart TD
     U --> L1
     subgraph LOCAL ["Local / Heavy Geometry Workers (local_pointcloud / local_3d / local_cad)"]
         L1["G1–G2 · Point Cloud & Survey Analysis<br/>WebODM LAZ/OBJ/CSV -> site_geometry_pointcloud.json<br/>(02_Site_Intelligence/local_pointcloud_analysis/)"]
-        L2["G2 · Sculta 3D Massing Preview<br/>.glb + north/street/iso .png<br/>(02_Local_3D_Models/)"]
-        L3["G5 · Blender + aiyo-draw + Chrome + Open PDF Studio<br/>79-sheet SVG, DXF, PDF, QA Preflight JSON<br/>(03_Local_CAD_Drawings/Rnn/)"]
+        L2["3D modelling · Sculta preview, Blender<br/>.glb, .blend, .png<br/>(02_Local_3D_Models/)"]
+        L3["2D drawing · aiyo-draw + Chrome + Open PDF Studio<br/>SVG, DXF, PDF, QA JSON<br/>(03_Local_CAD_Drawings/Rnn/)"]
     end
 
-    C1 --> P["Frozen Parameters (01_Parameters/)<br/>design_parameters.json · parking_ev.json · financial_inputs.json"]
+    C1 --> P["Drawing parameters (01_Parameters/)<br/>drawing_parameters.json · design_parameters.json · parking_ev.json"]
     L1 --> P
     P --> L2
-    P --> C2
-    L2 --> G4{"G4 · Owner Decision Gate<br/>Go / Adjust / Park / Drop"}
-    C2 --> G4
-    G4 -- "Adjust parameters" --> P
-    G4 -- "Owner Go (concept review before G4)" --> L3
-    L3 --> C2
+    P --> L3
+    F["Feasibility inputs (01_Parameters/)<br/>financial_inputs.json + owner answers"] --> C2
+    L3 -. "areas, when drawn" .-> C2
+    C2 --> G4{"G4 · Owner decision<br/>Go / Adjust / Park / Drop"}
+    L2 --> I
+    L3 --> I["G5 · Formal issue<br/>survey + named reviews + owner Go"]
+    G4 -- "Go" --> I
 ```
 
 ---
@@ -156,6 +170,6 @@ To make deliverables readable by humans directly in file explorers while staying
 | --- | --- | --- |
 | **1. Project & Uploads** | Enter address, Lot/DP, development purpose; drag-and-drop contracts, surveys, point clouds, photos, Revit files | `projects`, `uploaded_assets` |
 | **2. Site & Planning (`G1`)** | Review NSW Planning Portal constraints (traffic-light indicators), flood/bushfire checks, and point-cloud neighbour wall-to-wall separation | `site_facts` (`cloud_api`, `cloud_llm`, `local_pointcloud`) |
-| **3. Option Comparison (`G2`–`G4`)** | Compare options (e.g., G+9 Apartment vs. Boarding House vs. Childcare) by GFA, FSR, margin, IRR, and record `G4` Owner Go | `design_scenarios` (`cloud_llm`, `local_3d` Sculta preview) |
-| **4. 3D & CAD Drawings (`G5`)** | Inspect `.glb` 3D massing, browse the 79 sheets by human-readable bilingual title, download PDF / DXF / SVG bundles | `artifacts`, `compute_jobs` (`local_3d`, `local_cad`) |
+| **3. Option Comparison (`G2`–`G4`)** | Compare options (e.g., G+9 Apartment vs. Boarding House vs. Childcare) by GFA, FSR, margin, IRR, and record `G4` Owner Go. Its questions for the owner are planned with this tab | `design_scenarios` (`cloud_llm`, `local_3d` Sculta preview) |
+| **4. 3D & CAD Drawings** | Open at any time, with or without a feasibility result: set drawing parameters, inspect `.glb` 3D massing, browse the sheets by human-readable bilingual title, download PDF / DXF / SVG bundles | `artifacts`, `compute_jobs` (`local_3d`, `local_cad`) |
 | **5. DA Audit & Holds** | Track every unresolved regulatory, survey, structural, and fire engineering hold preventing formal issue | `site_facts`, `artifacts.qa_status`, `cloud_llm` DA audit |
