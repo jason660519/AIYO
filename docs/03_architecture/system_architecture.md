@@ -113,7 +113,8 @@ local_workspace/<PROJECT_ID>/
 │       ├── 01_Parameters/                 # drawing_parameters.json, structure_parameters.json, etc.
 │       ├── 02_Local_3D_Models/            # [local_3d] Sculta (.glb), Blender (.blend), renders (.png)
 │       ├── 03_Local_CAD_Drawings/         # [local_cad] Revisioned sets (R07/ with PDF, DXF, SVG/, Previews/, QA JSON)
-│       └── 04_Cloud_AI_Reports/           # [cloud_llm] Feasibility reports, logs, DA packages, memos
+│       ├── 04_Cloud_AI_Reports/           # [cloud_llm] Feasibility reports, logs, DA packages, memos
+│       └── 05_Local_Revit_BIM/            # [local_bim] Revit models (R01/*.rvt), build scripts, exported model data, build logs
 └── 04_Commercial_and_Delivery/            # Commercial agreements & formally issued deliverables
     ├── Contracts_and_JV/                  # JV agreements, consultant fee proposals
     ├── Marketing_and_DM/                  # Brochures, sales/leasing collateral
