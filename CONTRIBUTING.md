@@ -158,6 +158,22 @@ An option is named the same way on screens, drawings and reports:
 
 Build names with `aiyo_au_nsw_cad_drawing.naming`; do not format them by hand. Sets issued before this rule keep their file names, because their QA reports record them.
 
+- **Revit models**: `Option_<code>/05_Local_Revit_BIM/`, with `scripts/`, one folder per revision and a `README.md`. The parameter files stay the source; a script builds the model from them.
+
+```text
+<address>_<option code>_BIM_<revision>.rvt
+64-Union-Rd-Penrith_STH-G7-B1-STEEL-CURTAIN-WALL_BIM_R02.rvt
+```
+
+- **Project origin**: one per site, shared by all options. State the lot corner, project north, true north and the AHD level of zero in the `README.md`, with the source of each. A level that does not come from a survey is labelled as such on the sheet.
+- **Revit sheet numbers**: `<discipline>-<stage>-<series>-<sheet>`, for example `A-DA-110-000`. This is a house style, not a NSW rule.
+
+| Part | Values |
+|---|---|
+| Discipline | `A` architecture, `S` structure, `L` landscape, `C` civil, `F` fire |
+| Stage | `DA` development application, `CC` construction certificate |
+| Series | `000` general, `100` site, `110` floor plans, `111` unit plans, `210` elevations, `310` sections and frames, `410` details, `610` schedules, `710` area diagrams, `750` shadows, `810` materials, `900` 3D views |
+
 ### Versioning
 
 - Follow Semantic Versioning (`vMAJOR.MINOR.PATCH`).
