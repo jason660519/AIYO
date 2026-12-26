@@ -102,14 +102,15 @@ local_workspace/<PROJECT_ID>/
 │   ├── 04_Existing_Designs/               # Existing Revit (.rvt), historical CAD, prior briefs
 │   └── 05_Market_and_Finance/             # Appraisals, rent comps, JV terms, build quotes
 ├── 02_Site_Intelligence/                  # Shared site facts across all development options
+│   ├── site_parameters.json               # The lot, written once: address, location, boundary
 │   ├── cloud_planning_portal/             # [cloud_api / cloud_llm] Portal PDFs, LEP/DCP, DBYD
 │   ├── local_pointcloud_analysis/         # [local_pointcloud] Point cloud DSM, site_geometry_pointcloud.json
 │   └── site_baseline_report.md            # [cloud_llm] Consolidated G1 baseline summary
 ├── README.md                              # Site home and links to all study options
 ├── 03_Development_Options/                # One isolated folder per development option
-│   └── Option_<Code>/                     # e.g., Option_G9_Apartment, Option_Boarding_House
+│   └── Option_<Code>/                     # e.g., Option_CCC-G1-NB, Option_STH-G7-B1-STEEL-RECTANGULAR
 │       ├── INDEX.md                       # Current review, evidence, status and return to site home
-│       ├── 01_Parameters/                 # Single source of truth (design_parameters.json, etc.)
+│       ├── 01_Parameters/                 # drawing_parameters.json, structure_parameters.json, etc.
 │       ├── 02_Local_3D_Models/            # [local_3d] Sculta (.glb), Blender (.blend), renders (.png)
 │       ├── 03_Local_CAD_Drawings/         # [local_cad] Revisioned sets (R07/ with PDF, DXF, SVG/, Previews/, QA JSON)
 │       └── 04_Cloud_AI_Reports/           # [cloud_llm] Feasibility reports, logs, DA packages, memos

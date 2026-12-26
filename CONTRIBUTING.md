@@ -127,7 +127,28 @@ An option is named the same way on screens, drawings and reports:
 64 Union Rd, Penrith · STH-G8-NB · Shop top housing G+8, no basement
 ```
 
-- **Option code**: `<type>-<storeys above ground>-<basement>`, set as `code` in the option's `option.json`. Types: `APT` apartment, `STH` shop top housing, `BH` boarding house, `COL` co-living, `CCC` childcare, `JV` joint venture. Basement: `B1`, `B2` or `NB` for none; leave it out while undecided.
+- **Option code**: `<type>-<storeys above ground>-<basement>[-<VARIANT>]`, set as `code` in the option's `option.json`. Basement: `B1`, `B2` or `NB` for none; leave it out while undecided. No two options of a site share a code.
+
+| Type | Meaning | `kind` in `option.json` | `project.building_type` | Retired |
+|---|---|---|---|---|
+| `APT` | Apartment | `apartment` | `apartments` | |
+| `STH` | Shop top housing | `shop_top_housing` | `shop_with_apartments` | |
+| `BH` | Boarding house | `boarding_house` | `shared_living` | |
+| `COL` | Co-living | `co_living` | `shared_living` | `CLH` |
+| `CCC` | Childcare centre | `childcare` | `childcare` | `CHILDCARE` |
+| `JV` | Joint venture | `joint_venture` | any | |
+
+- **Variant**: plain capital words that say what is different, added when two options share type, storeys and basement: `STH-G7-B1-STEEL-RECTANGULAR` beside `STH-G7-B1-STEPPED`. A long name is fine; a letter or a version number such as `V14` is not. A new design gets a new variant and its own folder; `R01`, `R02` are later issues of the same design.
+- **Option folder**: `Option_<option code>`. Folders and codes made before this rule stay as they are.
+- **Parameter files**: the names are fixed and the folder says which option they belong to.
+
+| File | Holds |
+|---|---|
+| `02_Site_Intelligence/site_parameters.json` | The lot, once for all options: address, location and `site.*` such as the boundary |
+| `Option_<code>/01_Parameters/drawing_parameters.json` | The building: levels, setbacks, rooms, windows, facade materials, structural grid. The height limit too, because it follows the planning pathway |
+| `Option_<code>/01_Parameters/structure_parameters.json` | Members, connections, base, roof steel and facade fixings, each with a value, unit, source and status |
+
+  Read them in that order. An option repeats no site fact; when it uses another lot, for example joined lots, the entry gives the reason in `site_override`. `design_parameters.json` is the older file that some commands still read; do not start a new one for a new option.
 - **Drawing file**: an underscore separates fields and a hyphen joins words inside a field.
 
 ```text

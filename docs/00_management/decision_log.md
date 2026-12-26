@@ -88,3 +88,9 @@ Covers decisions made between 2026-12-20 17:30 and 2026-12-21 05:00 AEDT.
 | D-2026-12-24-02 | Drawing parameters are set in layers: global, country, state and council, then case. The engine is built in that order. | One engine can serve every place, and drawings come closer to what can be built. | Accepted | `aiyo-engine` CAD service `docs/drawing_workflow.md` |
 | D-2026-12-24-03 | The questions that feasibility must ask the owner are planned after the UI design. | They depend on how the UI collects answers. | Accepted | ARCH-001 v1.1 |
 | D-2026-12-24-04 | Each site has one folder in the ARCH-001 layout. The earlier `input/` and `output/` template is withdrawn. | Two layouts led to several folders for one site. | Accepted | `aiyo-engine` CAD service `docs/user_input_output_guide.md` |
+
+## 2026-12-27
+
+| ID | Decision | Why | Status | Evidence |
+|---|---|---|---|---|
+| D-2026-12-27-01 | An option code may end in a plain-word variant, e.g. `STH-G7-B1-STEEL-RECTANGULAR`. The lot is written once in `02_Site_Intelligence/site_parameters.json`; members and connections go in `structure_parameters.json`; one table maps option types to `kind` and `project.building_type`. | One site has many options, and two shop top housing designs of the same size had the same code. A long, readable name is preferred to a letter. | Accepted | `CONTRIBUTING.md`, Development Options & Drawings |
